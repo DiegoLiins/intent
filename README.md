@@ -4,7 +4,7 @@
 
 Plataforma web de restaurantes e viagens: a pessoa escreve o que deseja em linguagem natural e o INTENT organiza opções compatíveis.
 
-**Estado atual:** área de restaurantes (Prompt 05). Página inicial, Restaurantes, Favoritos e Comparar funcionam; Viagens e Resultados serão construídos nas próximas etapas.
+**Estado atual:** área de viagens (Prompt 06). Início, Restaurantes, Viagens, Ideias, Favoritos e Comparar funcionam; Resultados será construído nas próximas etapas.
 
 ## Executar localmente
 
@@ -44,7 +44,9 @@ js/
   labels.js             vocabulário dos dados (valores aceitos e rótulos)
   schema.js             validação dos registros dos JSON
   selections.js         favoritos e comparação salvos no navegador
-  cards.js              cartões, avaliação, preço e botões de favoritar/comparar
+  cards.js              cartões, avaliação, preço, orçamento e botões de ação
+  listing.js            campos de filtro e controle compartilhado das listagens
+  ideas.js              ideias de viagem (etapas e anotações)
   intent.js             página inicial e interpretação da intenção
   restaurants.js        área de restaurantes
   travel.js             área de viagens
@@ -97,6 +99,15 @@ Esse arquivo é público. Não coloque chaves nem senhas nele.
 - **Detalhes** (`#/restaurantes/<id>`): todos os campos do JSON.
 - **Favoritos e comparação:** salvos no `localStorage`. A comparação aceita até `CONFIG.comparacaoMax` (3) restaurantes e destaca o menor preço, a maior nota e o metrô mais próximo.
 - Não há reservas, pedidos ou pagamentos.
+
+## Viagens
+
+- **Listagem:** cartões com imagem, nome, país, região, descrição, categoria e orçamento estimado.
+- **Pesquisa e filtros combináveis:** nome ou país (sem diferenciar acentos), categoria, orçamento, região e mês da viagem. Ordenação por nome, orçamento ou duração. Os filtros também ficam na URL.
+- **Detalhes** (`#/viagens/<id>`): descrição, atrações, orçamento, melhor época (com os meses destacados), duração, clima e características.
+- **Favoritos e comparação:** iguais aos dos restaurantes; a comparação de destinos mostra orçamento, categoria, duração, características e melhor época.
+- **Ideias de viagem** (`#/ideias`): destinos organizados em "Quero conhecer", "Planejando" e "Já visitei", com anotações de até 300 caracteres e a soma do orçamento demonstrativo dos destinos em planejamento.
+- Não há reservas, passagens ou pagamentos.
 
 ## Dados
 

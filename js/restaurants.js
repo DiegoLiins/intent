@@ -1,9 +1,9 @@
 // Área de restaurantes: listagem com pesquisa, filtros combináveis e ordenação; página de detalhes.
 import { carregarRestaurantes, metadados } from './data.js';
 import { rotulo, valores, VOCABULARIO } from './labels.js';
-import { atualizarConsulta } from './router.js';
-import { cabecalhoPagina, carregando, debounce, esc, estado, icone, normalizar, pagina, seloFicticio } from './ui.js';
-import { avaliacao, botaoComparar, botaoFavorito, cartaoRestaurante, formatarNota, grade, preco, textoMetro } from './cards.js';
+import { cabecalhoPagina, carregando, esc, estado, icone, normalizar, pagina, seloFicticio } from './ui.js';
+import { avaliacao, botaoAcao, cartaoRestaurante, formatarNota, preco, textoMetro } from './cards.js';
+import { areaResultados, campoBusca, campoSelect, controlarListagem, lerOpcao, opcoes } from './listing.js';
 
 const ORDENS = {
   avaliacao: ['Melhor nota', (a, b) => b.avaliacao - a.avaliacao || b.totalAvaliacoes - a.totalAvaliacoes],
@@ -31,22 +31,15 @@ export function filtrar(itens, f) {
 }
 
 function lerFiltros(consulta, bairros) {
-  const so = (v, aceitos) => (aceitos.includes(v) ? v : '');
   return {
     q: (consulta.get('q') || '').slice(0, 80),
-    categoria: so(consulta.get('categoria'), valores('restaurantes', 'categoria')),
-    preco: so(consulta.get('preco'), ['1', '2', '3', '4']),
-    bairro: so(consulta.get('bairro'), bairros),
-    metro: so(consulta.get('metro'), Object.keys(METRO)),
-    ordem: so(consulta.get('ordem'), Object.keys(ORDENS)) || 'avaliacao',
+    categoria: lerOpcao(consulta.get('categoria'), valores('restaurantes', 'categoria')),
+    preco: lerOpcao(consulta.get('preco'), [1, 2, 3, 4]),
+    bairro: lerOpcao(consulta.get('bairro'), bairros),
+    metro: lerOpcao(consulta.get('metro'), Object.keys(METRO)),
+    ordem: lerOpcao(consulta.get('ordem'), Object.keys(ORDENS)) || 'avaliacao',
   };
 }
-
-const opcoes = (pares, atual, todos) =>
-  `<option value="">${esc(todos)}</option>${pares.map(([v, t]) => `<option value="${esc(v)}"${String(v) === atual ? ' selected' : ''}>${esc(t)}</option>`).join('')}`;
-
-const campoSelect = (nome, rotuloCampo, html) =>
-  `<div class="campo"><label for="f-${nome}">${esc(rotuloCampo)}</label><select id="f-${nome}" name="${nome}">${html}</select></div>`;
 
 export const paginaRestaurantes = {
   titulo: 'Restaurantes',
@@ -69,49 +62,19 @@ export const paginaRestaurantes = {
     raiz.innerHTML = pagina('area--restaurantes', `${topo}
       <p class="aviso-ficticio">${seloFicticio()} Restaurantes, endereços, estações e avaliações são inventados para teste. O INTENT não faz reservas.</p>
       <form class="filtros" role="search" aria-label="Filtrar restaurantes">
-        <div class="campo campo--busca">
-          <label for="f-q">Pesquisar por nome</label>
-          <div class="campo__icone">${icone('busca')}<input id="f-q" name="q" type="search" value="${esc(f.q)}" placeholder="Ex.: Sakura" autocomplete="off" /></div>
-        </div>
+        ${campoBusca('Pesquisar por nome', f.q, 'Ex.: Sakura')}
         ${campoSelect('categoria', 'Categoria', opcoes(Object.entries(VOCABULARIO.restaurantes.categoria), f.categoria, 'Todas'))}
         ${campoSelect('preco', 'Faixa de preço', opcoes([1, 2, 3, 4].map((n) => [n, `${'$'.repeat(n)} · ${faixas[n] || ''}`]), f.preco, 'Todas'))}
         <div class="campo"><label for="f-bairro">Bairro</label><select id="f-bairro" name="bairro"><option value="">Todos</option>${Object.entries(porCidade).map(([cidade, set]) => `<optgroup label="${esc(cidade)}">${[...set].sort((a, b) => a.localeCompare(b, 'pt-BR')).map((b) => `<option value="${esc(b)}"${b === f.bairro ? ' selected' : ''}>${esc(b)}</option>`).join('')}</optgroup>`).join('')}</select></div>
         ${campoSelect('metro', 'Metrô', opcoes(Object.entries(METRO).map(([v, [t]]) => [v, t]), f.metro, 'Qualquer distância'))}
-        <div class="campo"><label for="f-ordem">Ordenar por</label><select id="f-ordem" name="ordem">${Object.entries(ORDENS).map(([v, [t]]) => `<option value="${v}"${v === f.ordem ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
+        ${campoSelect('ordem', 'Ordenar por', opcoes(Object.entries(ORDENS).map(([v, [t]]) => [v, t]), f.ordem))}
       </form>
-      <div class="barra-resultados">
-        <p class="barra-resultados__total" aria-live="polite"></p>
-        <button type="button" class="btn btn--texto" data-limpar-filtros>Limpar filtros</button>
-      </div>
-      <div data-lista></div>`);
+      ${areaResultados()}`);
 
-    const form = raiz.querySelector('.filtros');
-    const lista = raiz.querySelector('[data-lista]');
-    const total = raiz.querySelector('.barra-resultados__total');
-    const botaoLimpar = raiz.querySelector('[data-limpar-filtros]');
-
-    const desenhar = () => {
-      const res = filtrar(itens, f);
-      const ativos = FILTROS.filter((k) => f[k]).length;
-      total.textContent = `${res.length} ${res.length === 1 ? 'restaurante' : 'restaurantes'}${ativos ? ` · ${ativos} ${ativos === 1 ? 'filtro ativo' : 'filtros ativos'}` : ''}`;
-      botaoLimpar.hidden = !ativos;
-      lista.innerHTML = res.length ? grade(res, cartaoRestaurante) : `<div class="estado"><span class="estado__icone">${icone('busca')}</span><h2>Nenhum restaurante encontrado</h2><p>Nenhum restaurante combina com esses filtros. Tente remover algum deles.</p><div class="estado__acoes"><button type="button" class="btn" data-limpar-filtros>Limpar filtros</button></div></div>`;
-      atualizarConsulta({ ...f, ordem: f.ordem === 'avaliacao' ? '' : f.ordem });
-    };
-    const aplicar = () => { new FormData(form).forEach((v, k) => { f[k] = String(v).trim(); }); desenhar(); };
-    form.addEventListener('change', aplicar);
-    form.addEventListener('input', debounce((e) => { if (e.target.name === 'q') aplicar(); }));
-    form.addEventListener('submit', (e) => { e.preventDefault(); aplicar(); });
-    raiz.addEventListener('click', (e) => {
-      if (!e.target.closest('[data-limpar-filtros]')) return;
-      form.reset();
-      form.querySelectorAll('select').forEach((s) => { s.value = s.name === 'ordem' ? f.ordem : ''; });
-      form.querySelector('#f-q').value = '';
-      FILTROS.forEach((k) => { f[k] = ''; });
-      desenhar();
-      form.querySelector('#f-q').focus();
+    controlarListagem(raiz, {
+      f, filtros: FILTROS, ordemPadrao: 'avaliacao', itens, filtrar, cartao: cartaoRestaurante,
+      singular: 'restaurante', plural: 'restaurantes', textoVazio: 'Nenhum restaurante combina com esses filtros. Tente remover algum deles.',
     });
-    desenhar();
   },
 };
 
@@ -146,7 +109,7 @@ export const paginaRestauranteDetalhe = {
           <h1>${esc(r.nome)}</h1>
           <div class="cartao__meta">${avaliacao(r.avaliacao, r.totalAvaliacoes, { completo: true })}<span class="separador" aria-hidden="true">·</span>${preco(r.preco)}</div>
           <p class="detalhe__descricao">${esc(r.descricao)}</p>
-          <div class="detalhe__acoes">${botaoFavorito('restaurantes', r)}${botaoComparar('restaurantes', r)}</div>
+          <div class="detalhe__acoes">${botaoAcao('favorito', 'restaurantes', r)}${botaoAcao('comparar', 'restaurantes', r)}</div>
         </header>
         <dl class="ficha">
           <div><dt>Categoria</dt><dd>${esc(rotulo(r.categoria, 'restaurantes', 'categoria'))}</dd></div>

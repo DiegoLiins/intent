@@ -179,7 +179,7 @@
 .btn--pequeno .icone { width: 16px; height: 16px; }
 
 /* Filtros e barra de resultados */
-.aviso-ficticio { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); margin-bottom: var(--esp-5); color: var(--texto-suave); font-size: .9rem; }
+.aviso-ficticio { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-3); margin-bottom: var(--esp-5); color: var(--texto-suave); font-size: .9rem; }
 .filtros {
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--esp-4) var(--esp-3);
   background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-g); padding: var(--esp-5); box-shadow: var(--sombra-1);

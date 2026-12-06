@@ -1,73 +1,95 @@
-// Comparação lado a lado de até CONFIG.comparacaoMax restaurantes.
+// Comparação lado a lado de até CONFIG.comparacaoMax restaurantes e CONFIG.comparacaoMax destinos.
 import { CONFIG } from './config.js';
-import { carregarRestaurantes } from './data.js';
+import { carregarDestinos, carregarRestaurantes } from './data.js';
 import { rotulo } from './labels.js';
 import { comparacao } from './selections.js';
 import { cabecalhoPagina, carregando, esc, estado, icone, pagina } from './ui.js';
-import { avaliacao, preco, textoMetro } from './cards.js';
+import { avaliacao, etiquetas, faixaMeses, preco, textoDuracao, textoMetro, textoOrcamento } from './cards.js';
 
-const LINHAS = [
-  { titulo: 'Categoria', valor: (r) => esc(rotulo(r.categoria, 'restaurantes', 'categoria')) },
-  { titulo: 'Preço', valor: (r) => preco(r.preco), melhor: (lista) => Math.min(...lista.map((r) => r.preco)), chave: (r) => r.preco },
-  { titulo: 'Avaliação', valor: (r) => avaliacao(r.avaliacao, r.totalAvaliacoes), melhor: (lista) => Math.max(...lista.map((r) => r.avaliacao)), chave: (r) => r.avaliacao },
-  { titulo: 'Localização', valor: (r) => `${esc(r.bairro)}, ${esc(r.cidade)}<br /><span class="texto-suave">${esc(r.endereco)}</span>` },
-  { titulo: 'Características', valor: (r) => `<ul class="etiquetas">${r.caracteristicas.map((c) => `<li>${esc(rotulo(c, 'restaurantes', 'caracteristicas'))}</li>`).join('')}</ul>` },
-  {
-    titulo: 'Proximidade ao metrô',
-    valor: (r) => `${esc(textoMetro(r.metro))}${r.metro.proximidade === 'sem-estacao' ? '' : `<br /><span class="texto-suave">${esc(rotulo(r.metro.proximidade, 'restaurantes', 'proximidade'))}</span>`}`,
-    melhor: (lista) => Math.min(...lista.map((r) => r.metro.distanciaMetros ?? Infinity)),
-    chave: (r) => r.metro.distanciaMetros ?? Infinity,
+const metroTexto = (m) => `${esc(textoMetro(m))}${m.proximidade === 'sem-estacao' ? '' : `<br /><span class="texto-suave">${esc(rotulo(m.proximidade, 'restaurantes', 'proximidade'))}</span>`}`;
+
+const TIPOS = {
+  restaurantes: {
+    carregar: carregarRestaurantes, singular: 'restaurante', plural: 'restaurantes', rota: 'restaurantes',
+    legenda: '"Melhor" indica o menor preço, a maior nota e a estação de metrô mais próxima entre os escolhidos. Dados fictícios.',
+    linhas: [
+      { titulo: 'Categoria', valor: (r) => esc(rotulo(r.categoria, 'restaurantes', 'categoria')) },
+      { titulo: 'Preço', valor: (r) => preco(r.preco), chave: (r) => r.preco, melhor: Math.min },
+      { titulo: 'Avaliação', valor: (r) => avaliacao(r.avaliacao, r.totalAvaliacoes), chave: (r) => r.avaliacao, melhor: Math.max },
+      { titulo: 'Localização', valor: (r) => `${esc(r.bairro)}, ${esc(r.cidade)}<br /><span class="texto-suave">${esc(r.endereco)}</span>` },
+      { titulo: 'Características', valor: (r) => etiquetas(r.caracteristicas, 'restaurantes', 'caracteristicas') },
+      { titulo: 'Proximidade ao metrô', valor: (r) => metroTexto(r.metro), chave: (r) => r.metro.distanciaMetros ?? Infinity, melhor: Math.min },
+    ],
   },
-];
+  destinos: {
+    carregar: carregarDestinos, singular: 'destino', plural: 'destinos', rota: 'viagens',
+    legenda: '"Melhor" indica o menor orçamento estimado entre os escolhidos. Orçamento, duração e época são estimativas demonstrativas.',
+    linhas: [
+      { titulo: 'Orçamento', valor: (d) => `${textoOrcamento(d.orcamento)}<br /><span class="texto-suave">${esc(rotulo(d.orcamento.nivel, 'destinos', 'orcamento'))} · por pessoa</span>`, chave: (d) => d.orcamento.minimo, melhor: Math.min },
+      { titulo: 'Categoria', valor: (d) => esc(rotulo(d.categoria, 'destinos', 'categoria')) },
+      { titulo: 'Duração', valor: (d) => textoDuracao(d.duracao) },
+      { titulo: 'Características', valor: (d) => etiquetas(d.caracteristicas, 'destinos', 'caracteristicas') },
+      { titulo: 'Melhor época', valor: (d) => `${esc(d.melhorEpoca.texto)}${faixaMeses(d.melhorEpoca)}` },
+    ],
+  },
+};
 
-function tabela(itens) {
+function tabela(tipo, cfg, itens) {
   const destacar = itens.length > 1;
-  return `<div class="comparacao-rolagem" tabindex="0" role="region" aria-label="Tabela de comparação">
+  return `<div class="comparacao-rolagem" tabindex="0" role="region" aria-label="Tabela de comparação de ${cfg.plural}">
     <table class="comparacao">
-      <caption class="visualmente-oculto">Comparação de restaurantes fictícios</caption>
-      <thead><tr><td></td>${itens.map((r) => `<th scope="col">
-        <img src="${esc(r.imagem)}" alt="" width="800" height="500" />
-        <a href="#/restaurantes/${encodeURIComponent(r.id)}">${esc(r.nome)}</a>
-        <button type="button" class="btn btn--texto btn--pequeno" data-comparar="restaurantes:${esc(r.id)}" data-nome="${esc(r.nome)}" aria-label="Remover ${esc(r.nome)} da comparação">${icone('fechar')}Remover</button>
+      <caption class="visualmente-oculto">Comparação de ${cfg.plural}</caption>
+      <thead><tr><td></td>${itens.map((x) => `<th scope="col">
+        <img src="${esc(x.imagem)}" alt="" width="800" height="500" />
+        <a href="#/${cfg.rota}/${encodeURIComponent(x.id)}">${esc(x.nome)}</a>
+        ${x.pais ? `<span class="texto-suave">${esc(x.pais)}</span>` : ''}
+        <button type="button" class="btn btn--texto btn--pequeno" data-acao="remover-comparacao" data-item="${tipo}:${esc(x.id)}" data-nome="${esc(x.nome)}" aria-label="Remover ${esc(x.nome)} da comparação">${icone('fechar')}Remover</button>
       </th>`).join('')}</tr></thead>
-      <tbody>${LINHAS.map((l) => {
-        const alvo = destacar && l.melhor ? l.melhor(itens) : null;
-        return `<tr><th scope="row">${l.titulo}</th>${itens.map((r) => {
-          const melhor = alvo !== null && alvo !== Infinity && l.chave(r) === alvo;
-          return `<td${melhor ? ' class="melhor"' : ''}>${l.valor(r)}${melhor ? '<span class="melhor__selo">Melhor</span>' : ''}</td>`;
+      <tbody>${cfg.linhas.map((l) => {
+        const alvo = destacar && l.melhor ? l.melhor(...itens.map(l.chave)) : null;
+        return `<tr><th scope="row">${l.titulo}</th>${itens.map((x) => {
+          const melhor = alvo !== null && Number.isFinite(alvo) && l.chave(x) === alvo;
+          return `<td${melhor ? ' class="melhor"' : ''}>${l.valor(x)}${melhor ? '<span class="melhor__selo">Melhor</span>' : ''}</td>`;
         }).join('')}</tr>`;
       }).join('')}</tbody>
     </table>
   </div>`;
 }
 
+function secao(tipo, cfg, itens, max) {
+  return `<section class="comparacao-secao" aria-labelledby="cmp-${tipo}">
+    <div class="barra-resultados">
+      <h2 class="subtitulo" id="cmp-${tipo}">${cfg.plural[0].toUpperCase() + cfg.plural.slice(1)} <span class="texto-suave">(${itens.length} de ${max})</span></h2>
+      <div class="barra-resultados__acoes">
+        ${itens.length < max ? `<a class="btn btn--secundario" href="#/${cfg.rota}">Adicionar ${cfg.singular}</a>` : ''}
+        <button type="button" class="btn btn--texto" data-limpar-comparacao="${tipo}">Limpar</button>
+      </div>
+    </div>
+    ${itens.length < 2 ? `<p class="texto-suave comparacao-dica">Adicione mais um ${cfg.singular} para comparar.</p>` : ''}
+    ${tabela(tipo, cfg, itens)}
+    <p class="nota-rodape">${cfg.legenda}</p>
+  </section>`;
+}
+
 export const paginaComparar = {
   titulo: 'Comparar',
   async renderizar(raiz) {
     const max = CONFIG.comparacaoMax;
-    const topo = cabecalhoPagina({ rotulo: 'Decidir melhor', iconeRotulo: 'comparar', titulo: 'Comparar', descricao: `Coloque até ${max} restaurantes lado a lado.` });
+    const topo = cabecalhoPagina({ rotulo: 'Decidir melhor', iconeRotulo: 'comparar', titulo: 'Comparar', descricao: `Coloque até ${max} restaurantes e ${max} destinos lado a lado.` });
     if (!raiz.querySelector('.area--comparar')) raiz.innerHTML = pagina('area--comparar', topo + carregando());
-    let itens;
+    let grupos;
     try {
-      const todos = await carregarRestaurantes();
-      itens = comparacao('restaurantes').map((id) => todos.find((r) => r.id === id)).filter(Boolean);
+      grupos = await Promise.all(Object.entries(TIPOS).map(async ([tipo, cfg]) => {
+        const todos = await cfg.carregar();
+        return [tipo, cfg, comparacao(tipo).map((id) => todos.find((x) => x.id === id)).filter(Boolean)];
+      }));
     } catch (erro) {
       raiz.innerHTML = pagina('area--comparar', topo + estado({ iconeNome: 'alerta', erro: true, titulo: 'Não foi possível carregar a comparação', texto: erro.message }));
       return;
     }
-    if (!itens.length) {
-      raiz.innerHTML = pagina('area--comparar', topo + estado({ iconeNome: 'comparar', titulo: 'Nada para comparar ainda', texto: `Use o botão "Comparar" nos restaurantes para escolher até ${max} opções.`, acoes: [{ href: '#/restaurantes', rotulo: 'Escolher restaurantes' }] }));
-      return;
-    }
-    raiz.innerHTML = pagina('area--comparar', `${topo}
-      <div class="barra-resultados">
-        <p class="barra-resultados__total">${itens.length} de ${max} restaurantes${itens.length < 2 ? ' · adicione mais um para comparar' : ''}</p>
-        <div class="barra-resultados__acoes">
-          ${itens.length < max ? `<a class="btn btn--secundario" href="#/restaurantes">Adicionar restaurante</a>` : ''}
-          <button type="button" class="btn btn--texto" data-limpar-comparacao="restaurantes">Limpar comparação</button>
-        </div>
-      </div>
-      ${tabela(itens)}
-      <p class="nota-rodape">Dados fictícios para demonstração. "Melhor" indica o menor preço, a maior nota e a estação de metrô mais próxima entre os escolhidos.</p>`);
+    const comItens = grupos.filter(([, , itens]) => itens.length);
+    raiz.innerHTML = pagina('area--comparar', topo + (comItens.length
+      ? comItens.map(([tipo, cfg, itens]) => secao(tipo, cfg, itens, max)).join('')
+      : estado({ iconeNome: 'comparar', titulo: 'Nada para comparar ainda', texto: `Use o botão "Comparar" em restaurantes ou destinos para escolher até ${max} opções de cada.`, acoes: [{ href: '#/restaurantes', rotulo: 'Escolher restaurantes' }, { href: '#/viagens', rotulo: 'Escolher destinos', variante: 'secundario' }] })));
   },
 };

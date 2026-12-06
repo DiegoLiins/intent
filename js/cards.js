@@ -1,7 +1,7 @@
 // Elementos de exibição de itens: avaliação, preço, botões de favorito/comparação e cartões.
 import { esc, icone, seloFicticio } from './ui.js';
 import { rotulo } from './labels.js';
-import { ehFavorito, naComparacao } from './selections.js';
+import { ehFavorito, naComparacao, naIdeias } from './selections.js';
 
 export const formatarNota = (n) => n.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -24,31 +24,41 @@ export function textoMetro(m, { curto = false } = {}) {
   return curto ? `${m.estacao} · ${m.distanciaMetros} m` : `${m.estacao} · ${m.distanciaMetros} m (${m.minutosAPe} min a pé)`;
 }
 
+// Botões de ação: favoritar, comparar e salvar nas ideias de viagem.
+const ACOES = {
+  favorito: { classe: 'btn-favorito', icone: 'coracao', ativo: ehFavorito, sim: 'Favorito', nao: 'Favoritar', tirar: 'Remover dos favoritos', por: 'Adicionar aos favoritos' },
+  comparar: { classe: 'btn-comparar', icone: 'comparar', ativo: naComparacao, sim: 'Comparando', nao: 'Comparar', tirar: 'Remover da comparação', por: 'Adicionar à comparação' },
+  ideia: { classe: 'btn-ideia', icone: 'escrever', ativo: (_, id) => naIdeias(id), sim: 'Nas ideias', nao: 'Salvar nas ideias', tirar: 'Remover das ideias de viagem', por: 'Salvar nas ideias de viagem' },
+};
+
 export function estadoBotao(botao) {
-  const [tipo, id] = (botao.dataset.favorito || botao.dataset.comparar).split(':');
-  const nome = botao.dataset.nome;
-  if (botao.dataset.favorito) {
-    const ativo = ehFavorito(tipo, id);
-    botao.setAttribute('aria-pressed', String(ativo));
-    botao.setAttribute('aria-label', `${ativo ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}: ${nome}`);
-    botao.querySelector('.btn-acao__texto').textContent = ativo ? 'Favorito' : 'Favoritar';
-  } else {
-    const ativo = naComparacao(tipo, id);
-    botao.setAttribute('aria-pressed', String(ativo));
-    botao.setAttribute('aria-label', `${ativo ? 'Remover da comparação' : 'Adicionar à comparação'}: ${nome}`);
-    botao.querySelector('.btn-acao__texto').textContent = ativo ? 'Comparando' : 'Comparar';
-  }
+  const acao = ACOES[botao.dataset.acao];
+  if (!acao) return;
+  const [tipo, id] = botao.dataset.item.split(':');
+  const ativo = acao.ativo(tipo, id);
+  botao.setAttribute('aria-pressed', String(ativo));
+  botao.setAttribute('aria-label', `${ativo ? acao.tirar : acao.por}: ${botao.dataset.nome}`);
+  botao.querySelector('.btn-acao__texto').textContent = ativo ? acao.sim : acao.nao;
 }
 
-const botaoAcao = (atributo, classe, nomeIcone, tipo, item) => {
-  const html = `<button type="button" class="btn-acao ${classe}" ${atributo}="${esc(tipo)}:${esc(item.id)}" data-nome="${esc(item.nome)}">${icone(nomeIcone)}<span class="btn-acao__texto"></span></button>`;
+export function botaoAcao(nomeAcao, tipo, item) {
+  const acao = ACOES[nomeAcao];
   const modelo = document.createElement('template');
-  modelo.innerHTML = html;
+  modelo.innerHTML = `<button type="button" class="btn-acao ${acao.classe}" data-acao="${nomeAcao}" data-item="${esc(tipo)}:${esc(item.id)}" data-nome="${esc(item.nome)}">${icone(acao.icone)}<span class="btn-acao__texto"></span></button>`;
   estadoBotao(modelo.content.firstElementChild);
   return modelo.innerHTML;
-};
-export const botaoFavorito = (tipo, item) => botaoAcao('data-favorito', 'btn-favorito', 'coracao', tipo, item);
-export const botaoComparar = (tipo, item) => botaoAcao('data-comparar', 'btn-comparar', 'comparar', tipo, item);
+}
+
+const MOEDA = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+export const formatarBRL = (v) => MOEDA.format(v);
+export const textoOrcamento = (o) => `${formatarBRL(o.minimo)} a ${formatarBRL(o.maximo)}`;
+export const textoDuracao = (d) => (d.minDias === d.maxDias ? `${d.minDias} dias` : `${d.minDias} a ${d.maxDias} dias`);
+
+const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+export const NOMES_MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+export const faixaMeses = (epoca) => `<span class="meses" role="img" aria-label="Melhor época: ${esc(epoca.texto)}">${MESES.map((m, i) => `<span class="${epoca.meses.includes(i + 1) ? 'ativo' : ''}" aria-hidden="true">${m}</span>`).join('')}</span>`;
+
+export const etiquetas = (vals, dominio, campo) => `<ul class="etiquetas">${vals.map((v) => `<li>${esc(rotulo(v, dominio, campo))}</li>`).join('')}</ul>`;
 
 export function cartaoRestaurante(r) {
   return `<article class="cartao">
@@ -63,7 +73,25 @@ export function cartaoRestaurante(r) {
       <p class="cartao__info">${icone('local')}<span>${esc(r.bairro)}, ${esc(r.cidade)}</span></p>
       <p class="cartao__info">${icone('metro')}<span>${esc(textoMetro(r.metro, { curto: true }))}</span></p>
       <p class="cartao__descricao">${esc(r.descricao)}</p>
-      <div class="cartao__acoes">${botaoFavorito('restaurantes', r)}${botaoComparar('restaurantes', r)}</div>
+      <div class="cartao__acoes">${botaoAcao('favorito', 'restaurantes', r)}${botaoAcao('comparar', 'restaurantes', r)}</div>
+    </div>
+  </article>`;
+}
+
+export function cartaoDestino(d) {
+  const o = d.orcamento;
+  return `<article class="cartao cartao--destino">
+    <img class="cartao__imagem" src="${esc(d.imagem)}" alt="${esc(d.imagemDescricao)}" width="800" height="500" loading="lazy" />
+    <div class="cartao__corpo">
+      <div class="cartao__topo">
+        <span class="cartao__categoria">${esc(rotulo(d.categoria, 'destinos', 'categoria'))}</span>
+        ${seloFicticio('Demonstrativo')}
+      </div>
+      <h3 class="cartao__titulo"><a href="#/viagens/${encodeURIComponent(d.id)}">${esc(d.nome)}</a></h3>
+      <p class="cartao__info">${icone('local')}<span>${esc(d.pais)} · ${esc(rotulo(d.regiao, 'destinos', 'regiao'))}</span></p>
+      <p class="cartao__descricao">${esc(d.descricao)}</p>
+      <p class="orcamento"><span class="orcamento__nivel">${esc(rotulo(o.nivel, 'destinos', 'orcamento'))}</span><strong>${textoOrcamento(o)}</strong><span class="texto-suave">estimativa por pessoa</span></p>
+      <div class="cartao__acoes">${botaoAcao('favorito', 'destinos', d)}${botaoAcao('comparar', 'destinos', d)}</div>
     </div>
   </article>`;
 }

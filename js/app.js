@@ -3,13 +3,14 @@ import { CONFIG } from './config.js';
 import { iniciar, recarregar, registrar, rotaAtual } from './router.js';
 import { estado, notificar, pagina } from './ui.js';
 import { estadoBotao } from './cards.js';
-import { alternarComparacao, alternarFavorito, aoMudar, limparComparacao, totalComparacao } from './selections.js';
+import { alternarComparacao, alternarFavorito, alternarIdeia, aoMudar, limparComparacao, totalComparacao } from './selections.js';
 import { paginaInicio } from './intent.js';
 import { paginaRestaurantes, paginaRestauranteDetalhe } from './restaurants.js';
 import { paginaViagens, paginaDestinoDetalhe } from './travel.js';
 import { paginaResultados } from './recommendations.js';
 import { paginaFavoritos } from './favorites.js';
 import { paginaComparar } from './comparison.js';
+import { paginaIdeias } from './ideas.js';
 
 const paginaNaoEncontrada = {
   titulo: 'Página não encontrada',
@@ -50,23 +51,25 @@ function atualizarContador() {
 document.addEventListener('click', (e) => {
   if (nav.classList.contains('aberto') && !e.target.closest('.topo')) abrirMenu(false);
 
-  const fav = e.target.closest('[data-favorito]');
-  if (fav) {
-    const [tipo, id] = fav.dataset.favorito.split(':');
-    const ativo = alternarFavorito(tipo, id);
-    if (ativo) { fav.classList.remove('pulso'); void fav.offsetWidth; fav.classList.add('pulso'); }
-    notificar(ativo ? `${fav.dataset.nome} foi adicionado aos favoritos.` : `${fav.dataset.nome} foi removido dos favoritos.`,
-      ativo ? { href: '#/favoritos', rotuloAcao: 'Ver favoritos' } : {});
-    return;
-  }
-  const cmp = e.target.closest('[data-comparar]');
-  if (cmp) {
-    const [tipo, id] = cmp.dataset.comparar.split(':');
-    const r = alternarComparacao(tipo, id);
-    const max = CONFIG.comparacaoMax;
-    if (r.cheio) notificar(`Você já escolheu ${max} restaurantes. Remova um para adicionar outro.`, { href: '#/comparar', rotuloAcao: 'Ver comparação' });
-    else if (r.ativo) notificar(`${cmp.dataset.nome} entrou na comparação (${r.total} de ${max}).`, { href: '#/comparar', rotuloAcao: 'Comparar' });
-    else notificar(`${cmp.dataset.nome} saiu da comparação.`);
+  const botao = e.target.closest('[data-acao]');
+  if (botao) {
+    const [tipo, id] = botao.dataset.item.split(':');
+    const nome = botao.dataset.nome;
+    const plural = tipo === 'destinos' ? 'destinos' : 'restaurantes';
+    if (botao.dataset.acao === 'favorito') {
+      const ativo = alternarFavorito(tipo, id);
+      if (ativo) { botao.classList.remove('pulso'); void botao.offsetWidth; botao.classList.add('pulso'); }
+      notificar(ativo ? `${nome} foi adicionado aos favoritos.` : `${nome} foi removido dos favoritos.`, ativo ? { href: '#/favoritos', rotuloAcao: 'Ver favoritos' } : {});
+    } else if (botao.dataset.acao === 'comparar' || botao.dataset.acao === 'remover-comparacao') {
+      const r = alternarComparacao(tipo, id);
+      const max = CONFIG.comparacaoMax;
+      if (r.cheio) notificar(`Você já escolheu ${max} ${plural}. Remova um para adicionar outro.`, { href: '#/comparar', rotuloAcao: 'Ver comparação' });
+      else if (r.ativo) notificar(`${nome} entrou na comparação (${r.total} de ${max}).`, { href: '#/comparar', rotuloAcao: 'Comparar' });
+      else notificar(`${nome} saiu da comparação.`);
+    } else if (botao.dataset.acao === 'ideia') {
+      const ativo = alternarIdeia(id);
+      notificar(ativo ? `${nome} foi salvo nas ideias de viagem.` : `${nome} foi removido das ideias de viagem.`, ativo ? { href: '#/ideias', rotuloAcao: 'Ver ideias' } : {});
+    }
     return;
   }
   const limpar = e.target.closest('[data-limpar-comparacao]');
@@ -74,7 +77,7 @@ document.addEventListener('click', (e) => {
 });
 
 aoMudar(() => {
-  document.querySelectorAll('.btn-favorito, .btn-comparar').forEach(estadoBotao);
+  document.querySelectorAll('.btn-acao[data-acao]').forEach(estadoBotao);
   atualizarContador();
   if (['favoritos', 'comparar'].includes(rotaAtual()?.secao)) recarregar();
 });
@@ -87,6 +90,7 @@ registrar('restaurantes', paginaRestaurantes);
 registrar('restaurantes/:id', paginaRestauranteDetalhe);
 registrar('viagens', paginaViagens);
 registrar('viagens/:id', paginaDestinoDetalhe);
+registrar('ideias', paginaIdeias);
 registrar('resultados', paginaResultados);
 registrar('favoritos', paginaFavoritos);
 registrar('comparar', paginaComparar);

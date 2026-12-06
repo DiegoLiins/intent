@@ -1,3 +1,44 @@
-/* Área de viagens: identidade da seção. */
+/* Área de viagens: identidade da seção, orçamento, época do ano e ideias de viagem. */
 .area--viagens .rotulo { color: #8A5600; }
-.capa--destino { background: radial-gradient(120% 90% at 100% 0%, rgba(228, 159, 53, .45), transparent 60%), var(--azul-escuro); }
+.cartao--destino .cartao__categoria { color: #8A5600; }
+
+.orcamento { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: .92rem; }
+.orcamento__nivel { padding: 1px 8px; border-radius: var(--raio-pilula); background: #FDF1DD; color: #7A4B05; font-size: .78rem; font-weight: 700; }
+
+.meses { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; margin-top: var(--esp-2); max-width: 420px; }
+.meses span { padding: 4px 0; border-radius: 6px; background: var(--cinza-100); color: var(--cinza-400); font-size: .68rem; text-align: center; }
+.meses span.ativo { background: var(--dourado-claro); color: var(--azul-escuro); font-weight: 700; }
+
+.detalhe__subtitulo { font-size: 1rem; margin-bottom: var(--esp-2); }
+.lista-simples { margin: 0; padding-left: 1.2em; color: var(--cinza-800); display: grid; gap: 2px; }
+
+.comparacao-secao + .comparacao-secao { margin-top: var(--esp-8); }
+.comparacao-secao .barra-resultados { margin-top: 0; }
+.comparacao-secao .subtitulo { margin: 0; }
+.comparacao-dica { margin: calc(-1 * var(--esp-3)) 0 var(--esp-4); }
+.comparacao thead .texto-suave { display: block; font-size: .85rem; font-weight: 400; margin-bottom: 4px; }
+.secao-favoritos + .secao-favoritos { margin-top: var(--esp-8); }
+
+/* Ideias de viagem */
+.ideias__adicionar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--esp-3); margin-bottom: var(--esp-5); }
+.ideias__adicionar .campo { flex: 1 1 260px; max-width: 420px; }
+.ideias__resumo { margin-bottom: var(--esp-5); padding: var(--esp-3) var(--esp-4); border-radius: var(--raio); background: #FFF7E8; color: #5C3A04; font-size: .92rem; }
+.ideias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-5); align-items: start; }
+.ideias__coluna { background: var(--cinza-100); border-radius: var(--raio-g); padding: var(--esp-4); }
+.ideias__coluna h2 { font-size: 1.05rem; margin-bottom: var(--esp-3); }
+.ideias__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--esp-3); }
+.ideias__vazio { font-size: .9rem; padding: var(--esp-3) 0; }
+.ideia { display: grid; gap: var(--esp-3); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: var(--esp-4); box-shadow: var(--sombra-1); }
+.ideia__topo { display: grid; grid-template-columns: 72px 1fr; gap: var(--esp-3); align-items: center; }
+.ideia__topo img { width: 72px; height: 54px; object-fit: cover; border-radius: var(--raio-p); }
+.ideia__topo p { font-size: .82rem; }
+.ideia__nome { font-weight: 700; color: var(--texto); text-decoration: none; }
+.ideia__nome:hover { color: var(--primaria); }
+.ideia textarea { width: 100%; padding: var(--esp-2) var(--esp-3); border: 1px solid var(--borda); border-radius: var(--raio-p); background: var(--superficie); font: inherit; font-size: .92rem; resize: vertical; }
+.ideia textarea:focus-visible { border-color: var(--primaria); box-shadow: 0 0 0 3px rgba(0, 102, 158, .2); }
+.ideia__salvo { font-size: .78rem; min-height: 1em; }
+.ideia .btn--texto { justify-self: start; }
+
+@media (max-width: 1000px) {
+  .ideias { grid-template-columns: 1fr; }
+}
