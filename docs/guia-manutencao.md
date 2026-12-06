@@ -180,7 +180,8 @@ Hoje os restaurantes são fictícios e o mapa não existe. Integrar locais reais
 ### 5.2 Arquitetura recomendada
 
 ```
-Site (js/places.js)  →  POST /webhook/locais (n8n ou Make)  →  API de locais (com a chave guardada no fluxo)
+Site (js/places.js) → POST /webhook/locais (n8n ou Make) → API de locais
+                                                          (chave guardada no fluxo)
        ↑                                                                    │
        └───────────── lista normalizada de locais reais (JSON) ←────────────┘
 ```
@@ -188,7 +189,7 @@ Site (js/places.js)  →  POST /webhook/locais (n8n ou Make)  →  API de locais
 - **A chave da API de locais fica no n8n ou no Make**, nunca no site.
 - O fluxo devolve só os campos que o site usa, por exemplo:
   `{ "success": true, "fonte": "Google Places", "locais": [ { "id": "...", "nome": "...", "categoria": "italiano", "endereco": "...", "lat": -23.56, "lng": -46.65, "avaliacao": 4.6, "totalAvaliacoes": 812 } ] }`
-- No site, os locais reais devem aparecer separados dos fictícios, com o selo "Dados reais de <fonte>". Isso evita misturar avaliações reais com as demonstrativas.
+- No site, os locais reais devem aparecer separados dos fictícios, com o selo "Dados reais de (nome da fonte)". Isso evita misturar avaliações reais com as demonstrativas.
 
 ### 5.3 Exemplo mínimo com Leaflet
 
