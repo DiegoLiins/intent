@@ -4,7 +4,7 @@
 
 Plataforma web de restaurantes e viagens: a pessoa escreve o que deseja em linguagem natural e o INTENT organiza opções compatíveis.
 
-**Estado atual:** área de viagens (Prompt 06). Início, Restaurantes, Viagens, Ideias, Favoritos e Comparar funcionam; Resultados será construído nas próximas etapas.
+**Estado atual:** motor de pesquisa e recomendação (Prompt 07). Todas as telas funcionam no modo local; a integração com a API externa será feita em etapa própria.
 
 ## Executar localmente
 
@@ -46,6 +46,12 @@ js/
   cards.js              cartões, avaliação, preço, orçamento e botões de ação
   listing.js            campos de filtro e controle compartilhado das listagens
   ideas.js              ideias de viagem (etapas e anotações)
+  text.js               normalização de texto (sem dependência da interface)
+  interpreter.js        interpretação local por regras e palavras-chave
+  matcher.js            pontuação de compatibilidade e justificativas
+  search.js             fachada do motor: texto (modo local) ou filtros estruturados (API)
+tests/
+  motor.html            testes do motor, executados no navegador
   intent.js             página inicial e interpretação da intenção
   restaurants.js        área de restaurantes
   travel.js             área de viagens
@@ -107,6 +113,20 @@ Esse arquivo é público. Não coloque chaves nem senhas nele.
 - **Favoritos e comparação:** iguais aos dos restaurantes; a comparação de destinos mostra orçamento, categoria, duração, características e melhor época.
 - **Ideias de viagem** (`#/ideias`): destinos organizados em "Quero conhecer", "Planejando" e "Já visitei", com anotações de até 300 caracteres e a soma do orçamento demonstrativo dos destinos em planejamento.
 - Não há reservas, passagens ou pagamentos.
+
+## Motor de pesquisa e recomendação
+
+O motor não depende da interface e só recomenda registros que existem nos JSON. O resultado é sempre o mesmo para o mesmo texto.
+
+1. **Interpretação** (`js/interpreter.js`): o texto vira uma solicitação estruturada, com `intent` (`restaurant_search`, `travel_search`, `general_search` ou `clarification_required`) e `filters`:
+   - `restaurant`: `category`, `price` (`min`/`max` de 1 a 4), `location` (`neighborhoods`, `near_metro`), `occasion`, `additional_preferences`.
+   - `travel`: `destination_type`, `country` (`names`, `regions`), `budget` (`min_level`, `max_level`, `max_value` em R$), `duration` (`min`/`max` em dias), `travel_style`, `additional_preferences` (inclui `clima-*` e `mes-1` a `mes-12`).
+2. **Pontuação** (`js/matcher.js`): cada critério informado vale de 0 a 1 (há acertos parciais, como preço um nível acima) e é multiplicado pelo peso de `CONFIG.recomendacao.pesos`. A pontuação é a soma dividida pelos pesos **dos critérios informados**, então o que o usuário não pediu não penaliza. Registros abaixo de `pontuacaoMinima` (60) não entram; se nenhum atingir, aparecem os mais próximos, com aviso.
+3. **Resultado:** registros, pontuação (0–100), justificativa, filtros identificados, critérios atendidos e não atendidos.
+
+Para filtros vindos da futura API, use `recomendarComFiltros(solicitacao)` de `js/search.js`: os valores são validados contra o vocabulário de `js/labels.js` e os inválidos são descartados com aviso.
+
+**Testes:** com o servidor local rodando, abra `http://localhost:8080/tests/motor.html`.
 
 ## Dados
 

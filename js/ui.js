@@ -16,6 +16,7 @@ const ICONES = {
   construcao: '<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/>',
   alerta: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   local: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   metro: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l-2-4M15 21l2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/>',
   relogio: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
@@ -55,7 +56,7 @@ export const pagina = (classe, html) => `<div class="pagina ${classe}"><div clas
 
 export const seloFicticio = (texto = 'Dados fictícios') => `<span class="selo selo--ficticio">${esc(texto)}</span>`;
 
-export const normalizar = (v) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+export { normalizar } from './text.js';
 
 export function debounce(fn, ms = 160) {
   let t;

@@ -234,3 +234,32 @@
 }
 .toast a { color: var(--dourado-claro); font-weight: 600; white-space: nowrap; }
 .toast--saindo { opacity: 0; transform: translateY(8px); }
+
+/* Resultados e recomendações */
+.resultados__form { margin-bottom: var(--esp-5); }
+.resultados__campo { display: flex; gap: var(--esp-2); margin-top: var(--esp-2); }
+.resultados__campo input { flex: 1; min-width: 0; min-height: 48px; padding: 0 var(--esp-4); border: 1px solid var(--borda); border-radius: var(--raio); background: var(--superficie); font-size: 1rem; }
+.resultados__campo input:focus-visible { border-color: var(--primaria); box-shadow: 0 0 0 3px rgba(0, 102, 158, .2); }
+.interpretacao { margin-bottom: var(--esp-7); }
+.interpretacao__tipo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-3); margin-bottom: var(--esp-3); font-size: .9rem; }
+.interpretacao__filtros { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin: 0; }
+.interpretacao__filtros div { display: flex; gap: 6px; padding: 6px 12px; border-radius: var(--raio-p); background: var(--primaria-suave); font-size: .9rem; }
+.interpretacao__filtros dt { font-weight: 700; color: var(--primaria); }
+.interpretacao__filtros dt::after { content: ":"; }
+.interpretacao__filtros dd { margin: 0; color: var(--cinza-800); }
+.resultados__secao + .resultados__secao { margin-top: var(--esp-8); }
+.resultados__aviso { display: flex; align-items: center; gap: var(--esp-2); margin-bottom: var(--esp-4); padding: var(--esp-3) var(--esp-4); border-radius: var(--raio); background: #FFF7E8; color: #5C3A04; font-size: .92rem; }
+.resultados__aviso .icone { width: 18px; height: 18px; flex: none; }
+.resultados__mais { margin-top: var(--esp-4); }
+.compat { display: grid; gap: var(--esp-2); padding: var(--esp-3); border-radius: var(--raio-p); background: var(--cinza-100); }
+.compat__pontuacao { font-weight: 700; font-size: .92rem; }
+.compat--alta .compat__pontuacao { color: #11743b; }
+.compat--media .compat__pontuacao { color: #7A4B05; }
+.compat--baixa .compat__pontuacao { color: #b3261e; }
+.compat--neutra .compat__pontuacao { color: var(--texto-suave); }
+.compat__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: .85rem; }
+.compat__lista li { display: flex; gap: 6px; align-items: flex-start; }
+.compat__lista .icone { width: 15px; height: 15px; flex: none; margin-top: 3px; }
+.compat__ok .icone { color: #11743b; }
+.compat__nao { color: var(--texto-suave); }
+.compat__nao .icone { color: #b3261e; }

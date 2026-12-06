@@ -60,7 +60,7 @@ export const faixaMeses = (epoca) => `<span class="meses" role="img" aria-label=
 
 export const etiquetas = (vals, dominio, campo) => `<ul class="etiquetas">${vals.map((v) => `<li>${esc(rotulo(v, dominio, campo))}</li>`).join('')}</ul>`;
 
-export function cartaoRestaurante(r) {
+export function cartaoRestaurante(r, extra = '') {
   return `<article class="cartao">
     <img class="cartao__imagem" src="${esc(r.imagem)}" alt="${esc(r.imagemDescricao)}" width="800" height="500" loading="lazy" />
     <div class="cartao__corpo">
@@ -73,12 +73,13 @@ export function cartaoRestaurante(r) {
       <p class="cartao__info">${icone('local')}<span>${esc(r.bairro)}, ${esc(r.cidade)}</span></p>
       <p class="cartao__info">${icone('metro')}<span>${esc(textoMetro(r.metro, { curto: true }))}</span></p>
       <p class="cartao__descricao">${esc(r.descricao)}</p>
+      ${extra}
       <div class="cartao__acoes">${botaoAcao('favorito', 'restaurantes', r)}${botaoAcao('comparar', 'restaurantes', r)}</div>
     </div>
   </article>`;
 }
 
-export function cartaoDestino(d) {
+export function cartaoDestino(d, extra = '') {
   const o = d.orcamento;
   return `<article class="cartao cartao--destino">
     <img class="cartao__imagem" src="${esc(d.imagem)}" alt="${esc(d.imagemDescricao)}" width="800" height="500" loading="lazy" />
@@ -91,9 +92,10 @@ export function cartaoDestino(d) {
       <p class="cartao__info">${icone('local')}<span>${esc(d.pais)} · ${esc(rotulo(d.regiao, 'destinos', 'regiao'))}</span></p>
       <p class="cartao__descricao">${esc(d.descricao)}</p>
       <p class="orcamento"><span class="orcamento__nivel">${esc(rotulo(o.nivel, 'destinos', 'orcamento'))}</span><strong>${textoOrcamento(o)}</strong><span class="texto-suave">estimativa por pessoa</span></p>
+      ${extra}
       <div class="cartao__acoes">${botaoAcao('favorito', 'destinos', d)}${botaoAcao('comparar', 'destinos', d)}</div>
     </div>
   </article>`;
 }
 
-export const grade = (itens, cartao) => `<div class="grade-cartoes">${itens.map(cartao).join('')}</div>`;
+export const grade = (itens, cartao) => `<div class="grade-cartoes">${itens.map((i) => cartao(i)).join('')}</div>`;

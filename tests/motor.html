@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>INTENT · testes do motor de recomendação</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 32px; color: #1d2733; }
+    h1 { font-size: 1.4rem; } .ok { color: #11743b; } .falha { color: #b3261e; font-weight: 600; }
+    li { margin: 4px 0; } pre { background: #f2f4f6; padding: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Testes do motor de recomendação</h1>
+  <p>Abra esta página pelo servidor local (<code>python -m http.server 8080</code>) em <code>http://localhost:8080/tests/motor.html</code>.</p>
+  <p id="resumo">Executando…</p>
+  <ol id="lista"></ol>
+  <script type="module" src="motor.test.js"></script>
+</body>
+</html>
