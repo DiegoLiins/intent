@@ -3,39 +3,52 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="INTENT — Transformar intenção em ação." />
+  <meta name="description" content="INTENT — Transformar intenção em ação. Restaurantes e viagens a partir do que você escreve." />
   <meta name="theme-color" content="#003048" />
   <title>INTENT</title>
   <link rel="icon" href="assets/icons/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/global.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/home.css" />
-  <link rel="stylesheet" href="css/restaurants.css" />
-  <link rel="stylesheet" href="css/travel.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
-  <script type="module" src="js/app.js"></script>
+  <link rel="stylesheet" href="css/global.css?v=3" />
+  <link rel="stylesheet" href="css/components.css?v=3" />
+  <link rel="stylesheet" href="css/home.css?v=3" />
+  <link rel="stylesheet" href="css/restaurants.css?v=3" />
+  <link rel="stylesheet" href="css/travel.css?v=3" />
+  <link rel="stylesheet" href="css/responsive.css?v=3" />
+  <script type="module" src="js/app.js?v=3"></script>
 </head>
 <body>
+  <a class="pular" href="#app">Pular para o conteúdo</a>
+
   <header class="topo">
     <div class="container topo__inner">
-      <a class="marca" href="#/" aria-label="INTENT — início">
+      <a class="marca" href="#/" aria-label="INTENT, página inicial">
         <img src="assets/images/logo.png" alt="" width="36" height="36" />
-        <span>INTENT</span>
+        <span class="marca__nome">INTENT</span>
       </a>
-      <nav class="nav" aria-label="Principal">
+      <button class="topo__menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav id="nav-principal" class="nav" aria-label="Principal">
         <a href="#/" data-rota="">Início</a>
         <a href="#/restaurantes" data-rota="restaurantes">Restaurantes</a>
         <a href="#/viagens" data-rota="viagens">Viagens</a>
+        <a href="#/favoritos" data-rota="favoritos">Favoritos</a>
+        <a href="#/comparar" data-rota="comparar">Comparar</a>
       </nav>
     </div>
   </header>
 
-  <main id="app" class="container conteudo" tabindex="-1"></main>
+  <main id="app" class="conteudo" tabindex="-1"></main>
 
   <footer class="rodape">
-    <p>INTENT · Transformar intenção em ação.</p>
-    <p class="rodape__nota">Versão em construção. Os dados de demonstração são fictícios.</p>
+    <div class="container rodape__inner">
+      <div class="marca marca--rodape">
+        <img src="assets/images/logo.png" alt="" width="32" height="32" />
+        <span class="marca__nome">INTENT</span>
+      </div>
+      <p class="rodape__slogan">Transformar intenção em ação.</p>
+      <p class="rodape__nota">Projeto em desenvolvimento. Restaurantes, endereços e avaliações de demonstração são fictícios. Não há reservas nem pagamentos.</p>
+    </div>
   </footer>
 
   <noscript><p class="container">O INTENT precisa de JavaScript ativado.</p></noscript>

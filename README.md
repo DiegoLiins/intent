@@ -4,7 +4,7 @@
 
 Plataforma web de restaurantes e viagens: a pessoa escreve o que deseja em linguagem natural e o INTENT organiza opções compatíveis.
 
-**Estado atual:** estrutura inicial (Prompt 02). As funcionalidades ainda não foram implementadas.
+**Estado atual:** identidade visual e interface (Prompt 03). Página inicial completa; as demais telas têm a identidade visual pronta e o conteúdo será construído nas próximas etapas.
 
 ## Executar localmente
 
@@ -39,11 +39,15 @@ js/
   data.js               carregamento dos JSON com cache (compartilhado)
   storage.js            leitura e gravação seguras no localStorage
   api.js                configuração da futura API externa de IA
+  ui.js                 componentes visuais reutilizáveis (ícones, cabeçalhos, estados, botões)
+  area.js               estrutura compartilhada das áreas e páginas de detalhe
+  labels.js             rótulos legíveis dos valores dos dados
   intent.js             página inicial e interpretação da intenção
   restaurants.js        área de restaurantes
   travel.js             área de viagens
   recommendations.js    cálculo de recomendações e compatibilidade
   comparison.js         comparação de opções
+  favorites.js          favoritos
 data/
   restaurants.json      restaurantes fictícios
   destinations.json     destinos reais com dados indicativos
@@ -52,7 +56,22 @@ assets/
   icons/                favicon e ícone para celular
 ```
 
-Ajuste em relação à estrutura sugerida: entrou o `js/data.js`, para que `restaurants.js` e `travel.js` usem o mesmo carregador de JSON em vez de duplicar código.
+Ajustes em relação à estrutura sugerida, para evitar duplicação: `js/data.js` (carregador de JSON único), `js/ui.js` e `js/area.js` (componentes e páginas compartilhados por Restaurantes e Viagens), `js/labels.js` e `js/favorites.js`.
+
+## Telas
+
+| Rota | Tela |
+| --- | --- |
+| `#/` | Início |
+| `#/restaurantes` | Restaurantes |
+| `#/restaurantes/:id` | Detalhe do restaurante |
+| `#/viagens` | Viagens |
+| `#/viagens/:id` | Detalhe do destino |
+| `#/resultados?q=...` | Resultados |
+| `#/favoritos` | Favoritos |
+| `#/comparar` | Comparar |
+
+Sem bibliotecas externas: a fonte é a do sistema (SF Pro no Apple, Segoe UI no Windows) e os ícones são SVG próprios.
 
 ## Configuração
 

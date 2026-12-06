@@ -1,5 +1,41 @@
-/* Ajustes por tamanho de tela (mobile-first: regras para telas pequenas). */
-@media (max-width: 560px) {
-  .topo__inner { flex-direction: column; align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
-  .nav { width: 100%; justify-content: space-between; }
+/* Ajustes por largura de tela. */
+@media (max-width: 900px) {
+  .passos { grid-template-columns: 1fr; gap: var(--esp-5); }
+  .passo { grid-template-columns: 48px 1fr; column-gap: var(--esp-4); }
+  .passo__icone { grid-row: span 2; }
+}
+
+@media (max-width: 760px) {
+  .container { padding: 0 var(--esp-4); }
+  .topo__menu {
+    display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    border: 0; border-radius: var(--raio-pilula); background: transparent; color: var(--texto); cursor: pointer;
+  }
+  .topo__menu:hover { background: var(--cinza-100); }
+  .nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 2px; padding: var(--esp-2) var(--esp-4) var(--esp-4);
+    background: var(--superficie); border-bottom: 1px solid var(--borda); box-shadow: var(--sombra-2);
+    visibility: hidden; opacity: 0; transform: translateY(-6px);
+    transition: opacity var(--transicao), transform var(--transicao), visibility 0s linear 180ms;
+  }
+  .nav.aberto { visibility: visible; opacity: 1; transform: none; transition: opacity var(--transicao), transform var(--transicao), visibility 0s; }
+  .nav a { padding: var(--esp-3) var(--esp-4); border-radius: var(--raio-p); font-size: 1rem; }
+
+  .hero { padding: var(--esp-8) 0 var(--esp-7); }
+  .acessos { grid-template-columns: 1fr; }
+  .acesso { min-height: 220px; padding: var(--esp-5); }
+  .acesso__icone { top: var(--esp-5); left: var(--esp-5); }
+  .secao, .pagina { padding: var(--esp-7) 0; }
+  .painel { padding: var(--esp-5); }
+  .estado { padding: var(--esp-7) var(--esp-4); }
+  .detalhe__capa { height: 160px; }
+}
+
+@media (max-width: 480px) {
+  .intencao__rodape { flex-direction: column; align-items: stretch; padding: var(--esp-2); }
+  .intencao__rodape .btn { width: 100%; }
+  .intencao__campo { font-size: 1.05rem; min-height: 110px; }
+  .sugestoes .chips { justify-content: flex-start; }
+  .sugestoes { justify-items: start; }
 }

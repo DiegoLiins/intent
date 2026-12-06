@@ -1,20 +1,27 @@
-// Área de viagens: carregamento dos destinos, listagem, filtros e detalhes.
-// Listagem, filtros e detalhes serão implementados nas próximas etapas.
+// Área de viagens: dados, página da área e detalhes.
+// Listagem, busca e filtros serão implementados nas próximas etapas.
 import { CONFIG } from './config.js';
 import { carregarJSON } from './data.js';
+import { criarArea, criarDetalhe } from './area.js';
+import { rotulo } from './labels.js';
 
 export const carregarDestinos = () => carregarJSON(CONFIG.dados.destinos);
 
-export const paginaViagens = {
+export const paginaViagens = criarArea({
+  classe: 'area--viagens',
   titulo: 'Viagens',
-  async renderizar(raiz) {
-    raiz.innerHTML = '<h1>Viagens</h1><p>Carregando dados…</p>';
-    try {
-      const itens = await carregarDestinos();
-      raiz.innerHTML = `<h1>Viagens</h1>
-        <div class="aviso"><p>${itens.length} destinos de demonstração carregados. A listagem será construída nas próximas etapas.</p></div>`;
-    } catch (erro) {
-      raiz.innerHTML = `<h1>Viagens</h1><div class="aviso aviso--erro" role="alert"><p>${erro.message}</p></div>`;
-    }
-  },
-};
+  rotuloArea: 'Explorar o mundo',
+  iconeArea: 'viagem',
+  descricao: 'Descubra destinos pelo tipo de viagem, clima, região e orçamento.',
+  carregar: carregarDestinos,
+  textoPronto: (n) => `${n} destinos de demonstração já estão prontos para teste. Busca, filtros e cards chegam na próxima etapa.`,
+});
+
+export const paginaDestinoDetalhe = criarDetalhe({
+  classe: 'area--viagens',
+  capa: 'capa--destino',
+  iconeArea: 'viagem',
+  voltar: { href: '#/viagens', rotulo: 'Viagens' },
+  carregar: carregarDestinos,
+  meta: (d) => `${d.pais} · ${rotulo(d.regiao)}`,
+});

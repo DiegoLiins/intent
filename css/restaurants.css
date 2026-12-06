@@ -1,1 +1,3 @@
-/* Área de restaurantes. Estilos serão adicionados nas próximas etapas. */
+/* Área de restaurantes: identidade da seção. */
+.area--restaurantes .rotulo { color: var(--azul-principal); }
+.capa--restaurante { background: radial-gradient(120% 90% at 100% 0%, rgba(91, 152, 183, .65), transparent 60%), var(--azul-principal); }

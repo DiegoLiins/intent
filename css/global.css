@@ -1,38 +1,84 @@
 /* Paleta, tokens e estilos base. */
 :root {
+  /* Paleta INTENT */
   --azul-claro: #5B98B7;     /* Detalhes */
   --azul-principal: #00669E; /* Interface */
   --azul-escuro: #003048;    /* Fundos */
   --dourado: #E49F35;        /* Destaques */
   --dourado-claro: #FCB84F;  /* Acentos */
 
-  --fundo: #F3F7FA;
-  --superficie: #FFFFFF;
-  --borda: #D5E3EC;
-  --texto: #10222D;
-  --texto-suave: #4E6573;
+  /* Neutros */
+  --branco: #FFFFFF;
+  --cinza-50: #F5F7F9;
+  --cinza-100: #ECF0F3;
+  --cinza-200: #DDE3E8;
+  --cinza-400: #9AA6B0;
+  --cinza-600: #5A6873;
+  --cinza-800: #26333C;
 
-  --fonte: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --raio: 14px;
-  --esp: 16px;
+  /* Papéis */
+  --fundo: var(--cinza-50);
+  --superficie: var(--branco);
+  --borda: var(--cinza-200);
+  --texto: #0E1D27;
+  --texto-suave: var(--cinza-600);
+  --primaria: var(--azul-principal);
+  --primaria-hover: #00547F;
+  --primaria-suave: #E3F0F7;
+  --destaque: var(--dourado);
+  --erro: #B3261E;
+
+  /* Tipografia */
+  --fonte: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fonte-titulo: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Espaço, forma e movimento */
+  --esp-1: 4px; --esp-2: 8px; --esp-3: 12px; --esp-4: 16px; --esp-5: 24px; --esp-6: 32px; --esp-7: 48px; --esp-8: 72px; --esp-9: 104px;
+  --raio-p: 10px; --raio: 16px; --raio-g: 24px; --raio-pilula: 999px;
+  --sombra-1: 0 1px 2px rgba(0, 48, 72, .06), 0 1px 3px rgba(0, 48, 72, .06);
+  --sombra-2: 0 8px 24px rgba(0, 48, 72, .08), 0 2px 6px rgba(0, 48, 72, .05);
+  --sombra-3: 0 18px 48px rgba(0, 48, 72, .14);
+  --anel-foco: 0 0 0 3px var(--branco), 0 0 0 5px var(--azul-principal);
+  --transicao: 180ms cubic-bezier(.2, .7, .3, 1);
   --largura: 1160px;
+  --altura-topo: 64px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--altura-topo) + 16px); }
 body {
   margin: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   font-family: var(--fonte);
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
   background: var(--fundo);
   color: var(--texto);
+  -webkit-font-smoothing: antialiased;
 }
-img { display: block; max-width: 100%; }
-a { color: var(--azul-principal); }
-h1, h2 { line-height: 1.2; margin: 0 0 12px; }
-:focus-visible { outline: 3px solid var(--dourado); outline-offset: 2px; }
-.container { width: 100%; max-width: var(--largura); margin: 0 auto; padding: 0 var(--esp); }
-.conteudo { flex: 1; padding-top: 32px; padding-bottom: 48px; }
-.conteudo:focus { outline: none; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.15; letter-spacing: -.022em; margin: 0; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--primaria); text-underline-offset: 3px; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: none; box-shadow: var(--anel-foco); border-radius: var(--raio-p); }
+
+.container { width: 100%; max-width: var(--largura); margin: 0 auto; padding: 0 var(--esp-5); }
+.conteudo { flex: 1; outline: none; }
+.icone { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.pular {
+  position: absolute; left: var(--esp-4); top: -60px; z-index: 100;
+  background: var(--azul-escuro); color: var(--branco); padding: var(--esp-2) var(--esp-4); border-radius: var(--raio-p);
+}
+.pular:focus { top: var(--esp-3); }
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.entrada { animation: entrada 320ms cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes entrada { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
