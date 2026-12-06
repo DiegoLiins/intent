@@ -4,7 +4,7 @@
 
 Plataforma web de restaurantes e viagens: a pessoa escreve o que deseja em linguagem natural e o INTENT organiza opções compatíveis.
 
-**Estado atual:** motor de pesquisa e recomendação (Prompt 07). Todas as telas funcionam no modo local; a integração com a API externa será feita em etapa própria.
+**Estado atual:** integração com o agente externo preparada (Prompt 08). Todas as telas funcionam no modo local; o agente de IA fica desligado até o proprietário informar a URL do webhook.
 
 ## Executar localmente
 
@@ -49,9 +49,13 @@ js/
   text.js               normalização de texto (sem dependência da interface)
   interpreter.js        interpretação local por regras e palavras-chave
   matcher.js            pontuação de compatibilidade e justificativas
-  search.js             fachada do motor: texto (modo local) ou filtros estruturados (API)
+  search.js             fachada do motor: escolhe agente externo ou interpretação local
+  api.js                cliente do agente externo (POST, timeout, validação, adaptação do contrato)
 tests/
   motor.html            testes do motor, executados no navegador
+  api.html              testes do cliente da API (sem conexão externa)
+docs/
+  api-contrato.md       contrato provisório, configuração, CORS e segurança
   intent.js             página inicial e interpretação da intenção
   restaurants.js        área de restaurantes
   travel.js             área de viagens
@@ -127,6 +131,17 @@ O motor não depende da interface e só recomenda registros que existem nos JSON
 Para filtros vindos da futura API, use `recomendarComFiltros(solicitacao)` de `js/search.js`: os valores são validados contra o vocabulário de `js/labels.js` e os inválidos são descartados com aviso.
 
 **Testes:** com o servidor local rodando, abra `http://localhost:8080/tests/motor.html`.
+
+## Agente de IA externo
+
+O agente é desenvolvido pelo proprietário no n8n. O site só se comunica com ele por `js/api.js`:
+
+1. O usuário envia uma intenção.
+2. Se `CONFIG.ia.ENABLE_AI` é `true`, `AI_MODE` é `'remote'` e `N8N_WEBHOOK_URL` é válida, o site envia um `POST` com `{ message, context }`.
+3. A resposta é validada e os filtros são convertidos para o motor de recomendações local.
+4. Em qualquer falha (tempo esgotado, rede, CORS, HTTP, JSON ou contrato inválido) ou cancelamento, o site usa a interpretação local e avisa o usuário.
+
+Publicado com `N8N_WEBHOOK_URL: ''` e `ENABLE_AI: false`, ou seja, sem conexão. Para ativar, veja [docs/api-contrato.md](docs/api-contrato.md).
 
 ## Dados
 

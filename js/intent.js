@@ -21,7 +21,7 @@ const PASSOS = [
 export const paginaInicio = {
   titulo: '',
   renderizar(raiz, { consulta }) {
-    const max = CONFIG.api.maxCaracteres;
+    const max = CONFIG.ia.maxCaracteres;
     const inicial = (consulta.get('q') || '').slice(0, max);
     raiz.innerHTML = `
       <section class="hero" aria-labelledby="titulo-inicio">

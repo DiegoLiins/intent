@@ -4,20 +4,20 @@ export const CONFIG = Object.freeze({
   slogan: 'Transformar intenção em ação.',
   versao: '0.1.0',
 
-  // 'demo' = interpretação local; 'conectado' = IA externa (disponível quando api.url estiver preenchida).
-  modoPadrao: 'demo',
-
   dados: Object.freeze({
     restaurantes: 'data/restaurants.json',
     destinos: 'data/destinations.json',
   }),
 
-  // Futura API externa de IA (desenvolvida pelo proprietário do projeto).
-  api: Object.freeze({
-    url: '',            // URL HTTPS do endpoint. Vazio = modo conectado indisponível.
-    timeoutMs: 15000,   // tempo máximo de espera por resposta
-    versaoContrato: '1',
-    maxCaracteres: 500, // limite do texto enviado
+  // Integração com o agente de IA externo (n8n), mantido pelo proprietário do projeto.
+  // Instruções e contrato: docs/api-contrato.md. Este arquivo é público: nunca coloque chaves ou senhas aqui.
+  ia: Object.freeze({
+    N8N_WEBHOOK_URL: '',     // URL do webhook de produção, fornecida pelo proprietário. Vazia = IA indisponível.
+    ENABLE_AI: false,        // liga ou desliga o uso do agente externo
+    REQUEST_TIMEOUT: 15000,  // tempo máximo de espera pela resposta, em milissegundos
+    AI_MODE: 'local',        // 'local' = só interpretação local; 'remote' = agente externo, com a local como reserva
+    maxCaracteres: 500,      // limite do texto enviado
+    maxRespostaBytes: 100000, // respostas maiores são recusadas
   }),
 
   storage: Object.freeze({

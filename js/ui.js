@@ -50,7 +50,7 @@ export function estado({ iconeNome = 'construcao', titulo, texto, acoes = [], er
 }
 
 export const carregando = (texto = 'Carregando…') =>
-  `<div class="estado" role="status" aria-live="polite"><div class="spinner" aria-hidden="true"></div><p>${esc(texto)}</p></div>`;
+  `<div class="estado carregando" role="status" aria-live="polite"><div class="spinner" aria-hidden="true"></div><p>${esc(texto)}</p></div>`;
 
 export const pagina = (classe, html) => `<div class="pagina ${classe}"><div class="container">${html}</div></div>`;
 

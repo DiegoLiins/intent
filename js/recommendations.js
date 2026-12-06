@@ -1,6 +1,6 @@
 // Resultados: interpreta a intenção (modo local) e exibe as recomendações com pontuação e justificativas.
 import { CONFIG } from './config.js';
-import { descreverFiltros, pesquisarTexto, ROTULOS_INTENCAO } from './search.js';
+import { descreverFiltros, pesquisar, ROTULOS_INTENCAO } from './search.js';
 import { cabecalhoPagina, carregando, esc, estado, icone, pagina } from './ui.js';
 import { cartaoDestino, cartaoRestaurante } from './cards.js';
 
@@ -35,7 +35,7 @@ function secao(titulo, dominio, cartao, rota) {
 const formulario = (texto) => `<form class="painel resultados__form" data-refinar>
     <label for="refinar" class="rotulo">Sua intenção</label>
     <div class="resultados__campo">
-      <input id="refinar" name="q" type="search" value="${esc(texto)}" maxlength="${CONFIG.api.maxCaracteres}" autocomplete="off" />
+      <input id="refinar" name="q" type="search" value="${esc(texto)}" maxlength="${CONFIG.ia.maxCaracteres}" autocomplete="off" />
       <button type="submit" class="btn">${icone('busca')}Encontrar</button>
     </div>
   </form>`;
@@ -43,23 +43,42 @@ const formulario = (texto) => `<form class="painel resultados__form" data-refina
 export const paginaResultados = {
   titulo: 'Resultados',
   async renderizar(raiz, { consulta }) {
-    const texto = (consulta.get('q') || '').trim().slice(0, CONFIG.api.maxCaracteres);
+    const texto = (consulta.get('q') || '').trim().slice(0, CONFIG.ia.maxCaracteres);
     const topo = cabecalhoPagina({ rotulo: 'Resultados', iconeRotulo: 'faisca', titulo: 'Resultados' });
     if (!texto) {
       raiz.innerHTML = pagina('area--resultados', topo + estado({ iconeNome: 'escrever', titulo: 'Nenhuma intenção informada', texto: 'Escreva o que você procura na página inicial para ver os resultados.', acoes: [{ href: '#/', rotulo: 'Escrever intenção' }] }));
       return;
     }
     raiz.innerHTML = pagina('area--resultados', topo + formulario(texto) + carregando('Interpretando sua intenção…'));
+    const hash = location.hash;
+    const controle = new AbortController();
+    const sair = () => { if (location.hash !== hash) controle.abort(); };
+    window.addEventListener('hashchange', sair, { once: true });
     let res;
     try {
-      res = await pesquisarTexto(texto);
+      res = await pesquisar(texto, {
+        signal: controle.signal,
+        aoConsultarIA: () => {
+          const espera = raiz.querySelector('.carregando');
+          if (!espera) return;
+          espera.querySelector('p').textContent = 'Consultando o agente de IA do INTENT…';
+          espera.insertAdjacentHTML('beforeend', '<button type="button" class="btn btn--secundario btn--pequeno" data-cancelar-ia>Cancelar e usar a interpretação local</button>');
+          espera.querySelector('[data-cancelar-ia]').addEventListener('click', () => controle.abort(), { once: true });
+        },
+      });
     } catch (erro) {
+      if (location.hash !== hash) return;
       raiz.innerHTML = pagina('area--resultados', topo + formulario(texto) + estado({ iconeNome: 'alerta', erro: true, titulo: 'Não foi possível buscar recomendações', texto: erro.message }));
       return;
+    } finally {
+      window.removeEventListener('hashchange', sair);
     }
+    if (location.hash !== hash) return;
     const filtros = descreverFiltros(res.solicitacao.filters);
     const interpretacao = `<div class="interpretacao" aria-label="Como o INTENT entendeu">
-      <p class="interpretacao__tipo"><span class="selo">${esc(ROTULOS_INTENCAO[res.intent])}</span><span class="texto-suave">Interpretação local por palavras-chave (modo demonstrativo)</span></p>
+      <p class="interpretacao__tipo"><span class="selo">${esc(ROTULOS_INTENCAO[res.intent])}</span><span class="texto-suave">${res.origem === 'ia' ? 'Interpretado pelo agente de IA do INTENT' : 'Interpretação local por palavras-chave (modo demonstrativo)'}</span></p>
+      ${res.reserva ? `<p class="resultados__aviso" role="status">${icone('alerta')}O agente de IA não pôde ser usado (${esc(res.reserva.mensagem.replace(/\.$/, ''))}). Mostrando a interpretação local.</p>` : ''}
+      ${res.origem === 'ia' && res.mensagemAgente ? `<p class="interpretacao__mensagem">${esc(res.mensagemAgente)}</p>` : ''}
       ${filtros.length ? `<dl class="interpretacao__filtros">${filtros.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '<p class="texto-suave">Nenhum critério específico identificado.</p>'}
     </div>`;
     let corpo;

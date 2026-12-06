@@ -263,3 +263,5 @@
 .compat__ok .icone { color: #11743b; }
 .compat__nao { color: var(--texto-suave); }
 .compat__nao .icone { color: #b3261e; }
+.interpretacao__mensagem { margin: 0 0 var(--esp-3); color: var(--cinza-800); }
+.carregando [data-cancelar-ia] { margin-top: var(--esp-3); }

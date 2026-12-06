@@ -1,5 +1,6 @@
 // Fachada do motor: pesquisa por texto (modo local) ou por filtros estruturados (futura API externa).
 // Valida a solicitação, usa apenas registros dos JSON e devolve resultados com pontuação e justificativas.
+import { adaptarResposta, enviarIntencao, estadoIA } from './api.js';
 import { carregarTudo } from './data.js';
 import { criarCatalogo, INTENCOES, interpretar } from './interpreter.js';
 import { recomendar } from './matcher.js';
@@ -76,6 +77,29 @@ export async function pesquisarTexto(texto) {
   const cat = await catalogoCompleto();
   const solicitacao = interpretar(texto, cat.vocabulario);
   return { solicitacao, ...recomendar(solicitacao, cat) };
+}
+
+const AREA_POR_INTENCAO = { restaurant_search: 'restaurants', travel_search: 'travel' };
+
+// Fluxo completo: usa o agente externo quando habilitado e válido; em qualquer falha, a interpretação local.
+// Retorna também a origem da interpretação ('ia' ou 'local') e, se houver, o motivo do uso da reserva local.
+export async function pesquisar(texto, { signal, aoConsultarIA } = {}) {
+  const cat = await catalogoCompleto();
+  const local = interpretar(texto, cat.vocabulario);
+  const ia = estadoIA();
+  if (ia.ativo) {
+    aoConsultarIA?.();
+    try {
+      const resposta = await enviarIntencao(texto, { area: AREA_POR_INTENCAO[local.intent] || 'general', preferences: {} }, { signal });
+      const solicitacao = normalizarSolicitacao(adaptarResposta(resposta, cat.vocabulario), cat.vocabulario);
+      if (solicitacao.avisos.length) console.warn('[INTENT] Resposta do agente com valores ignorados:', solicitacao.avisos);
+      return { solicitacao, ...recomendar(solicitacao, cat), origem: 'ia', mensagemAgente: resposta.message };
+    } catch (erro) {
+      console.warn('[INTENT] Usando interpretação local:', erro.message);
+      return { solicitacao: local, ...recomendar(local, cat), origem: 'local', reserva: { tipo: erro.tipo || 'contrato', mensagem: erro.message } };
+    }
+  }
+  return { solicitacao: local, ...recomendar(local, cat), origem: 'local', motivoLocal: ia.motivo };
 }
 
 // Filtros estruturados (ex.: vindos da API externa) → recomendações.
