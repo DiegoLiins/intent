@@ -1,0 +1,219 @@
+# Guia de manutenção do INTENT
+
+Este guia explica como editar e publicar o INTENT sozinho pela IDE, como conectar um agente de IA do **n8n** ou do **Make** e como integrar uma **API de mapa** com locais reais.
+
+## 1. Abrir e rodar o projeto na IDE
+
+**Ferramentas recomendadas (todas gratuitas):**
+- [Visual Studio Code](https://code.visualstudio.com/), com a extensão **Live Server**.
+- [GitHub Desktop](https://desktop.github.com/), para baixar e enviar alterações sem usar comandos.
+
+**Primeira vez:**
+1. No GitHub Desktop: **File → Clone repository** → `DiegoLiins/intent` → escolha uma pasta (ex.: `Documentos\GitHub\intent`).
+2. No VS Code: **File → Open Folder** → a pasta clonada.
+3. Clique com o botão direito em `index.html` → **Open with Live Server**. O site abre em `http://127.0.0.1:5500`.
+   - Sem o Live Server: no terminal do VS Code, rode `python -m http.server 8080` e acesse `http://localhost:8080`.
+   - Abrir o `index.html` com dois cliques **não funciona**, porque os módulos e os JSON precisam de servidor.
+
+### Onde mudar cada coisa
+
+| Quero mudar… | Arquivo |
+| --- | --- |
+| Cores, fontes e espaçamentos | `css/global.css` (variáveis no início) |
+| Visual de botões, cartões e avisos | `css/components.css` |
+| Página inicial (textos e sugestões) | `js/intent.js` e `css/home.css` |
+| Restaurantes e destinos | `data/restaurants.json` e `data/destinations.json` |
+| Imagens dos itens | `assets/images/restaurants/` e `assets/images/destinations/` |
+| Nomes exibidos de categorias e características | `js/labels.js` |
+| Palavras que a busca entende | `js/interpreter.js` |
+| Pesos da compatibilidade e da personalização | `js/config.js` (`recomendacao` e `personalizacao`) |
+| Agente de IA (URL e liga/desliga) | `js/config.js` (bloco `ia`) |
+| Menu e rodapé | `index.html` |
+
+**Ao adicionar um restaurante ou destino:** copie um registro existente do JSON, troque o `id` (único, sem espaços) e use só valores que existem em `js/labels.js`. Registros com valores inválidos são ignorados, com aviso no console do navegador (F12).
+
+**Depois de editar CSS ou JS:** se o navegador mostrar a versão antiga, recarregue com `Ctrl + Shift + R`. Antes de publicar, aumente o número `?v=13` em todas as linhas de `index.html` (ex.: `?v=14`) para os visitantes receberem a versão nova.
+
+**Testes:** com o servidor rodando, abra `/tests/motor.html` e `/tests/api.html`. Todos devem aparecer em verde.
+
+## 2. Publicar alterações
+
+1. No GitHub Desktop, escreva um resumo da mudança e clique em **Commit to main**.
+2. Clique em **Push origin**.
+3. Em 1 a 2 minutos, o site é atualizado no GitHub Pages (`https://diegoliins.github.io/intent/`) e no Render, se estiver configurado com publicação automática.
+
+## 3. Publicar no Render
+
+O projeto é um site estático: não precisa de build nem de servidor próprio.
+
+### Opção A: pelo painel (manual)
+1. Em https://dashboard.render.com, clique em **New → Static Site**.
+2. Conecte o GitHub, se pedido, e escolha o repositório `DiegoLiins/intent`. Se ele não aparecer, clique em **Configure GitHub App** e dê acesso a esse repositório.
+3. Preencha:
+   - **Name:** `intent`
+   - **Branch:** `main`
+   - **Build Command:** deixe vazio (ou `echo ok`)
+   - **Publish Directory:** `.`
+4. Clique em **Create Static Site**. O endereço fica como `https://intent-xxxx.onrender.com`.
+
+### Opção B: Blueprint
+O arquivo `render.yaml` na raiz já descreve o site. No painel: **New → Blueprint** → escolha o repositório → **Apply**.
+
+### Depois de publicar no Render
+Acrescente o endereço do Render à lista de origens liberadas no CORS do agente (seção 4). Exemplo: `https://intent-xxxx.onrender.com`.
+
+## 4. Conectar um agente de IA
+
+O site já tem toda a comunicação pronta. O agente só precisa:
+1. receber um `POST` em JSON;
+2. transformar a frase em filtros;
+3. devolver um JSON no formato combinado;
+4. liberar o CORS para o endereço do site.
+
+O contrato completo, com todos os valores aceitos, está em `docs/api-contrato.md`. A mensagem que o site envia é:
+
+```json
+{ "message": "Quero um restaurante italiano barato para jantar.",
+  "context": { "area": "restaurants", "preferences": {} } }
+```
+
+A resposta que ele espera é:
+
+```json
+{ "success": true, "intent": "restaurant_search",
+  "filters": { "category": "italiano", "price": "economico", "location": null,
+               "occasion": "jantar", "additional_preferences": [] },
+  "message": "Encontrei opções compatíveis." }
+```
+
+### 4.1 Instruções para o modelo de IA (vale para n8n e Make)
+
+Use este texto como instrução de sistema (system prompt) do modelo:
+
+```
+Você interpreta pedidos de usuários do INTENT (restaurantes e viagens) e responde SOMENTE com um JSON válido, sem texto extra.
+Formato: {"success": true, "intent": "...", "filters": {...}, "message": "..."}
+intent: restaurant_search | travel_search | general_search | clarification_required.
+Restaurantes: category (italiano, japones, brasileiro, mexicano, hamburgueria, pizzaria, saudavel), price (economico, moderado, caro, luxo), location (nome do bairro ou null), occasion (cafe, almoco, jantar, romantico, familia, grupos, rapido), additional_preferences (vegetariano, vegano, ao-ar-livre, pet-friendly, acessivel, delivery, musica-ao-vivo, bem-avaliado).
+Viagens: destination_type (praia, natureza, cidade, historico, romantico, aventura), country (nome do país ou região: europa, asia, america-do-sul, america-do-norte, africa, oceania), budget (economico, moderado, alto, luxo, ou número em reais), duration (número de dias), travel_style (ex.: cultura, gastronomia, aventura, romantico, mergulho), additional_preferences (ex.: clima-quente, clima-frio, mes-1 a mes-12).
+Use null ou [] quando o usuário não informar um critério. Nunca invente restaurantes ou destinos.
+Se o pedido for vago, use intent "clarification_required" e faça uma pergunta curta em "message".
+```
+
+### 4.2 n8n
+
+1. Crie um workflow com o nó **Webhook**:
+   - **HTTP Method:** `POST`
+   - **Path:** por exemplo `intent`
+   - **Respond:** `Using 'Respond to Webhook' Node`
+   - Em **Options → Allowed Origins (CORS)**, informe as origens do site separadas por vírgula: `https://diegoliins.github.io,https://intent-xxxx.onrender.com,http://localhost:8080,http://127.0.0.1:5500`
+2. Adicione um nó de IA, como **AI Agent** ou **OpenAI → Message a model**:
+   - Credencial do provedor de IA **cadastrada no n8n**, nunca no site.
+   - Instrução de sistema: o texto da seção 4.1.
+   - Mensagem do usuário: `{{ $json.body.message }}`
+   - Se houver a opção, peça saída em JSON (JSON mode ou Structured Output Parser).
+3. Adicione o nó **Respond to Webhook**:
+   - **Respond With:** `JSON`
+   - **Response Body:** o JSON gerado pelo modelo. Se ele vier como texto, converta antes com `{{ JSON.parse($json.output) }}` ou com um nó **Code**.
+4. **Ative** o workflow e copie a **Production URL** do nó Webhook (não a Test URL).
+5. Teste fora do site:
+   ```
+   curl -i -X POST "SUA_PRODUCTION_URL" -H "Content-Type: application/json" -H "Origin: https://diegoliins.github.io" -d "{\"message\":\"restaurante italiano barato\",\"context\":{\"area\":\"restaurants\",\"preferences\":{}}}"
+   ```
+   A resposta deve ter `Access-Control-Allow-Origin` e o JSON do contrato.
+
+> Os nomes dos nós e das opções podem mudar um pouco conforme a versão do n8n.
+
+### 4.3 Make
+
+1. Crie um cenário com **Webhooks → Custom webhook**. Copie o endereço gerado.
+2. Adicione um módulo de IA, como **OpenAI → Create a Completion / Generate a response**:
+   - Instrução de sistema: o texto da seção 4.1.
+   - Mensagem do usuário: o campo `message` recebido pelo webhook.
+   - Peça formato de resposta JSON, se a opção existir.
+3. Adicione **Webhooks → Webhook response**:
+   - **Status:** `200`
+   - **Body:** o JSON gerado pela IA
+   - **Custom headers:** `Content-Type: application/json` e `Access-Control-Allow-Origin: https://diegoliins.github.io` (ou a origem do Render)
+4. Ative o cenário com **Scheduling → Immediately**.
+
+**Atenção ao CORS no Make:** como o site envia JSON, o navegador faz antes uma requisição `OPTIONS` (preflight). Não testei se o webhook do Make responde a essa requisição com os cabeçalhos de CORS. Teste com:
+
+```
+curl -i -X OPTIONS "SUA_URL_DO_MAKE" -H "Origin: https://diegoliins.github.io" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: content-type"
+```
+
+Se a resposta não trouxer `Access-Control-Allow-Origin`, o navegador bloqueia a chamada e o site usa a interpretação local. Nesse caso, há duas saídas: usar o n8n, que tem a opção de CORS no Webhook, ou colocar um intermediário pequeno (por exemplo, um Cloudflare Worker) que responda ao `OPTIONS` e repasse o `POST` ao Make.
+
+### 4.4 Ligar o agente no site
+
+Em `js/config.js`, preencha o bloco `ia`, faça commit e push:
+
+```js
+ia: Object.freeze({
+  N8N_WEBHOOK_URL: 'https://SUA_URL_DO_WEBHOOK',  // vale também para a URL do Make
+  ENABLE_AI: true,
+  REQUEST_TIMEOUT: 15000,
+  AI_MODE: 'remote',
+  ...
+}),
+```
+
+Na tela de Resultados deve aparecer "Interpretado pelo agente de IA do INTENT". Se aparecer o aviso de uso da interpretação local, o motivo é mostrado na tela e no console (F12).
+
+**Segurança:** a URL do webhook fica visível no site. Nunca coloque chaves de IA no código. Elas ficam só nas credenciais do n8n ou do Make. Se possível, limite a quantidade de execuções por minuto no fluxo.
+
+## 5. Mapa e locais reais
+
+Hoje os restaurantes são fictícios e o mapa não existe. Integrar locais reais envolve duas partes diferentes: **mostrar o mapa** e **buscar os locais**.
+
+### 5.1 Opções
+
+| Necessidade | Opção | Chave | Observações |
+| --- | --- | --- | --- |
+| Mostrar o mapa | **Leaflet + OpenStreetMap** | Não | Gratuito. Exige o crédito "© OpenStreetMap" e segue a política de uso dos servidores do OSM. Para muito tráfego, use um provedor como MapTiler ou Stadia. |
+| Mostrar o mapa | **Google Maps JavaScript API** | Sim | Exige faturamento ativo. A chave pode ficar no site se for restrita ao seu domínio (HTTP referrers). |
+| Buscar locais reais | **Google Places API** | Sim | Traz nota, horários e fotos. Os termos do Google restringem exibir esses dados em mapas que não sejam do Google: confira antes de combinar com Leaflet. |
+| Buscar locais reais | **Foursquare Places API** | Sim | Locais por categoria e proximidade. |
+| Buscar locais reais | **OpenStreetMap (Overpass API)** | Não | Gratuito, sem avaliações. Ex.: restaurantes com `cuisine=italian` numa área. |
+
+### 5.2 Arquitetura recomendada
+
+```
+Site (js/places.js)  →  POST /webhook/locais (n8n ou Make)  →  API de locais (com a chave guardada no fluxo)
+       ↑                                                                    │
+       └───────────── lista normalizada de locais reais (JSON) ←────────────┘
+```
+
+- **A chave da API de locais fica no n8n ou no Make**, nunca no site.
+- O fluxo devolve só os campos que o site usa, por exemplo:
+  `{ "success": true, "fonte": "Google Places", "locais": [ { "id": "...", "nome": "...", "categoria": "italiano", "endereco": "...", "lat": -23.56, "lng": -46.65, "avaliacao": 4.6, "totalAvaliacoes": 812 } ] }`
+- No site, os locais reais devem aparecer separados dos fictícios, com o selo "Dados reais de <fonte>". Isso evita misturar avaliações reais com as demonstrativas.
+
+### 5.3 Exemplo mínimo com Leaflet
+
+1. Baixe o Leaflet (https://leafletjs.com/download.html) e coloque `leaflet.js` e `leaflet.css` em `assets/vendor/leaflet/`. Usar arquivos locais mantém a política de segurança (CSP) atual.
+2. Em `index.html`, inclua `<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">` e `<script src="assets/vendor/leaflet/leaflet.js"></script>` antes do `js/app.js`.
+3. Na CSP do `index.html`, libere as imagens do mapa: acrescente `https://*.tile.openstreetmap.org` em `img-src`.
+4. Onde quiser o mapa, crie `<div id="mapa" style="height:360px"></div>` e use:
+
+```js
+const mapa = L.map('mapa').setView([-23.5505, -46.6333], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap', maxZoom: 19,
+}).addTo(mapa);
+for (const local of locais) {
+  L.marker([local.lat, local.lng]).addTo(mapa).bindPopup(local.nome);
+}
+```
+
+5. Para buscar os `locais`, use o mesmo padrão de `js/api.js`: `POST` com timeout, validação da resposta e aviso quando o serviço estiver fora do ar.
+
+## 6. Lista rápida
+
+- [ ] Projeto aberto no VS Code e rodando com o Live Server
+- [ ] GitHub Desktop conectado ao `DiegoLiins/intent`
+- [ ] Site no Render (painel ou Blueprint)
+- [ ] Agente no n8n ou no Make respondendo no formato do contrato, com CORS liberado
+- [ ] `js/config.js` com a URL do webhook, `ENABLE_AI: true` e `AI_MODE: 'remote'`
+- [ ] Se usar mapa: Leaflet em `assets/vendor/`, CSP atualizada e chave da API de locais apenas no fluxo

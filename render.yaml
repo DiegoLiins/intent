@@ -1,0 +1,21 @@
+# Blueprint do Render: publica o INTENT como Static Site, direto da branch main, sem build.
+services:
+  - type: web
+    name: intent
+    runtime: static
+    repo: https://github.com/DiegoLiins/intent
+    branch: main
+    autoDeploy: true
+    buildCommand: echo "Site estático: sem build"
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin

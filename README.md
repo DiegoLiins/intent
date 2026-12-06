@@ -23,6 +23,8 @@ Testes no navegador, com o servidor rodando: http://localhost:8080/tests/motor.h
 
 Versão publicada: https://diegoliins.github.io/intent/
 
+Guia para editar, publicar e integrar serviços: [docs/guia-manutencao.md](docs/guia-manutencao.md).
+
 ## Estrutura
 
 ```
@@ -61,6 +63,8 @@ tests/
 docs/
   api-contrato.md       contrato provisório, configuração, CORS e segurança
   auditoria.md          relatório da auditoria final
+  guia-manutencao.md    como editar pela IDE, publicar (GitHub Pages e Render), conectar n8n ou Make e integrar mapas
+render.yaml             Blueprint do Render (Static Site, sem build)
   intent.js             página inicial e interpretação da intenção
   restaurants.js        área de restaurantes
   travel.js             área de viagens
