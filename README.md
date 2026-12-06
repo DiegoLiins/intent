@@ -21,7 +21,9 @@ Qualquer servidor estático funciona, como a extensão Live Server do VS Code. N
 
 Testes no navegador, com o servidor rodando: http://localhost:8080/tests/motor.html e http://localhost:8080/tests/api.html.
 
-Versão publicada: https://diegoliins.github.io/intent/
+Versões publicadas (atualizadas a cada push na `main`):
+- GitHub Pages: https://diegoliins.github.io/intent/
+- Render: https://intent-9yqw.onrender.com
 
 Guia para editar, publicar e integrar serviços: [docs/guia-manutencao.md](docs/guia-manutencao.md).
 

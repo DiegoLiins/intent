@@ -44,6 +44,8 @@ Este guia explica como editar e publicar o INTENT sozinho pela IDE, como conecta
 
 ## 3. Publicar no Render
 
+O INTENT já está publicado no Render em **https://intent-9yqw.onrender.com** (serviço `intent`, Static Site, publicação automática a cada push na `main`). As opções abaixo servem para recriar o serviço, se for preciso.
+
 O projeto é um site estático: não precisa de build nem de servidor próprio.
 
 ### Opção A: pelo painel (manual)
@@ -60,7 +62,7 @@ O projeto é um site estático: não precisa de build nem de servidor próprio.
 O arquivo `render.yaml` na raiz já descreve o site. No painel: **New → Blueprint** → escolha o repositório → **Apply**.
 
 ### Depois de publicar no Render
-Acrescente o endereço do Render à lista de origens liberadas no CORS do agente (seção 4). Exemplo: `https://intent-xxxx.onrender.com`.
+Acrescente o endereço do Render à lista de origens liberadas no CORS do agente (seção 4): `https://intent-9yqw.onrender.com`.
 
 ## 4. Conectar um agente de IA
 
@@ -106,7 +108,7 @@ Se o pedido for vago, use intent "clarification_required" e faça uma pergunta c
    - **HTTP Method:** `POST`
    - **Path:** por exemplo `intent`
    - **Respond:** `Using 'Respond to Webhook' Node`
-   - Em **Options → Allowed Origins (CORS)**, informe as origens do site separadas por vírgula: `https://diegoliins.github.io,https://intent-xxxx.onrender.com,http://localhost:8080,http://127.0.0.1:5500`
+   - Em **Options → Allowed Origins (CORS)**, informe as origens do site separadas por vírgula: `https://diegoliins.github.io,https://intent-9yqw.onrender.com,http://localhost:8080,http://127.0.0.1:5500`
 2. Adicione um nó de IA, como **AI Agent** ou **OpenAI → Message a model**:
    - Credencial do provedor de IA **cadastrada no n8n**, nunca no site.
    - Instrução de sistema: o texto da seção 4.1.

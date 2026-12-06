@@ -144,7 +144,7 @@ Access-Control-Allow-Headers: Content-Type, Accept
 Access-Control-Max-Age: 86400
 ```
 
-- Use a origem exata (`https://diegoliins.github.io`, sem barra no fim e sem o caminho `/intent`). Evite `*`.
+- Use as origens exatas, sem barra no fim e sem caminho: `https://diegoliins.github.io` (GitHub Pages) e `https://intent-9yqw.onrender.com` (Render). Evite `*`.
 - Para testes locais, acrescente `http://localhost:8080`.
 - O `OPTIONS` deve responder com status 204 ou 200.
 
