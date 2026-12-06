@@ -127,7 +127,7 @@ Em qualquer falha, o site usa a interpretação local e mostra um aviso ao usuá
 | --- | --- |
 | Tempo esgotado (`REQUEST_TIMEOUT`) | `timeout` |
 | Usuário clica em "Cancelar e usar a interpretação local" | `cancelado` |
-| Sem rede ou CORS bloqueado | `rede` |
+| Sem rede, n8n fora do ar ou CORS bloqueado | `rede` |
 | HTTP diferente de 2xx | `http` |
 | Corpo que não é JSON | `json` |
 | JSON fora do contrato | `contrato` |

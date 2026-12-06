@@ -135,7 +135,7 @@ export function descreverFiltros(filters = {}) {
   const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   if (r) {
     if (r.category.length) itens.push(['Categoria', r.category.map((c) => rotulo(c, 'restaurantes', 'categoria')).join(', ')]);
-    if (r.price) itens.push(['Preço', r.price.min > 1 && (r.price.max ?? 4) === 4 ? `a partir de ${'$'.repeat(r.price.min)}` : `até ${'$'.repeat(r.price.max ?? 4)}`]);
+    if (r.price) itens.push(['Preço', r.price.min > 1 && (r.price.max ?? 4) === 4 ? `a partir de ${'$'.repeat(r.price.min)}` : r.price.min > 1 ? `${'$'.repeat(r.price.min)} a ${'$'.repeat(r.price.max)}` : `até ${'$'.repeat(r.price.max ?? 4)}`]);
     if (r.location?.neighborhoods.length) itens.push(['Bairro', r.location.neighborhoods.join(', ')]);
     if (r.location?.near_metro) itens.push(['Metrô', r.location.near_metro === 'muito-perto' ? 'até 300 m' : 'até 800 m']);
     if (r.occasion.length) itens.push(['Ocasião', r.occasion.map((o) => rotulo(o, 'restaurantes', ['cafe', 'almoco', 'jantar'].includes(o) ? 'refeicoes' : 'caracteristicas')).join(', ')]);
@@ -147,7 +147,7 @@ export function descreverFiltros(filters = {}) {
     if (t.country) itens.push(['Lugar', [...t.country.names, ...t.country.regions.map((x) => rotulo(x, 'destinos', 'regiao'))].join(', ')]);
     if (t.budget) {
       const b = t.budget;
-      itens.push(['Orçamento', b.max_value ? `até R$ ${b.max_value.toLocaleString('pt-BR')}` : b.min_level ? rotulo(b.min_level, 'destinos', 'orcamento') : `até ${rotulo(b.max_level, 'destinos', 'orcamento').toLowerCase()}`]);
+      itens.push(['Orçamento', b.max_value ? `até R$ ${b.max_value.toLocaleString('pt-BR')}` : b.min_level && b.max_level ? `${rotulo(b.min_level, 'destinos', 'orcamento')} a ${rotulo(b.max_level, 'destinos', 'orcamento').toLowerCase()}` : b.min_level ? rotulo(b.min_level, 'destinos', 'orcamento') : `até ${rotulo(b.max_level, 'destinos', 'orcamento').toLowerCase()}`]);
     }
     if (t.duration) itens.push(['Duração', t.duration.min === t.duration.max ? `${t.duration.min} dias` : t.duration.max >= 60 ? `${t.duration.min}+ dias` : `${t.duration.min ?? 1} a ${t.duration.max} dias`]);
     if (t.travel_style.length) itens.push(['Estilo', t.travel_style.map((e) => rotulo(e, 'destinos', 'caracteristicas')).join(', ')]);

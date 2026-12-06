@@ -90,7 +90,7 @@ export async function enviarIntencao(message, contexto = {}, { signal, cfg = CON
   } catch (erro) {
     if (estourou) throw new ErroApi('timeout', `O agente não respondeu em ${Math.round(cfg.REQUEST_TIMEOUT / 1000)} s.`);
     if (controle.signal.aborted) throw new ErroApi('cancelado', 'A consulta ao agente foi cancelada.');
-    throw new ErroApi('rede', 'Não foi possível conectar ao agente (rede indisponível ou CORS não liberado).', { causa: erro.message });
+    throw new ErroApi('rede', 'Não foi possível conectar ao agente: rede indisponível ou CORS não liberado.', { causa: erro.message });
   } finally {
     clearTimeout(timer);
     signal?.removeEventListener('abort', cancelar);

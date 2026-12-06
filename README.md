@@ -4,7 +4,7 @@
 
 Plataforma web de restaurantes e viagens: a pessoa escreve o que deseja em linguagem natural e o INTENT organiza opções compatíveis.
 
-**Estado atual:** personalização adaptativa (Prompt 09). Todas as telas funcionam no modo local; o agente de IA fica desligado até o proprietário informar a URL do webhook.
+**Estado atual:** MVP auditado (Prompt 10). Todas as telas funcionam no modo local; o agente de IA fica desligado até o proprietário informar a URL do webhook. Relatório: [docs/auditoria.md](docs/auditoria.md).
 
 ## Executar localmente
 
@@ -18,6 +18,8 @@ O app usa módulos JavaScript e carrega arquivos JSON. Por isso, ele **não func
 4. Para parar o servidor, use `Ctrl + C`.
 
 Qualquer servidor estático funciona, como a extensão Live Server do VS Code. Não há build nem dependências.
+
+Testes no navegador, com o servidor rodando: http://localhost:8080/tests/motor.html e http://localhost:8080/tests/api.html.
 
 Versão publicada: https://diegoliins.github.io/intent/
 
@@ -58,6 +60,7 @@ tests/
   api.html              testes do cliente da API (sem conexão externa)
 docs/
   api-contrato.md       contrato provisório, configuração, CORS e segurança
+  auditoria.md          relatório da auditoria final
   intent.js             página inicial e interpretação da intenção
   restaurants.js        área de restaurantes
   travel.js             área de viagens

@@ -1,7 +1,7 @@
 // Ponto de entrada: registra as rotas, controla o menu, favoritos e comparação, e inicia a aplicação.
 import { CONFIG } from './config.js';
 import { iniciar, recarregar, registrar, rotaAtual } from './router.js';
-import { estado, notificar, pagina } from './ui.js';
+import { cabecalhoPagina, estado, notificar, pagina } from './ui.js';
 import { estadoBotao } from './cards.js';
 import { alternarComparacao, alternarFavorito, alternarIdeia, aoMudar, limparComparacao, totalComparacao } from './selections.js';
 import { paginaInicio } from './intent.js';
@@ -17,7 +17,7 @@ import { avaliar, registrarInteracao } from './personalization.js';
 const paginaNaoEncontrada = {
   titulo: 'Página não encontrada',
   renderizar(raiz) {
-    raiz.innerHTML = pagina('', estado({ iconeNome: 'busca', titulo: 'Página não encontrada', texto: 'O endereço acessado não existe.', acoes: [{ href: '#/', rotulo: 'Voltar ao início' }] }));
+    raiz.innerHTML = pagina('', cabecalhoPagina({ rotulo: 'Erro 404', iconeRotulo: 'alerta', titulo: 'Página não encontrada' }) + estado({ iconeNome: 'busca', titulo: 'Este endereço não existe', texto: 'Confira o link ou volte para o início.', acoes: [{ href: '#/', rotulo: 'Voltar ao início' }] }));
   },
 };
 

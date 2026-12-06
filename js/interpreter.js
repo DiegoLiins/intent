@@ -146,6 +146,7 @@ export function interpretar(textoOriginal, catalogo) {
   const querAcessibilidade = Boolean(encontrar(texto, 'acessibilidade|cadeirantes?|cadeira de rodas'));
   const barato1 = encontrar(texto, 'muito barat[oa]s?|baratinh[oa]s?');
   const barato = barato1 || encontrar(texto, `barat[oa]s?|economic[oa]s?|em conta|baixo custo|bom preco|preco bom|precos? justos?${querAcessibilidade ? '' : '|acessive(l|is)'}`);
+  const medio = encontrar(texto, 'intermediari[oa]s?|moderad[oa]s?|preco medio|medi[oa]s? (de )?preco|nem car[oa] nem barat[oa]|meio termo');
   const caro = encontrar(texto, 'car[oa]s?|sofisticad[oa]s?|requintad[oa]s?|chique|luxo|luxuos[oa]s?|exclusiv[oa]s?|alta gastronomia');
   const dinheiro = valorMonetario(texto);
 
@@ -187,7 +188,7 @@ export function interpretar(textoOriginal, catalogo) {
   else if (pontosV && !sinaisR) intent = 'travel_search';
   else if (sinaisR && pontosV) intent = sinaisR >= 2 * pontosV ? 'restaurant_search' : pontosV >= 2 * sinaisR ? 'travel_search' : 'general_search';
   else {
-    const compartilhados = occasion.length + estilos.length + prefsR.length + climas.length + (barato || caro || dinheiro ? 1 : 0);
+    const compartilhados = occasion.length + estilos.length + prefsR.length + climas.length + (barato || caro || medio || dinheiro ? 1 : 0);
     if (!compartilhados) return esclarecer(textoOriginal, termos, 'Não identifiquei se você procura um restaurante ou uma viagem.');
     intent = 'general_search';
   }
@@ -196,6 +197,7 @@ export function interpretar(textoOriginal, catalogo) {
   if (intent !== 'travel_search') {
     let price = null;
     if (dinheiro && intent === 'restaurant_search') { price = { min: 1, max: nivelPorValor(dinheiro.valor) }; termos.push({ trecho: dinheiro.trecho, campo: 'price', valor: price }); }
+    else if (medio) { price = { min: 2, max: 3 }; termos.push({ trecho: medio, campo: 'price', valor: price }); }
     else if (barato) { price = { min: 1, max: barato1 ? 1 : 2 }; termos.push({ trecho: barato, campo: 'price', valor: price }); }
     else if (caro) { price = { min: 3, max: 4 }; termos.push({ trecho: caro, campo: 'price', valor: price }); }
     filtros.restaurant = {
@@ -209,9 +211,10 @@ export function interpretar(textoOriginal, catalogo) {
   if (intent !== 'restaurant_search') {
     let budget = null;
     if (dinheiro) budget = { min_level: null, max_level: null, max_value: dinheiro.valor };
+    else if (medio) budget = { min_level: 2, max_level: 3, max_value: null };
     else if (barato) budget = { min_level: null, max_level: barato1 ? 1 : 2, max_value: null };
     else if (caro) budget = { min_level: 4, max_level: null, max_value: null };
-    if (budget) termos.push({ trecho: dinheiro?.trecho || barato || caro, campo: 'budget', valor: budget });
+    if (budget) termos.push({ trecho: dinheiro?.trecho || medio || barato || caro, campo: 'budget', valor: budget });
     filtros.travel = {
       destination_type: destinationType,
       country: regioes.length || paises.length ? { names: paises, regions: regioes } : null,

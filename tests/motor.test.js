@@ -55,6 +55,13 @@ caso('Bairro citado no texto', () => {
   igual(s.filters.restaurant.location.neighborhoods, ['Centro'], 'bairro');
   igual(r.restaurantes.itens[0].item.id, 'burger-norte', 'primeiro');
 });
+caso('Japonês intermediário vira faixa média', () => {
+  const { s, r } = pesquisar('restaurante japonês intermediário');
+  igual(s.filters.restaurant.category, ['japones'], 'categoria');
+  igual(s.filters.restaurant.price, { min: 2, max: 3 }, 'preço');
+  const top = r.restaurantes.itens[0].item;
+  certo(top.categoria === 'japones' && top.preco >= 2 && top.preco <= 3, 'japonês de preço médio primeiro');
+});
 caso('Valor em reais vira faixa de preço', () => {
   const { s } = pesquisar('jantar até R$ 60');
   igual(s.filters.restaurant.price, { min: 1, max: 2 }, 'preço');
