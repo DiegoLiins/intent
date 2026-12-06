@@ -12,6 +12,7 @@ import { paginaFavoritos } from './favorites.js';
 import { paginaComparar } from './comparison.js';
 import { paginaIdeias } from './ideas.js';
 import { paginaPreferencias } from './preferences.js';
+import { iniciarTema } from './theme.js';
 import { avaliar, registrarInteracao } from './personalization.js';
 
 const paginaNaoEncontrada = {
@@ -101,5 +102,6 @@ registrar('preferencias', paginaPreferencias);
 registrar('resultados', paginaResultados);
 registrar('favoritos', paginaFavoritos);
 registrar('comparar', paginaComparar);
+iniciarTema();
 atualizarContador();
 iniciar(document.getElementById('app'), { naoEncontrada: paginaNaoEncontrada, onMudar: marcarNavegacao });

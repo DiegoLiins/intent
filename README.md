@@ -44,6 +44,8 @@ js/
   router.js             roteamento por hash (#/rota), compatível com GitHub Pages
   data.js               acesso aos dados para todos os módulos (carrega, valida e guarda em cache)
   storage.js            leitura e gravação seguras no localStorage
+  theme-boot.js         aplica o tema salvo antes da primeira pintura (evita piscar)
+  theme.js              botão de modo claro/escuro e preferência salva
   api.js                configuração da futura API externa de IA
   ui.js                 componentes visuais reutilizáveis (ícones, cabeçalhos, estados, botões)
   labels.js             vocabulário dos dados (valores aceitos e rótulos)
@@ -153,6 +155,10 @@ O agente é desenvolvido pelo proprietário no n8n. O site só se comunica com e
 4. Em qualquer falha (tempo esgotado, rede, CORS, HTTP, JSON ou contrato inválido) ou cancelamento, o site usa a interpretação local e avisa o usuário.
 
 Publicado com `N8N_WEBHOOK_URL: ''` e `ENABLE_AI: false`, ou seja, sem conexão. Para ativar, veja [docs/api-contrato.md](docs/api-contrato.md).
+
+## Modo claro e escuro
+
+O botão de sol/lua no cabeçalho alterna entre os temas. A escolha fica salva no `localStorage` (campo `tema`); sem escolha, o site segue o tema do sistema. As cores dos dois temas ficam em `css/global.css` (`:root` e `:root[data-tema="escuro"]`).
 
 ## Personalização
 

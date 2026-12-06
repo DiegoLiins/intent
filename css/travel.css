@@ -1,9 +1,9 @@
 /* Área de viagens: identidade da seção, orçamento, época do ano e ideias de viagem. */
-.area--viagens .rotulo { color: #8A5600; }
-.cartao--destino .cartao__categoria { color: #8A5600; }
+.area--viagens .rotulo { color: var(--dourado-rotulo); }
+.cartao--destino .cartao__categoria { color: var(--dourado-rotulo); }
 
 .orcamento { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: .92rem; }
-.orcamento__nivel { padding: 1px 8px; border-radius: var(--raio-pilula); background: #FDF1DD; color: #7A4B05; font-size: .78rem; font-weight: 700; }
+.orcamento__nivel { padding: 1px 8px; border-radius: var(--raio-pilula); background: var(--dourado-suave); color: var(--dourado-texto); font-size: .78rem; font-weight: 700; }
 
 .meses { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; margin-top: var(--esp-2); max-width: 420px; }
 .meses span { padding: 4px 0; border-radius: 6px; background: var(--cinza-100); color: var(--cinza-400); font-size: .68rem; text-align: center; }
@@ -22,7 +22,7 @@
 /* Ideias de viagem */
 .ideias__adicionar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--esp-3); margin-bottom: var(--esp-5); }
 .ideias__adicionar .campo { flex: 1 1 260px; max-width: 420px; }
-.ideias__resumo { margin-bottom: var(--esp-5); padding: var(--esp-3) var(--esp-4); border-radius: var(--raio); background: #FFF7E8; color: #5C3A04; font-size: .92rem; }
+.ideias__resumo { margin-bottom: var(--esp-5); padding: var(--esp-3) var(--esp-4); border-radius: var(--raio); background: var(--aviso-fundo); color: var(--aviso-texto); font-size: .92rem; }
 .ideias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-5); align-items: start; }
 .ideias__coluna { background: var(--cinza-100); border-radius: var(--raio-g); padding: var(--esp-4); }
 .ideias__coluna h2 { font-size: 1.05rem; margin-bottom: var(--esp-3); }

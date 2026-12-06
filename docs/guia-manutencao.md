@@ -19,7 +19,7 @@ Este guia explica como editar e publicar o INTENT sozinho pela IDE, como conecta
 
 | Quero mudar… | Arquivo |
 | --- | --- |
-| Cores, fontes e espaçamentos | `css/global.css` (variáveis no início) |
+| Cores, fontes e espaçamentos | `css/global.css` (variáveis no início; tema escuro em `:root[data-tema="escuro"]`) |
 | Visual de botões, cartões e avisos | `css/components.css` |
 | Página inicial (textos e sugestões) | `js/intent.js` e `css/home.css` |
 | Restaurantes e destinos | `data/restaurants.json` e `data/destinations.json` |

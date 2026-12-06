@@ -6,6 +6,7 @@
 }
 
 @media (max-width: 960px) {
+  .topo__inner .tema-botao { margin-left: auto; }
   .topo__menu {
     display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
     border: 0; border-radius: var(--raio-pilula); background: transparent; color: var(--texto); cursor: pointer;
