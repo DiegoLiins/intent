@@ -1,320 +1,784 @@
 {
- "_meta": {
-  "aviso": "Destinos reais com custo, duração e época apenas indicativos, para demonstração.",
-  "versao": 1
- },
- "itens": [
-  {
-   "id": "rio-de-janeiro",
-   "nome": "Rio de Janeiro",
-   "pais": "Brasil",
-   "regiao": "america-do-sul",
-   "tipos": [
-    "praia",
-    "cultura",
-    "natureza"
-   ],
-   "clima": "quente",
-   "custo": 2,
-   "duracaoDias": 5,
-   "melhorEpoca": "dez–mar",
-   "descricao": "Praias famosas, Cristo Redentor e Pão de Açúcar.",
-   "atracoes": [
-    "Cristo Redentor",
-    "Pão de Açúcar",
-    "Praia de Copacabana"
-   ],
-   "cor": "#1F8CA8",
-   "ficticio": true
+  "_meta": {
+    "versao": 2,
+    "tipo": "destinos",
+    "ficticio": false,
+    "demonstrativo": true,
+    "aviso": "Destinos reais. Orçamento, duração e época são estimativas demonstrativas e não devem ser usados para planejar uma viagem real.",
+    "orcamento": {
+      "referencia": "por pessoa, para a duração sugerida, com hospedagem, alimentação e passeios, sem passagem aérea",
+      "niveis": {
+        "1": "econômico",
+        "2": "moderado",
+        "3": "alto",
+        "4": "luxo"
+      }
+    },
+    "imagens": "Ilustrações vetoriais locais, criadas para o projeto."
   },
-  {
-   "id": "fernando-de-noronha",
-   "nome": "Fernando de Noronha",
-   "pais": "Brasil",
-   "regiao": "america-do-sul",
-   "tipos": [
-    "praia",
-    "natureza",
-    "aventura"
-   ],
-   "clima": "quente",
-   "custo": 4,
-   "duracaoDias": 6,
-   "melhorEpoca": "ago–dez",
-   "descricao": "Arquipélago com mergulho, golfinhos e praias preservadas.",
-   "atracoes": [
-    "Baía do Sancho",
-    "Mergulho",
-    "Mirante dos Golfinhos"
-   ],
-   "cor": "#0E7E7A",
-   "ficticio": true
-  },
-  {
-   "id": "gramado",
-   "nome": "Gramado",
-   "pais": "Brasil",
-   "regiao": "america-do-sul",
-   "tipos": [
-    "gastronomia",
-    "cultura"
-   ],
-   "clima": "frio",
-   "custo": 2,
-   "duracaoDias": 4,
-   "melhorEpoca": "jun–ago",
-   "descricao": "Serra gaúcha com chocolate, fondue e clima de montanha.",
-   "atracoes": [
-    "Lago Negro",
-    "Rua Coberta",
-    "Vinícolas"
-   ],
-   "cor": "#7A4E2C",
-   "ficticio": true
-  },
-  {
-   "id": "buenos-aires",
-   "nome": "Buenos Aires",
-   "pais": "Argentina",
-   "regiao": "america-do-sul",
-   "tipos": [
-    "cultura",
-    "gastronomia"
-   ],
-   "clima": "temperado",
-   "custo": 2,
-   "duracaoDias": 5,
-   "melhorEpoca": "mar–mai",
-   "descricao": "Tango, parrillas e arquitetura europeia.",
-   "atracoes": [
-    "Caminito",
-    "Recoleta",
-    "Teatro Colón"
-   ],
-   "cor": "#3B6EA5",
-   "ficticio": true
-  },
-  {
-   "id": "patagonia",
-   "nome": "Patagônia",
-   "pais": "Argentina/Chile",
-   "regiao": "america-do-sul",
-   "tipos": [
-    "natureza",
-    "aventura"
-   ],
-   "clima": "frio",
-   "custo": 4,
-   "duracaoDias": 10,
-   "melhorEpoca": "nov–mar",
-   "descricao": "Geleiras, trilhas e paisagens extremas.",
-   "atracoes": [
-    "Perito Moreno",
-    "Torres del Paine",
-    "El Chaltén"
-   ],
-   "cor": "#4D7C8F",
-   "ficticio": true
-  },
-  {
-   "id": "lisboa",
-   "nome": "Lisboa",
-   "pais": "Portugal",
-   "regiao": "europa",
-   "tipos": [
-    "cultura",
-    "gastronomia"
-   ],
-   "clima": "temperado",
-   "custo": 3,
-   "duracaoDias": 5,
-   "melhorEpoca": "abr–out",
-   "descricao": "Bondes, miradouros, fado e pastéis de nata.",
-   "atracoes": [
-    "Alfama",
-    "Belém",
-    "Bairro Alto"
-   ],
-   "cor": "#C0812E",
-   "ficticio": true
-  },
-  {
-   "id": "roma",
-   "nome": "Roma",
-   "pais": "Itália",
-   "regiao": "europa",
-   "tipos": [
-    "cultura",
-    "gastronomia"
-   ],
-   "clima": "temperado",
-   "custo": 3,
-   "duracaoDias": 5,
-   "melhorEpoca": "abr–jun",
-   "descricao": "História a céu aberto e a melhor cozinha italiana.",
-   "atracoes": [
-    "Coliseu",
-    "Vaticano",
-    "Trastevere"
-   ],
-   "cor": "#A0522D",
-   "ficticio": true
-  },
-  {
-   "id": "paris",
-   "nome": "Paris",
-   "pais": "França",
-   "regiao": "europa",
-   "tipos": [
-    "cultura",
-    "gastronomia"
-   ],
-   "clima": "temperado",
-   "custo": 4,
-   "duracaoDias": 6,
-   "melhorEpoca": "abr–jun",
-   "descricao": "Museus, cafés e a Torre Eiffel.",
-   "atracoes": [
-    "Torre Eiffel",
-    "Louvre",
-    "Montmartre"
-   ],
-   "cor": "#5A5A8C",
-   "ficticio": true
-  },
-  {
-   "id": "islandia",
-   "nome": "Islândia",
-   "pais": "Islândia",
-   "regiao": "europa",
-   "tipos": [
-    "natureza",
-    "aventura"
-   ],
-   "clima": "frio",
-   "custo": 4,
-   "duracaoDias": 8,
-   "melhorEpoca": "jun–ago",
-   "descricao": "Cachoeiras, vulcões e aurora boreal no inverno.",
-   "atracoes": [
-    "Círculo Dourado",
-    "Lagoa Azul",
-    "Jökulsárlón"
-   ],
-   "cor": "#3A6F8F",
-   "ficticio": true
-  },
-  {
-   "id": "kyoto",
-   "nome": "Kyoto",
-   "pais": "Japão",
-   "regiao": "asia",
-   "tipos": [
-    "cultura",
-    "gastronomia"
-   ],
-   "clima": "temperado",
-   "custo": 3,
-   "duracaoDias": 6,
-   "melhorEpoca": "mar–mai",
-   "descricao": "Templos, jardins zen e tradição japonesa.",
-   "atracoes": [
-    "Fushimi Inari",
-    "Arashiyama",
-    "Gion"
-   ],
-   "cor": "#B03A48",
-   "ficticio": true
-  },
-  {
-   "id": "bali",
-   "nome": "Bali",
-   "pais": "Indonésia",
-   "regiao": "asia",
-   "tipos": [
-    "praia",
-    "natureza",
-    "cultura"
-   ],
-   "clima": "quente",
-   "custo": 2,
-   "duracaoDias": 9,
-   "melhorEpoca": "abr–out",
-   "descricao": "Templos, arrozais e praias tropicais.",
-   "atracoes": [
-    "Ubud",
-    "Uluwatu",
-    "Tanah Lot"
-   ],
-   "cor": "#2E8B57",
-   "ficticio": true
-  },
-  {
-   "id": "cancun",
-   "nome": "Cancún",
-   "pais": "México",
-   "regiao": "america-do-norte",
-   "tipos": [
-    "praia",
-    "aventura"
-   ],
-   "clima": "quente",
-   "custo": 3,
-   "duracaoDias": 6,
-   "melhorEpoca": "dez–abr",
-   "descricao": "Mar caribenho, cenotes e ruínas maias.",
-   "atracoes": [
-    "Cenotes",
-    "Chichén Itzá",
-    "Isla Mujeres"
-   ],
-   "cor": "#1A9BB0",
-   "ficticio": true
-  },
-  {
-   "id": "nova-york",
-   "nome": "Nova York",
-   "pais": "Estados Unidos",
-   "regiao": "america-do-norte",
-   "tipos": [
-    "cultura",
-    "gastronomia"
-   ],
-   "clima": "temperado",
-   "custo": 4,
-   "duracaoDias": 6,
-   "melhorEpoca": "set–nov",
-   "descricao": "Broadway, museus e bairros icônicos.",
-   "atracoes": [
-    "Central Park",
-    "MoMA",
-    "Brooklyn"
-   ],
-   "cor": "#44546A",
-   "ficticio": true
-  },
-  {
-   "id": "cidade-do-cabo",
-   "nome": "Cidade do Cabo",
-   "pais": "África do Sul",
-   "regiao": "africa",
-   "tipos": [
-    "natureza",
-    "praia",
-    "aventura"
-   ],
-   "clima": "temperado",
-   "custo": 3,
-   "duracaoDias": 7,
-   "melhorEpoca": "nov–mar",
-   "descricao": "Montanha da Mesa, vinícolas e pinguins.",
-   "atracoes": [
-    "Table Mountain",
-    "Boulders Beach",
-    "Cabo da Boa Esperança"
-   ],
-   "cor": "#6A7F3A",
-   "ficticio": true
-  }
- ]
+  "itens": [
+    {
+      "id": "fernando-de-noronha",
+      "nome": "Fernando de Noronha",
+      "pais": "Brasil",
+      "regiao": "america-do-sul",
+      "descricao": "Arquipélago protegido com águas transparentes, vida marinha abundante e praias entre as mais bonitas do país.",
+      "categoria": "praia",
+      "clima": "quente",
+      "orcamento": {
+        "nivel": 4,
+        "minimo": 9000,
+        "maximo": 15000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "texto": "Agosto a dezembro"
+      },
+      "duracao": {
+        "minDias": 5,
+        "maxDias": 7
+      },
+      "caracteristicas": [
+        "mergulho",
+        "natureza",
+        "romantico"
+      ],
+      "atracoes": [
+        "Baía do Sancho",
+        "Mirante dos Golfinhos",
+        "Praia do Atalaia"
+      ],
+      "imagem": "assets/images/destinations/fernando-de-noronha.svg",
+      "imagemDescricao": "Ilustração de praia",
+      "ficticio": false
+    },
+    {
+      "id": "cancun",
+      "nome": "Cancún",
+      "pais": "México",
+      "regiao": "america-do-norte",
+      "descricao": "Mar caribenho azul-turquesa, resorts à beira-mar e acesso a ruínas maias.",
+      "categoria": "praia",
+      "clima": "quente",
+      "orcamento": {
+        "nivel": 3,
+        "minimo": 7000,
+        "maximo": 12000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          12,
+          1,
+          2,
+          3,
+          4
+        ],
+        "texto": "Dezembro a abril"
+      },
+      "duracao": {
+        "minDias": 6,
+        "maxDias": 8
+      },
+      "caracteristicas": [
+        "mergulho",
+        "vida-noturna",
+        "familia"
+      ],
+      "atracoes": [
+        "Zona Hotelera",
+        "Isla Mujeres",
+        "Chichén Itzá (bate-volta)"
+      ],
+      "imagem": "assets/images/destinations/cancun.svg",
+      "imagemDescricao": "Ilustração de praia",
+      "ficticio": false
+    },
+    {
+      "id": "algarve",
+      "nome": "Algarve",
+      "pais": "Portugal",
+      "regiao": "europa",
+      "descricao": "Falésias douradas, praias de enseada e vilas de pescadores no sul de Portugal.",
+      "categoria": "praia",
+      "clima": "temperado",
+      "orcamento": {
+        "nivel": 2,
+        "minimo": 5000,
+        "maximo": 9000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "texto": "Junho a setembro"
+      },
+      "duracao": {
+        "minDias": 5,
+        "maxDias": 8
+      },
+      "caracteristicas": [
+        "gastronomia",
+        "natureza",
+        "familia"
+      ],
+      "atracoes": [
+        "Praia da Marinha",
+        "Grutas de Benagil",
+        "Lagos"
+      ],
+      "imagem": "assets/images/destinations/algarve.svg",
+      "imagemDescricao": "Ilustração de praia",
+      "ficticio": false
+    },
+    {
+      "id": "patagonia",
+      "nome": "Patagônia",
+      "pais": "Argentina",
+      "regiao": "america-do-sul",
+      "descricao": "Glaciares, lagos de cor intensa e montanhas imponentes no extremo sul do continente.",
+      "categoria": "natureza",
+      "clima": "frio",
+      "orcamento": {
+        "nivel": 3,
+        "minimo": 7000,
+        "maximo": 12000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "texto": "Novembro a março"
+      },
+      "duracao": {
+        "minDias": 8,
+        "maxDias": 12
+      },
+      "caracteristicas": [
+        "trilhas",
+        "aventura",
+        "inverno"
+      ],
+      "atracoes": [
+        "Glaciar Perito Moreno",
+        "El Chaltén e o Monte Fitz Roy",
+        "Navegação no Lago Argentino"
+      ],
+      "imagem": "assets/images/destinations/patagonia.svg",
+      "imagemDescricao": "Ilustração de paisagem natural",
+      "ficticio": false
+    },
+    {
+      "id": "islandia",
+      "nome": "Islândia",
+      "pais": "Islândia",
+      "regiao": "europa",
+      "descricao": "Cachoeiras, vulcões, geleiras e auroras boreais em paisagens quase sem gente.",
+      "categoria": "natureza",
+      "clima": "frio",
+      "orcamento": {
+        "nivel": 4,
+        "minimo": 12000,
+        "maximo": 20000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          6,
+          7,
+          8
+        ],
+        "texto": "Junho a agosto (auroras de setembro a março)"
+      },
+      "duracao": {
+        "minDias": 7,
+        "maxDias": 10
+      },
+      "caracteristicas": [
+        "trilhas",
+        "inverno",
+        "fotografia"
+      ],
+      "atracoes": [
+        "Círculo Dourado",
+        "Lagoa Azul",
+        "Lagoa glacial Jökulsárlón"
+      ],
+      "imagem": "assets/images/destinations/islandia.svg",
+      "imagemDescricao": "Ilustração de paisagem natural",
+      "ficticio": false
+    },
+    {
+      "id": "chapada-diamantina",
+      "nome": "Chapada Diamantina",
+      "pais": "Brasil",
+      "regiao": "america-do-sul",
+      "descricao": "Cânions, grutas e cachoeiras no interior da Bahia, ideal para quem gosta de caminhar.",
+      "categoria": "natureza",
+      "clima": "quente",
+      "orcamento": {
+        "nivel": 1,
+        "minimo": 2000,
+        "maximo": 3500,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "texto": "Abril a outubro"
+      },
+      "duracao": {
+        "minDias": 5,
+        "maxDias": 7
+      },
+      "caracteristicas": [
+        "trilhas",
+        "cachoeiras",
+        "aventura"
+      ],
+      "atracoes": [
+        "Morro do Pai Inácio",
+        "Cachoeira da Fumaça",
+        "Poço Azul"
+      ],
+      "imagem": "assets/images/destinations/chapada-diamantina.svg",
+      "imagemDescricao": "Ilustração de paisagem natural",
+      "ficticio": false
+    },
+    {
+      "id": "nova-york",
+      "nome": "Nova York",
+      "pais": "Estados Unidos",
+      "regiao": "america-do-norte",
+      "descricao": "Arranha-céus, museus de primeira linha, teatro na Broadway e bairros com personalidades diferentes.",
+      "categoria": "cidade",
+      "clima": "temperado",
+      "orcamento": {
+        "nivel": 4,
+        "minimo": 11000,
+        "maximo": 18000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "texto": "Abril a junho e setembro a novembro"
+      },
+      "duracao": {
+        "minDias": 5,
+        "maxDias": 8
+      },
+      "caracteristicas": [
+        "museus",
+        "compras",
+        "vida-noturna",
+        "gastronomia"
+      ],
+      "atracoes": [
+        "Central Park",
+        "Metropolitan Museum of Art",
+        "Ponte do Brooklyn"
+      ],
+      "imagem": "assets/images/destinations/nova-york.svg",
+      "imagemDescricao": "Ilustração de grande cidade",
+      "ficticio": false
+    },
+    {
+      "id": "toquio",
+      "nome": "Tóquio",
+      "pais": "Japão",
+      "regiao": "asia",
+      "descricao": "Metrópole que mistura templos tradicionais, tecnologia, moda e uma gastronomia incomparável.",
+      "categoria": "cidade",
+      "clima": "temperado",
+      "orcamento": {
+        "nivel": 3,
+        "minimo": 8000,
+        "maximo": 13000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          3,
+          4,
+          5,
+          10,
+          11
+        ],
+        "texto": "Março a maio e outubro a novembro"
+      },
+      "duracao": {
+        "minDias": 6,
+        "maxDias": 9
+      },
+      "caracteristicas": [
+        "gastronomia",
+        "compras",
+        "cultura",
+        "tecnologia"
+      ],
+      "atracoes": [
+        "Cruzamento de Shibuya",
+        "Templo Senso-ji",
+        "Jardim Shinjuku Gyoen"
+      ],
+      "imagem": "assets/images/destinations/toquio.svg",
+      "imagemDescricao": "Ilustração de grande cidade",
+      "ficticio": false
+    },
+    {
+      "id": "londres",
+      "nome": "Londres",
+      "pais": "Reino Unido",
+      "regiao": "europa",
+      "descricao": "Capital com museus gratuitos, parques enormes, mercados e uma vida cultural intensa.",
+      "categoria": "cidade",
+      "clima": "temperado",
+      "orcamento": {
+        "nivel": 4,
+        "minimo": 10000,
+        "maximo": 16000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "texto": "Maio a setembro"
+      },
+      "duracao": {
+        "minDias": 5,
+        "maxDias": 7
+      },
+      "caracteristicas": [
+        "museus",
+        "historia",
+        "compras",
+        "teatro"
+      ],
+      "atracoes": [
+        "British Museum",
+        "Torre de Londres",
+        "Camden Market"
+      ],
+      "imagem": "assets/images/destinations/londres.svg",
+      "imagemDescricao": "Ilustração de grande cidade",
+      "ficticio": false
+    },
+    {
+      "id": "roma",
+      "nome": "Roma",
+      "pais": "Itália",
+      "regiao": "europa",
+      "descricao": "Cidade-museu a céu aberto, com ruínas da Roma Antiga, igrejas renascentistas e trattorias.",
+      "categoria": "historico",
+      "clima": "temperado",
+      "orcamento": {
+        "nivel": 3,
+        "minimo": 6000,
+        "maximo": 10000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          4,
+          5,
+          6,
+          9,
+          10
+        ],
+        "texto": "Abril a junho e setembro a outubro"
+      },
+      "duracao": {
+        "minDias": 4,
+        "maxDias": 6
+      },
+      "caracteristicas": [
+        "historia",
+        "arquitetura",
+        "gastronomia",
+        "museus"
+      ],
+      "atracoes": [
+        "Coliseu",
+        "Fontana di Trevi",
+        "Museus Vaticanos"
+      ],
+      "imagem": "assets/images/destinations/roma.svg",
+      "imagemDescricao": "Ilustração de monumento histórico",
+      "ficticio": false
+    },
+    {
+      "id": "cusco",
+      "nome": "Cusco e Machu Picchu",
+      "pais": "Peru",
+      "regiao": "america-do-sul",
+      "descricao": "Antiga capital inca nos Andes e porta de entrada para Machu Picchu.",
+      "categoria": "historico",
+      "clima": "temperado",
+      "orcamento": {
+        "nivel": 2,
+        "minimo": 4500,
+        "maximo": 8000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "texto": "Maio a setembro (estação seca)"
+      },
+      "duracao": {
+        "minDias": 5,
+        "maxDias": 7
+      },
+      "caracteristicas": [
+        "historia",
+        "trilhas",
+        "cultura"
+      ],
+      "atracoes": [
+        "Machu Picchu",
+        "Vale Sagrado",
+        "Plaza de Armas"
+      ],
+      "imagem": "assets/images/destinations/cusco.svg",
+      "imagemDescricao": "Ilustração de monumento histórico",
+      "ficticio": false
+    },
+    {
+      "id": "kyoto",
+      "nome": "Kyoto",
+      "pais": "Japão",
+      "regiao": "asia",
+      "descricao": "Antiga capital imperial com milhares de templos, jardins zen e o bairro das gueixas.",
+      "categoria": "historico",
+      "clima": "temperado",
+      "orcamento": {
+        "nivel": 3,
+        "minimo": 6500,
+        "maximo": 10000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          3,
+          4,
+          5,
+          10,
+          11
+        ],
+        "texto": "Março a maio e outubro a novembro"
+      },
+      "duracao": {
+        "minDias": 3,
+        "maxDias": 5
+      },
+      "caracteristicas": [
+        "historia",
+        "cultura",
+        "jardins"
+      ],
+      "atracoes": [
+        "Santuário Fushimi Inari",
+        "Kinkaku-ji (Pavilhão Dourado)",
+        "Bosque de bambu de Arashiyama"
+      ],
+      "imagem": "assets/images/destinations/kyoto.svg",
+      "imagemDescricao": "Ilustração de monumento histórico",
+      "ficticio": false
+    },
+    {
+      "id": "paris",
+      "nome": "Paris",
+      "pais": "França",
+      "regiao": "europa",
+      "descricao": "Avenidas elegantes, cafés, museus e o rio Sena: o clássico das viagens a dois.",
+      "categoria": "romantico",
+      "clima": "temperado",
+      "orcamento": {
+        "nivel": 4,
+        "minimo": 9000,
+        "maximo": 15000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          4,
+          5,
+          6,
+          9,
+          10
+        ],
+        "texto": "Abril a junho e setembro a outubro"
+      },
+      "duracao": {
+        "minDias": 4,
+        "maxDias": 6
+      },
+      "caracteristicas": [
+        "museus",
+        "gastronomia",
+        "arquitetura",
+        "compras"
+      ],
+      "atracoes": [
+        "Torre Eiffel",
+        "Museu do Louvre",
+        "Montmartre"
+      ],
+      "imagem": "assets/images/destinations/paris.svg",
+      "imagemDescricao": "Ilustração de paisagem romântica ao pôr do sol",
+      "ficticio": false
+    },
+    {
+      "id": "santorini",
+      "nome": "Santorini",
+      "pais": "Grécia",
+      "regiao": "europa",
+      "descricao": "Casas brancas sobre falésias vulcânicas e um dos pores do sol mais famosos do mundo.",
+      "categoria": "romantico",
+      "clima": "quente",
+      "orcamento": {
+        "nivel": 4,
+        "minimo": 9000,
+        "maximo": 14000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          5,
+          6,
+          9,
+          10
+        ],
+        "texto": "Maio a junho e setembro a outubro"
+      },
+      "duracao": {
+        "minDias": 4,
+        "maxDias": 5
+      },
+      "caracteristicas": [
+        "praia",
+        "gastronomia",
+        "vinhos"
+      ],
+      "atracoes": [
+        "Pôr do sol em Oia",
+        "Fira",
+        "Praia Vermelha"
+      ],
+      "imagem": "assets/images/destinations/santorini.svg",
+      "imagemDescricao": "Ilustração de paisagem romântica ao pôr do sol",
+      "ficticio": false
+    },
+    {
+      "id": "gramado",
+      "nome": "Gramado",
+      "pais": "Brasil",
+      "regiao": "america-do-sul",
+      "descricao": "Serra gaúcha com arquitetura de inspiração europeia, fondue, chocolate e clima frio.",
+      "categoria": "romantico",
+      "clima": "frio",
+      "orcamento": {
+        "nivel": 2,
+        "minimo": 3000,
+        "maximo": 5500,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          6,
+          7,
+          8,
+          12
+        ],
+        "texto": "Junho a agosto e dezembro (Natal Luz)"
+      },
+      "duracao": {
+        "minDias": 3,
+        "maxDias": 4
+      },
+      "caracteristicas": [
+        "gastronomia",
+        "inverno",
+        "familia",
+        "vinhos"
+      ],
+      "atracoes": [
+        "Lago Negro",
+        "Rua Coberta",
+        "Cascata do Caracol (Canela)"
+      ],
+      "imagem": "assets/images/destinations/gramado.svg",
+      "imagemDescricao": "Ilustração de paisagem romântica ao pôr do sol",
+      "ficticio": false
+    },
+    {
+      "id": "queenstown",
+      "nome": "Queenstown",
+      "pais": "Nova Zelândia",
+      "regiao": "oceania",
+      "descricao": "Capital mundial da aventura, entre montanhas e lagos, com bungee jump, esqui e trilhas.",
+      "categoria": "aventura",
+      "clima": "temperado",
+      "orcamento": {
+        "nivel": 4,
+        "minimo": 12000,
+        "maximo": 19000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          12,
+          1,
+          2,
+          6,
+          7,
+          8
+        ],
+        "texto": "Dezembro a fevereiro (verão) e junho a agosto (esqui)"
+      },
+      "duracao": {
+        "minDias": 6,
+        "maxDias": 9
+      },
+      "caracteristicas": [
+        "esportes-radicais",
+        "trilhas",
+        "inverno",
+        "natureza"
+      ],
+      "atracoes": [
+        "Milford Sound",
+        "Lago Wakatipu",
+        "Bungee jump na ponte Kawarau"
+      ],
+      "imagem": "assets/images/destinations/queenstown.svg",
+      "imagemDescricao": "Ilustração de montanha de aventura",
+      "ficticio": false
+    },
+    {
+      "id": "cidade-do-cabo",
+      "nome": "Cidade do Cabo",
+      "pais": "África do Sul",
+      "regiao": "africa",
+      "descricao": "Montanha, oceano e vinícolas lado a lado, com trilhas, safáris próximos e mergulho.",
+      "categoria": "aventura",
+      "clima": "temperado",
+      "orcamento": {
+        "nivel": 2,
+        "minimo": 5500,
+        "maximo": 9000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "texto": "Novembro a março"
+      },
+      "duracao": {
+        "minDias": 7,
+        "maxDias": 10
+      },
+      "caracteristicas": [
+        "trilhas",
+        "natureza",
+        "vinhos",
+        "praia"
+      ],
+      "atracoes": [
+        "Table Mountain",
+        "Cabo da Boa Esperança",
+        "Boulders Beach (pinguins)"
+      ],
+      "imagem": "assets/images/destinations/cidade-do-cabo.svg",
+      "imagemDescricao": "Ilustração de montanha de aventura",
+      "ficticio": false
+    },
+    {
+      "id": "bonito",
+      "nome": "Bonito",
+      "pais": "Brasil",
+      "regiao": "america-do-sul",
+      "descricao": "Rios de água cristalina para flutuação, grutas e cachoeiras no Mato Grosso do Sul.",
+      "categoria": "aventura",
+      "clima": "quente",
+      "orcamento": {
+        "nivel": 2,
+        "minimo": 3500,
+        "maximo": 6000,
+        "moeda": "BRL"
+      },
+      "melhorEpoca": {
+        "meses": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "texto": "Maio a setembro (águas mais claras)"
+      },
+      "duracao": {
+        "minDias": 4,
+        "maxDias": 5
+      },
+      "caracteristicas": [
+        "mergulho",
+        "natureza",
+        "familia"
+      ],
+      "atracoes": [
+        "Rio da Prata (flutuação)",
+        "Gruta do Lago Azul",
+        "Buraco das Araras"
+      ],
+      "imagem": "assets/images/destinations/bonito.svg",
+      "imagemDescricao": "Ilustração de montanha de aventura",
+      "ficticio": false
+    }
+  ]
 }

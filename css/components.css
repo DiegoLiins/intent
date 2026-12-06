@@ -95,8 +95,7 @@
 .voltar:hover { color: var(--primaria); }
 
 /* Detalhes (estrutura compartilhada por restaurantes e destinos) */
-.detalhe__capa { height: 220px; border-radius: var(--raio-g); margin-bottom: var(--esp-6); display: grid; place-items: center; color: rgba(255, 255, 255, .9); }
-.detalhe__capa .icone { width: 56px; height: 56px; stroke-width: 1.4; }
+.detalhe__capa { width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; border-radius: var(--raio-g); margin-bottom: var(--esp-6); background: var(--cinza-100); }
 .detalhe__selos { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
 .detalhe__meta { color: var(--texto-suave); font-size: 1.05rem; }
 

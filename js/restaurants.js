@@ -1,11 +1,8 @@
 // Área de restaurantes: dados, página da área e detalhes.
 // Listagem, busca e filtros serão implementados nas próximas etapas.
-import { CONFIG } from './config.js';
-import { carregarJSON } from './data.js';
+import { carregarRestaurantes } from './data.js';
 import { criarArea, criarDetalhe } from './area.js';
 import { rotulo } from './labels.js';
-
-export const carregarRestaurantes = () => carregarJSON(CONFIG.dados.restaurantes);
 
 export const paginaRestaurantes = criarArea({
   classe: 'area--restaurantes',
@@ -23,5 +20,5 @@ export const paginaRestauranteDetalhe = criarDetalhe({
   iconeArea: 'restaurante',
   voltar: { href: '#/restaurantes', rotulo: 'Restaurantes' },
   carregar: carregarRestaurantes,
-  meta: (r) => `${rotulo(r.categoria)} · ${r.bairro}, ${r.cidade}`,
+  meta: (r) => `${rotulo(r.categoria, 'restaurantes', 'categoria')} · ${r.bairro}, ${r.cidade}`,
 });

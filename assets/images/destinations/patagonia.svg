@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Ilustração de paisagem natural">
+<title>Ilustração de paisagem natural</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB4CF"/><stop offset="1" stop-color="#1E4A63"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<circle cx="690" cy="80" r="160" fill="#fff" opacity=".07"/><circle cx="70" cy="460" r="190" fill="#fff" opacity=".05"/>
+<circle cx="600" cy="130" r="50" fill="#FCE3A8" opacity=".95"/><polygon points="0,380 160,190 300,330 420,170 600,360 720,240 800,300 800,500 0,500" fill="#3E6F86"/><polygon points="160,190 190,226 130,226" fill="#fff" opacity=".85"/><polygon points="420,170 455,214 385,214" fill="#fff" opacity=".85"/><polygon points="0,430 200,330 400,420 600,340 800,420 800,500 0,500" fill="#23505F"/><polygon points="90,470 114,400 138,470" fill="#16382F"/><polygon points="96,430 114,380 132,430" fill="#1E4A3A"/><polygon points="140,470 164,400 188,470" fill="#16382F"/><polygon points="146,430 164,380 182,430" fill="#1E4A3A"/><polygon points="560,470 584,400 608,470" fill="#16382F"/><polygon points="566,430 584,380 602,430" fill="#1E4A3A"/><polygon points="620,470 644,400 668,470" fill="#16382F"/><polygon points="626,430 644,380 662,430" fill="#1E4A3A"/><polygon points="680,470 704,400 728,470" fill="#16382F"/><polygon points="686,430 704,380 722,430" fill="#1E4A3A"/>
+<text x="24" y="478" font-family="Arial, sans-serif" font-size="15" fill="#fff" opacity=".8">Imagem ilustrativa</text>
+</svg>

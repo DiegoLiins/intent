@@ -29,7 +29,7 @@
   .secao, .pagina { padding: var(--esp-7) 0; }
   .painel { padding: var(--esp-5); }
   .estado { padding: var(--esp-7) var(--esp-4); }
-  .detalhe__capa { height: 160px; }
+  .detalhe__capa { aspect-ratio: 16 / 10; }
 }
 
 @media (max-width: 480px) {

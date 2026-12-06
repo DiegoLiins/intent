@@ -1,542 +1,800 @@
 {
- "_meta": {
-  "aviso": "Dados fictícios para demonstração. Restaurantes, endereços e avaliações não existem.",
-  "versao": 1
- },
- "itens": [
-  {
-   "id": "forno-fiamma",
-   "nome": "Forno Fiamma",
-   "categoria": "italiana",
-   "preco": 2,
-   "refeicoes": [
-    "almoco",
-    "jantar"
-   ],
-   "bairro": "Centro",
-   "cidade": "Cidade Exemplo",
-   "endereco": "Rua Fictícia, 100 — Centro",
-   "nota": 4.6,
-   "avaliacoes": 214,
-   "descricao": "Massas frescas feitas na casa e pizzas de fermentação longa em forno a lenha.",
-   "tags": [
-    "romantico",
-    "familia"
-   ],
-   "horario": "12h–23h",
-   "cor": "#B5562F",
-   "mapa": {
-    "x": 8,
-    "y": 10
-   },
-   "ficticio": true,
-   "comentarios": [
-    {
-     "autor": "Pessoa fictícia A",
-     "nota": 5,
-     "texto": "Comentário demonstrativo: experiência muito boa."
+  "_meta": {
+    "versao": 2,
+    "tipo": "restaurantes",
+    "ficticio": true,
+    "aviso": "Dados fictícios para demonstração. Restaurantes, endereços, estações de metrô, horários e avaliações não existem.",
+    "faixasPreco": {
+      "1": "até R$ 50 por pessoa",
+      "2": "R$ 50 a R$ 100 por pessoa",
+      "3": "R$ 100 a R$ 200 por pessoa",
+      "4": "acima de R$ 200 por pessoa"
     },
-    {
-     "autor": "Pessoa fictícia B",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: bom, mas com espera."
-    }
-   ]
+    "proximidadeMetro": {
+      "muito-perto": "até 300 m",
+      "perto": "301 a 800 m",
+      "distante": "mais de 800 m",
+      "sem-estacao": "sem estação próxima"
+    },
+    "imagens": "Ilustrações vetoriais locais, criadas para o projeto."
   },
-  {
-   "id": "trattoria-nonna-lina",
-   "nome": "Trattoria Nonna Lina",
-   "categoria": "italiana",
-   "preco": 1,
-   "refeicoes": [
-    "almoco",
-    "jantar"
-   ],
-   "bairro": "Vila Aurora",
-   "cidade": "Cidade Exemplo",
-   "endereco": "Rua Fictícia, 137 — Vila Aurora",
-   "nota": 4.3,
-   "avaliacoes": 158,
-   "descricao": "Cozinha caseira italiana com pratos fartos e preço acessível.",
-   "tags": [
-    "familia"
-   ],
-   "horario": "11h30–22h",
-   "cor": "#9C6B2E",
-   "mapa": {
-    "x": 31,
-    "y": 47
-   },
-   "ficticio": true,
-   "comentarios": [
+  "itens": [
     {
-     "autor": "Pessoa fictícia A",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: experiência muito boa."
+      "id": "trattoria-nonna-lina",
+      "nome": "Trattoria Nonna Lina",
+      "descricao": "Massas caseiras feitas na hora, molhos de receita de família e porções generosas para dividir.",
+      "categoria": "italiano",
+      "preco": 2,
+      "avaliacao": 4.6,
+      "totalAvaliacoes": 318,
+      "endereco": "Rua das Oliveiras, 120",
+      "bairro": "Vila Aurora",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Aurora",
+        "distanciaMetros": 250,
+        "minutosAPe": 3,
+        "proximidade": "muito-perto"
+      },
+      "horarios": [
+        {
+          "dias": "Ter a Dom",
+          "abre": "12:00",
+          "fecha": "23:00"
+        }
+      ],
+      "refeicoes": [
+        "almoco",
+        "jantar"
+      ],
+      "caracteristicas": [
+        "familia",
+        "grupos",
+        "vegetariano"
+      ],
+      "imagem": "assets/images/restaurants/trattoria-nonna-lina.svg",
+      "imagemDescricao": "Ilustração de um prato de comida italiana",
+      "ficticio": true
     },
     {
-     "autor": "Pessoa fictícia B",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: bom, mas com espera."
-    }
-   ]
-  },
-  {
-   "id": "villa-toscana",
-   "nome": "Villa Toscana",
-   "categoria": "italiana",
-   "preco": 4,
-   "refeicoes": [
-    "jantar"
-   ],
-   "bairro": "Jardins do Lago",
-   "cidade": "Cidade Exemplo",
-   "endereco": "Rua Fictícia, 174 — Jardins do Lago",
-   "nota": 4.8,
-   "avaliacoes": 96,
-   "descricao": "Menu degustação toscano com carta de vinhos e ambiente intimista.",
-   "tags": [
-    "romantico"
-   ],
-   "horario": "19h–00h",
-   "cor": "#6E3B5A",
-   "mapa": {
-    "x": 54,
-    "y": 84
-   },
-   "ficticio": true,
-   "comentarios": [
-    {
-     "autor": "Pessoa fictícia A",
-     "nota": 5,
-     "texto": "Comentário demonstrativo: experiência muito boa."
+      "id": "villa-toscana",
+      "nome": "Villa Toscana",
+      "descricao": "Cozinha toscana autoral com carta de vinhos italianos e salão à luz de velas.",
+      "categoria": "italiano",
+      "preco": 4,
+      "avaliacao": 4.8,
+      "totalAvaliacoes": 142,
+      "endereco": "Alameda dos Ciprestes, 45",
+      "bairro": "Jardim das Flores",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Jardim",
+        "distanciaMetros": 650,
+        "minutosAPe": 8,
+        "proximidade": "perto"
+      },
+      "horarios": [
+        {
+          "dias": "Ter a Sáb",
+          "abre": "19:00",
+          "fecha": "00:00"
+        },
+        {
+          "dias": "Dom",
+          "abre": "12:00",
+          "fecha": "16:00"
+        }
+      ],
+      "refeicoes": [
+        "jantar"
+      ],
+      "caracteristicas": [
+        "romantico",
+        "acessivel"
+      ],
+      "imagem": "assets/images/restaurants/villa-toscana.svg",
+      "imagemDescricao": "Ilustração de um prato de comida italiana",
+      "ficticio": true
     },
     {
-     "autor": "Pessoa fictícia B",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: bom, mas com espera."
-    }
-   ]
-  },
-  {
-   "id": "sakura-kaze",
-   "nome": "Sakura Kaze",
-   "categoria": "japonesa",
-   "preco": 3,
-   "refeicoes": [
-    "almoco",
-    "jantar"
-   ],
-   "bairro": "Bairro Oriental",
-   "cidade": "Cidade Exemplo",
-   "endereco": "Rua Fictícia, 211 — Bairro Oriental",
-   "nota": 4.7,
-   "avaliacoes": 301,
-   "descricao": "Balcão de sushi com peixes do dia e rodízio aos fins de semana.",
-   "tags": [
-    "romantico"
-   ],
-   "horario": "12h–15h · 18h–23h",
-   "cor": "#A33B4B",
-   "mapa": {
-    "x": 77,
-    "y": 43
-   },
-   "ficticio": true,
-   "comentarios": [
-    {
-     "autor": "Pessoa fictícia A",
-     "nota": 5,
-     "texto": "Comentário demonstrativo: experiência muito boa."
+      "id": "osteria-del-ponte",
+      "nome": "Osteria del Ponte",
+      "descricao": "Risotos e peixes à moda do norte da Itália, com mesas na varanda de frente para o canal.",
+      "categoria": "italiano",
+      "preco": 3,
+      "avaliacao": 4.4,
+      "totalAvaliacoes": 207,
+      "endereco": "Travessa da Ponte, 9",
+      "bairro": "Porto Velho",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Porto",
+        "distanciaMetros": 400,
+        "minutosAPe": 5,
+        "proximidade": "perto"
+      },
+      "horarios": [
+        {
+          "dias": "Seg a Sáb",
+          "abre": "11:30",
+          "fecha": "15:00"
+        },
+        {
+          "dias": "Seg a Sáb",
+          "abre": "19:00",
+          "fecha": "23:00"
+        }
+      ],
+      "refeicoes": [
+        "almoco",
+        "jantar"
+      ],
+      "caracteristicas": [
+        "romantico",
+        "ao-ar-livre",
+        "pet-friendly"
+      ],
+      "imagem": "assets/images/restaurants/osteria-del-ponte.svg",
+      "imagemDescricao": "Ilustração de um prato de comida italiana",
+      "ficticio": true
     },
     {
-     "autor": "Pessoa fictícia B",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: bom, mas com espera."
-    }
-   ]
-  },
-  {
-   "id": "lamen-do-porto",
-   "nome": "Lámen do Porto",
-   "categoria": "japonesa",
-   "preco": 1,
-   "refeicoes": [
-    "almoco",
-    "jantar"
-   ],
-   "bairro": "Porto Velho",
-   "cidade": "Cidade Exemplo",
-   "endereco": "Rua Fictícia, 248 — Porto Velho",
-   "nota": 4.2,
-   "avaliacoes": 187,
-   "descricao": "Lámen artesanal com caldo de 12 horas, rápido e econômico.",
-   "tags": [
-    "vegetariano"
-   ],
-   "horario": "11h–22h",
-   "cor": "#7A5130",
-   "mapa": {
-    "x": 16,
-    "y": 80
-   },
-   "ficticio": true,
-   "comentarios": [
-    {
-     "autor": "Pessoa fictícia A",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: experiência muito boa."
+      "id": "sakura-kaze",
+      "nome": "Sakura Kaze",
+      "descricao": "Balcão de sushi com peixes selecionados do dia e pratos quentes da cozinha japonesa tradicional.",
+      "categoria": "japones",
+      "preco": 3,
+      "avaliacao": 4.7,
+      "totalAvaliacoes": 486,
+      "endereco": "Rua das Cerejeiras, 300",
+      "bairro": "Centro",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Central",
+        "distanciaMetros": 150,
+        "minutosAPe": 2,
+        "proximidade": "muito-perto"
+      },
+      "horarios": [
+        {
+          "dias": "Seg a Dom",
+          "abre": "18:30",
+          "fecha": "23:30"
+        }
+      ],
+      "refeicoes": [
+        "jantar"
+      ],
+      "caracteristicas": [
+        "romantico",
+        "grupos"
+      ],
+      "imagem": "assets/images/restaurants/sakura-kaze.svg",
+      "imagemDescricao": "Ilustração de um prato de comida japonesa",
+      "ficticio": true
     },
     {
-     "autor": "Pessoa fictícia B",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: bom, mas com espera."
-    }
-   ]
-  },
-  {
-   "id": "brasa-viva",
-   "nome": "Brasa Viva",
-   "categoria": "brasileira",
-   "preco": 3,
-   "refeicoes": [
-    "almoco",
-    "jantar"
-   ],
-   "bairro": "Centro",
-   "cidade": "Cidade Exemplo",
-   "endereco": "Rua Fictícia, 285 — Centro",
-   "nota": 4.5,
-   "avaliacoes": 402,
-   "descricao": "Churrascaria com cortes nobres e buffet de saladas.",
-   "tags": [
-    "familia"
-   ],
-   "horario": "11h30–23h",
-   "cor": "#8A3A1E",
-   "mapa": {
-    "x": 39,
-    "y": 39
-   },
-   "ficticio": true,
-   "comentarios": [
-    {
-     "autor": "Pessoa fictícia A",
-     "nota": 5,
-     "texto": "Comentário demonstrativo: experiência muito boa."
+      "id": "lamen-do-porto",
+      "nome": "Lámen do Porto",
+      "descricao": "Lámens de caldo longo, guiozas na chapa e opções vegetarianas servidas em balcão rápido.",
+      "categoria": "japones",
+      "preco": 2,
+      "avaliacao": 4.5,
+      "totalAvaliacoes": 391,
+      "endereco": "Rua do Cais, 77",
+      "bairro": "Porto Velho",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Porto",
+        "distanciaMetros": 120,
+        "minutosAPe": 2,
+        "proximidade": "muito-perto"
+      },
+      "horarios": [
+        {
+          "dias": "Seg a Sáb",
+          "abre": "11:30",
+          "fecha": "22:30"
+        }
+      ],
+      "refeicoes": [
+        "almoco",
+        "jantar"
+      ],
+      "caracteristicas": [
+        "rapido",
+        "vegetariano"
+      ],
+      "imagem": "assets/images/restaurants/lamen-do-porto.svg",
+      "imagemDescricao": "Ilustração de um prato de comida japonesa",
+      "ficticio": true
     },
     {
-     "autor": "Pessoa fictícia B",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: bom, mas com espera."
-    }
-   ]
-  },
-  {
-   "id": "cantinho-mineiro",
-   "nome": "Cantinho Mineiro",
-   "categoria": "brasileira",
-   "preco": 1,
-   "refeicoes": [
-    "cafe",
-    "almoco"
-   ],
-   "bairro": "Vila Aurora",
-   "cidade": "Cidade Exemplo",
-   "endereco": "Rua Fictícia, 322 — Vila Aurora",
-   "nota": 4.4,
-   "avaliacoes": 265,
-   "descricao": "Comida mineira no fogão a lenha e pão de queijo quentinho.",
-   "tags": [
-    "familia"
-   ],
-   "horario": "7h–16h",
-   "cor": "#8C6A1F",
-   "mapa": {
-    "x": 62,
-    "y": 76
-   },
-   "ficticio": true,
-   "comentarios": [
-    {
-     "autor": "Pessoa fictícia A",
-     "nota": 5,
-     "texto": "Comentário demonstrativo: experiência muito boa."
+      "id": "omakase-hikari",
+      "nome": "Omakase Hikari",
+      "descricao": "Experiência omakase de doze etapas conduzida pelo chef, para poucos lugares por noite.",
+      "categoria": "japones",
+      "preco": 4,
+      "avaliacao": 4.9,
+      "totalAvaliacoes": 88,
+      "endereco": "Alameda Lumière, 12",
+      "bairro": "Jardim das Flores",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Jardim",
+        "distanciaMetros": 900,
+        "minutosAPe": 11,
+        "proximidade": "distante"
+      },
+      "horarios": [
+        {
+          "dias": "Qua a Sáb",
+          "abre": "19:00",
+          "fecha": "23:00"
+        }
+      ],
+      "refeicoes": [
+        "jantar"
+      ],
+      "caracteristicas": [
+        "romantico",
+        "acessivel"
+      ],
+      "imagem": "assets/images/restaurants/omakase-hikari.svg",
+      "imagemDescricao": "Ilustração de um prato de comida japonesa",
+      "ficticio": true
     },
     {
-     "autor": "Pessoa fictícia B",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: bom, mas com espera."
-    }
-   ]
-  },
-  {
-   "id": "mar-azul",
-   "nome": "Mar Azul",
-   "categoria": "frutos-do-mar",
-   "preco": 3,
-   "refeicoes": [
-    "almoco",
-    "jantar"
-   ],
-   "bairro": "Orla Sul",
-   "cidade": "Cidade Exemplo",
-   "endereco": "Rua Fictícia, 359 — Orla Sul",
-   "nota": 4.6,
-   "avaliacoes": 233,
-   "descricao": "Peixes e frutos do mar com vista para o mar e mesas ao ar livre.",
-   "tags": [
-    "ao-ar-livre",
-    "romantico"
-   ],
-   "horario": "12h–23h",
-   "cor": "#1F6E8C",
-   "mapa": {
-    "x": 85,
-    "y": 35
-   },
-   "ficticio": true,
-   "comentarios": [
-    {
-     "autor": "Pessoa fictícia A",
-     "nota": 5,
-     "texto": "Comentário demonstrativo: experiência muito boa."
+      "id": "cantinho-mineiro",
+      "nome": "Cantinho Mineiro",
+      "descricao": "Comida mineira no fogão a lenha, com buffet por quilo, pão de queijo e doce de leite caseiro.",
+      "categoria": "brasileiro",
+      "preco": 1,
+      "avaliacao": 4.5,
+      "totalAvaliacoes": 612,
+      "endereco": "Rua do Fogão a Lenha, 31",
+      "bairro": "Vila Aurora",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Aurora",
+        "distanciaMetros": 500,
+        "minutosAPe": 6,
+        "proximidade": "perto"
+      },
+      "horarios": [
+        {
+          "dias": "Seg a Sáb",
+          "abre": "11:00",
+          "fecha": "16:00"
+        }
+      ],
+      "refeicoes": [
+        "almoco"
+      ],
+      "caracteristicas": [
+        "familia",
+        "rapido",
+        "grupos"
+      ],
+      "imagem": "assets/images/restaurants/cantinho-mineiro.svg",
+      "imagemDescricao": "Ilustração de um prato de comida brasileira",
+      "ficticio": true
     },
     {
-     "autor": "Pessoa fictícia B",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: bom, mas com espera."
-    }
-   ]
-  },
-  {
-   "id": "folha-verde",
-   "nome": "Folha Verde",
-   "categoria": "vegetariana",
-   "preco": 2,
-   "refeicoes": [
-    "cafe",
-    "almoco"
-   ],
-   "bairro": "Jardins do Lago",
-   "cidade": "Cidade Exemplo",
-   "endereco": "Rua Fictícia, 396 — Jardins do Lago",
-   "nota": 4.5,
-   "avaliacoes": 144,
-   "descricao": "Cozinha vegetariana e vegana com ingredientes orgânicos.",
-   "tags": [
-    "vegetariano",
-    "ao-ar-livre"
-   ],
-   "horario": "8h–17h",
-   "cor": "#3F7A3A",
-   "mapa": {
-    "x": 24,
-    "y": 72
-   },
-   "ficticio": true,
-   "comentarios": [
-    {
-     "autor": "Pessoa fictícia A",
-     "nota": 5,
-     "texto": "Comentário demonstrativo: experiência muito boa."
+      "id": "brasa-viva",
+      "nome": "Brasa Viva",
+      "descricao": "Churrascaria em rodízio com cortes na brasa, buffet de saladas e espaço amplo para grupos.",
+      "categoria": "brasileiro",
+      "preco": 3,
+      "avaliacao": 4.6,
+      "totalAvaliacoes": 534,
+      "endereco": "Avenida das Brasas, 800",
+      "bairro": "Bairro Alto Sereno",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": null,
+        "distanciaMetros": null,
+        "minutosAPe": null,
+        "proximidade": "sem-estacao"
+      },
+      "horarios": [
+        {
+          "dias": "Seg a Dom",
+          "abre": "12:00",
+          "fecha": "23:00"
+        }
+      ],
+      "refeicoes": [
+        "almoco",
+        "jantar"
+      ],
+      "caracteristicas": [
+        "familia",
+        "grupos",
+        "acessivel"
+      ],
+      "imagem": "assets/images/restaurants/brasa-viva.svg",
+      "imagemDescricao": "Ilustração de um prato de comida brasileira",
+      "ficticio": true
     },
     {
-     "autor": "Pessoa fictícia B",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: bom, mas com espera."
-    }
-   ]
-  },
-  {
-   "id": "taqueria-sol",
-   "nome": "Taqueria El Sol",
-   "categoria": "mexicana",
-   "preco": 2,
-   "refeicoes": [
-    "almoco",
-    "jantar"
-   ],
-   "bairro": "Porto Velho",
-   "cidade": "Cidade Exemplo",
-   "endereco": "Rua Fictícia, 433 — Porto Velho",
-   "nota": 4.3,
-   "avaliacoes": 129,
-   "descricao": "Tacos, burritos e guacamole preparado na hora.",
-   "tags": [
-    "vegetariano"
-   ],
-   "horario": "12h–23h",
-   "cor": "#C0612B",
-   "mapa": {
-    "x": 47,
-    "y": 31
-   },
-   "ficticio": true,
-   "comentarios": [
-    {
-     "autor": "Pessoa fictícia A",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: experiência muito boa."
+      "id": "mar-de-dentro",
+      "nome": "Mar de Dentro",
+      "descricao": "Moquecas, bobó de camarão e peixe do dia em panela de barro, com mesas ao ar livre.",
+      "categoria": "brasileiro",
+      "preco": 2,
+      "avaliacao": 4.4,
+      "totalAvaliacoes": 276,
+      "endereco": "Rua da Maré, 15",
+      "bairro": "Orla Sul",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Orla",
+        "distanciaMetros": 350,
+        "minutosAPe": 4,
+        "proximidade": "perto"
+      },
+      "horarios": [
+        {
+          "dias": "Ter a Dom",
+          "abre": "11:30",
+          "fecha": "22:00"
+        }
+      ],
+      "refeicoes": [
+        "almoco",
+        "jantar"
+      ],
+      "caracteristicas": [
+        "ao-ar-livre",
+        "familia",
+        "pet-friendly"
+      ],
+      "imagem": "assets/images/restaurants/mar-de-dentro.svg",
+      "imagemDescricao": "Ilustração de um prato de comida brasileira",
+      "ficticio": true
     },
     {
-     "autor": "Pessoa fictícia B",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: bom, mas com espera."
-    }
-   ]
-  },
-  {
-   "id": "bistro-lumiere",
-   "nome": "Bistrô Lumière",
-   "categoria": "francesa",
-   "preco": 4,
-   "refeicoes": [
-    "jantar"
-   ],
-   "bairro": "Centro",
-   "cidade": "Cidade Exemplo",
-   "endereco": "Rua Fictícia, 470 — Centro",
-   "nota": 4.7,
-   "avaliacoes": 88,
-   "descricao": "Clássicos franceses em ambiente à luz de velas.",
-   "tags": [
-    "romantico"
-   ],
-   "horario": "19h–23h30",
-   "cor": "#4C4A7A",
-   "mapa": {
-    "x": 70,
-    "y": 68
-   },
-   "ficticio": true,
-   "comentarios": [
-    {
-     "autor": "Pessoa fictícia A",
-     "nota": 5,
-     "texto": "Comentário demonstrativo: experiência muito boa."
+      "id": "taqueria-el-sol",
+      "nome": "Taqueria El Sol",
+      "descricao": "Tacos de tortilha de milho feita na casa, guacamole fresco e salsas de pimentas variadas.",
+      "categoria": "mexicano",
+      "preco": 1,
+      "avaliacao": 4.3,
+      "totalAvaliacoes": 329,
+      "endereco": "Rua do Sol, 54",
+      "bairro": "Centro",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Central",
+        "distanciaMetros": 200,
+        "minutosAPe": 2,
+        "proximidade": "muito-perto"
+      },
+      "horarios": [
+        {
+          "dias": "Seg a Sáb",
+          "abre": "11:30",
+          "fecha": "23:00"
+        }
+      ],
+      "refeicoes": [
+        "almoco",
+        "jantar"
+      ],
+      "caracteristicas": [
+        "rapido",
+        "vegetariano",
+        "delivery"
+      ],
+      "imagem": "assets/images/restaurants/taqueria-el-sol.svg",
+      "imagemDescricao": "Ilustração de um prato de comida mexicana",
+      "ficticio": true
     },
     {
-     "autor": "Pessoa fictícia B",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: bom, mas com espera."
-    }
-   ]
-  },
-  {
-   "id": "cafe-bussola",
-   "nome": "Café Bússola",
-   "categoria": "cafeteria",
-   "preco": 1,
-   "refeicoes": [
-    "cafe"
-   ],
-   "bairro": "Centro",
-   "cidade": "Cidade Exemplo",
-   "endereco": "Rua Fictícia, 507 — Centro",
-   "nota": 4.4,
-   "avaliacoes": 312,
-   "descricao": "Cafés especiais, pães de fermentação natural e doces da casa.",
-   "tags": [
-    "vegetariano"
-   ],
-   "horario": "7h–19h",
-   "cor": "#6B4A2F",
-   "mapa": {
-    "x": 9,
-    "y": 27
-   },
-   "ficticio": true,
-   "comentarios": [
-    {
-     "autor": "Pessoa fictícia A",
-     "nota": 5,
-     "texto": "Comentário demonstrativo: experiência muito boa."
+      "id": "cantina-azteca",
+      "nome": "Cantina Azteca",
+      "descricao": "Burritos, nachos e enchiladas para dividir, com música ao vivo às sextas e sábados.",
+      "categoria": "mexicano",
+      "preco": 2,
+      "avaliacao": 4.2,
+      "totalAvaliacoes": 198,
+      "endereco": "Avenida dos Cactos, 210",
+      "bairro": "Vila Aurora",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Aurora",
+        "distanciaMetros": 700,
+        "minutosAPe": 9,
+        "proximidade": "perto"
+      },
+      "horarios": [
+        {
+          "dias": "Ter a Dom",
+          "abre": "18:00",
+          "fecha": "00:00"
+        }
+      ],
+      "refeicoes": [
+        "jantar"
+      ],
+      "caracteristicas": [
+        "grupos",
+        "musica-ao-vivo"
+      ],
+      "imagem": "assets/images/restaurants/cantina-azteca.svg",
+      "imagemDescricao": "Ilustração de um prato de comida mexicana",
+      "ficticio": true
     },
     {
-     "autor": "Pessoa fictícia B",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: bom, mas com espera."
-    }
-   ]
-  },
-  {
-   "id": "burger-norte",
-   "nome": "Burger Norte",
-   "categoria": "hamburgueria",
-   "preco": 2,
-   "refeicoes": [
-    "almoco",
-    "jantar"
-   ],
-   "bairro": "Orla Sul",
-   "cidade": "Cidade Exemplo",
-   "endereco": "Rua Fictícia, 544 — Orla Sul",
-   "nota": 4.1,
-   "avaliacoes": 276,
-   "descricao": "Hambúrgueres artesanais, opção vegetariana e área kids.",
-   "tags": [
-    "familia",
-    "vegetariano"
-   ],
-   "horario": "11h30–23h",
-   "cor": "#9A2E2E",
-   "mapa": {
-    "x": 32,
-    "y": 64
-   },
-   "ficticio": true,
-   "comentarios": [
-    {
-     "autor": "Pessoa fictícia A",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: experiência muito boa."
+      "id": "mezcal-y-maiz",
+      "nome": "Mezcal y Maíz",
+      "descricao": "Cozinha mexicana contemporânea com moles autorais e pátio iluminado.",
+      "categoria": "mexicano",
+      "preco": 3,
+      "avaliacao": 4.6,
+      "totalAvaliacoes": 121,
+      "endereco": "Rua das Pimentas, 8",
+      "bairro": "Jardim das Flores",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Jardim",
+        "distanciaMetros": 300,
+        "minutosAPe": 4,
+        "proximidade": "muito-perto"
+      },
+      "horarios": [
+        {
+          "dias": "Qua a Dom",
+          "abre": "19:00",
+          "fecha": "23:30"
+        }
+      ],
+      "refeicoes": [
+        "jantar"
+      ],
+      "caracteristicas": [
+        "romantico",
+        "ao-ar-livre"
+      ],
+      "imagem": "assets/images/restaurants/mezcal-y-maiz.svg",
+      "imagemDescricao": "Ilustração de um prato de comida mexicana",
+      "ficticio": true
     },
     {
-     "autor": "Pessoa fictícia B",
-     "nota": 3,
-     "texto": "Comentário demonstrativo: bom, mas com espera."
-    }
-   ]
-  },
-  {
-   "id": "tempero-arabe",
-   "nome": "Tempero Árabe",
-   "categoria": "arabe",
-   "preco": 2,
-   "refeicoes": [
-    "almoco",
-    "jantar"
-   ],
-   "bairro": "Bairro Oriental",
-   "cidade": "Cidade Exemplo",
-   "endereco": "Rua Fictícia, 581 — Bairro Oriental",
-   "nota": 4.4,
-   "avaliacoes": 175,
-   "descricao": "Esfihas abertas, kibes e pratos para compartilhar.",
-   "tags": [
-    "vegetariano",
-    "familia"
-   ],
-   "horario": "11h–22h",
-   "cor": "#8A6D2B",
-   "mapa": {
-    "x": 55,
-    "y": 23
-   },
-   "ficticio": true,
-   "comentarios": [
-    {
-     "autor": "Pessoa fictícia A",
-     "nota": 5,
-     "texto": "Comentário demonstrativo: experiência muito boa."
+      "id": "burger-norte",
+      "nome": "Burger Norte",
+      "descricao": "Hambúrgueres de carne moída na casa, opção vegetal e batatas rústicas.",
+      "categoria": "hamburgueria",
+      "preco": 2,
+      "avaliacao": 4.4,
+      "totalAvaliacoes": 705,
+      "endereco": "Rua Norte, 400",
+      "bairro": "Centro",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Central",
+        "distanciaMetros": 450,
+        "minutosAPe": 6,
+        "proximidade": "perto"
+      },
+      "horarios": [
+        {
+          "dias": "Seg a Dom",
+          "abre": "11:30",
+          "fecha": "23:30"
+        }
+      ],
+      "refeicoes": [
+        "almoco",
+        "jantar"
+      ],
+      "caracteristicas": [
+        "familia",
+        "delivery",
+        "vegetariano"
+      ],
+      "imagem": "assets/images/restaurants/burger-norte.svg",
+      "imagemDescricao": "Ilustração de um prato de comida de hambúrguer",
+      "ficticio": true
     },
     {
-     "autor": "Pessoa fictícia B",
-     "nota": 4,
-     "texto": "Comentário demonstrativo: bom, mas com espera."
+      "id": "smash-club",
+      "nome": "Smash Club",
+      "descricao": "Smash burgers simples e rápidos, abertos até tarde, com combos econômicos.",
+      "categoria": "hamburgueria",
+      "preco": 1,
+      "avaliacao": 4.3,
+      "totalAvaliacoes": 452,
+      "endereco": "Rua do Grelhado, 66",
+      "bairro": "Porto Velho",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Porto",
+        "distanciaMetros": 280,
+        "minutosAPe": 4,
+        "proximidade": "muito-perto"
+      },
+      "horarios": [
+        {
+          "dias": "Seg a Dom",
+          "abre": "12:00",
+          "fecha": "02:00"
+        }
+      ],
+      "refeicoes": [
+        "almoco",
+        "jantar"
+      ],
+      "caracteristicas": [
+        "rapido",
+        "delivery"
+      ],
+      "imagem": "assets/images/restaurants/smash-club.svg",
+      "imagemDescricao": "Ilustração de um prato de comida de hambúrguer",
+      "ficticio": true
+    },
+    {
+      "id": "defumado-burger-bar",
+      "nome": "Defumado Burger Bar",
+      "descricao": "Burgers com carnes defumadas por horas, cervejas artesanais e música ao vivo.",
+      "categoria": "hamburgueria",
+      "preco": 3,
+      "avaliacao": 4.5,
+      "totalAvaliacoes": 233,
+      "endereco": "Avenida das Brasas, 120",
+      "bairro": "Bairro Alto Sereno",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": null,
+        "distanciaMetros": null,
+        "minutosAPe": null,
+        "proximidade": "sem-estacao"
+      },
+      "horarios": [
+        {
+          "dias": "Ter a Dom",
+          "abre": "18:00",
+          "fecha": "00:00"
+        }
+      ],
+      "refeicoes": [
+        "jantar"
+      ],
+      "caracteristicas": [
+        "grupos",
+        "musica-ao-vivo",
+        "pet-friendly"
+      ],
+      "imagem": "assets/images/restaurants/defumado-burger-bar.svg",
+      "imagemDescricao": "Ilustração de um prato de comida de hambúrguer",
+      "ficticio": true
+    },
+    {
+      "id": "forno-fiamma",
+      "nome": "Forno Fiamma",
+      "descricao": "Pizzas de fermentação longa assadas no forno a lenha, com ingredientes frescos.",
+      "categoria": "pizzaria",
+      "preco": 2,
+      "avaliacao": 4.7,
+      "totalAvaliacoes": 568,
+      "endereco": "Rua do Forno, 22",
+      "bairro": "Centro",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Central",
+        "distanciaMetros": 350,
+        "minutosAPe": 4,
+        "proximidade": "perto"
+      },
+      "horarios": [
+        {
+          "dias": "Ter a Dom",
+          "abre": "18:00",
+          "fecha": "23:30"
+        }
+      ],
+      "refeicoes": [
+        "jantar"
+      ],
+      "caracteristicas": [
+        "familia",
+        "romantico",
+        "delivery"
+      ],
+      "imagem": "assets/images/restaurants/forno-fiamma.svg",
+      "imagemDescricao": "Ilustração de um prato de comida de pizza",
+      "ficticio": true
+    },
+    {
+      "id": "bella-napoli",
+      "nome": "Pizzaria Bella Napoli",
+      "descricao": "Pizza napolitana de borda alta, massa leve e salão amplo para famílias.",
+      "categoria": "pizzaria",
+      "preco": 2,
+      "avaliacao": 4.5,
+      "totalAvaliacoes": 411,
+      "endereco": "Rua Nápoles, 140",
+      "bairro": "Vila Aurora",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Aurora",
+        "distanciaMetros": 150,
+        "minutosAPe": 2,
+        "proximidade": "muito-perto"
+      },
+      "horarios": [
+        {
+          "dias": "Seg a Dom",
+          "abre": "18:00",
+          "fecha": "00:00"
+        }
+      ],
+      "refeicoes": [
+        "jantar"
+      ],
+      "caracteristicas": [
+        "familia",
+        "grupos",
+        "delivery",
+        "acessivel"
+      ],
+      "imagem": "assets/images/restaurants/bella-napoli.svg",
+      "imagemDescricao": "Ilustração de um prato de comida de pizza",
+      "ficticio": true
+    },
+    {
+      "id": "fatia-da-esquina",
+      "nome": "Fatia da Esquina",
+      "descricao": "Pizza vendida por fatia, no balcão, com sabores que mudam todos os dias.",
+      "categoria": "pizzaria",
+      "preco": 1,
+      "avaliacao": 4.1,
+      "totalAvaliacoes": 289,
+      "endereco": "Rua da Esquina, 3",
+      "bairro": "Porto Velho",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Porto",
+        "distanciaMetros": 90,
+        "minutosAPe": 1,
+        "proximidade": "muito-perto"
+      },
+      "horarios": [
+        {
+          "dias": "Seg a Sáb",
+          "abre": "11:00",
+          "fecha": "22:00"
+        }
+      ],
+      "refeicoes": [
+        "almoco",
+        "jantar"
+      ],
+      "caracteristicas": [
+        "rapido",
+        "vegetariano"
+      ],
+      "imagem": "assets/images/restaurants/fatia-da-esquina.svg",
+      "imagemDescricao": "Ilustração de um prato de comida de pizza",
+      "ficticio": true
+    },
+    {
+      "id": "folha-verde",
+      "nome": "Folha Verde",
+      "descricao": "Saladas, bowls e sucos naturais, com cardápio vegetariano e opções veganas.",
+      "categoria": "saudavel",
+      "preco": 2,
+      "avaliacao": 4.6,
+      "totalAvaliacoes": 344,
+      "endereco": "Rua das Hortas, 18",
+      "bairro": "Jardim das Flores",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Jardim",
+        "distanciaMetros": 200,
+        "minutosAPe": 2,
+        "proximidade": "muito-perto"
+      },
+      "horarios": [
+        {
+          "dias": "Seg a Sex",
+          "abre": "08:00",
+          "fecha": "16:00"
+        },
+        {
+          "dias": "Sáb",
+          "abre": "09:00",
+          "fecha": "14:00"
+        }
+      ],
+      "refeicoes": [
+        "cafe",
+        "almoco"
+      ],
+      "caracteristicas": [
+        "vegetariano",
+        "vegano",
+        "pet-friendly"
+      ],
+      "imagem": "assets/images/restaurants/folha-verde.svg",
+      "imagemDescricao": "Ilustração de um prato de comida saudável",
+      "ficticio": true
+    },
+    {
+      "id": "raiz-bowl",
+      "nome": "Raiz Bowl",
+      "descricao": "Bowls montados na hora com grãos, legumes assados e proteínas leves.",
+      "categoria": "saudavel",
+      "preco": 1,
+      "avaliacao": 4.4,
+      "totalAvaliacoes": 261,
+      "endereco": "Rua do Mercado, 51",
+      "bairro": "Centro",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": "Estação Central",
+        "distanciaMetros": 100,
+        "minutosAPe": 1,
+        "proximidade": "muito-perto"
+      },
+      "horarios": [
+        {
+          "dias": "Seg a Sex",
+          "abre": "10:30",
+          "fecha": "20:00"
+        }
+      ],
+      "refeicoes": [
+        "almoco",
+        "jantar"
+      ],
+      "caracteristicas": [
+        "rapido",
+        "vegetariano",
+        "delivery"
+      ],
+      "imagem": "assets/images/restaurants/raiz-bowl.svg",
+      "imagemDescricao": "Ilustração de um prato de comida saudável",
+      "ficticio": true
+    },
+    {
+      "id": "horta-e-mesa",
+      "nome": "Horta & Mesa",
+      "descricao": "Café da manhã e almoço da fazenda à mesa, com ingredientes da horta própria e jardim ao ar livre.",
+      "categoria": "saudavel",
+      "preco": 3,
+      "avaliacao": 4.7,
+      "totalAvaliacoes": 152,
+      "endereco": "Estrada da Serra, 900",
+      "bairro": "Bairro Alto Sereno",
+      "cidade": "Cidade Exemplo",
+      "metro": {
+        "estacao": null,
+        "distanciaMetros": null,
+        "minutosAPe": null,
+        "proximidade": "sem-estacao"
+      },
+      "horarios": [
+        {
+          "dias": "Qua a Dom",
+          "abre": "08:30",
+          "fecha": "17:00"
+        }
+      ],
+      "refeicoes": [
+        "cafe",
+        "almoco"
+      ],
+      "caracteristicas": [
+        "ao-ar-livre",
+        "familia",
+        "vegetariano",
+        "acessivel"
+      ],
+      "imagem": "assets/images/restaurants/horta-e-mesa.svg",
+      "imagemDescricao": "Ilustração de um prato de comida saudável",
+      "ficticio": true
     }
-   ]
-  }
- ]
+  ]
 }

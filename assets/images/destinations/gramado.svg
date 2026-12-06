@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Ilustração de paisagem romântica ao pôr do sol">
+<title>Ilustração de paisagem romântica ao pôr do sol</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A5A7A"/><stop offset="1" stop-color="#2E1A33"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<circle cx="690" cy="80" r="160" fill="#fff" opacity=".07"/><circle cx="70" cy="460" r="190" fill="#fff" opacity=".05"/>
+<circle cx="400" cy="300" r="120" fill="#FCB84F" opacity=".95"/>
+<path d="M0 360 Q200 320 400 350 T800 340 L800 500 L0 500 Z" fill="#3A2A4A"/>
+<path d="M0 410 Q200 380 400 400 T800 400 L800 500 L0 500 Z" fill="#241A33"/>
+<path d="M392 360 L400 140 L408 360 Z M370 360 L400 230 L430 360 Z" fill="#241A33"/><rect x="380" y="270" width="40" height="6" fill="#241A33"/>
+<path d="M600 150 c-18 -28 -62 -10 -44 24 l44 40 l44 -40 c18 -34 -26 -52 -44 -24 z" fill="#F28C8C"/>
+<text x="24" y="478" font-family="Arial, sans-serif" font-size="15" fill="#fff" opacity=".8">Imagem ilustrativa</text>
+</svg>

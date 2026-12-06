@@ -35,9 +35,9 @@ export function criarDetalhe({ classe, capa, iconeArea, voltar, carregar, meta }
         }
         document.title = `${item.nome} · INTENT`;
         raiz.innerHTML = pagina(classe, `${linkVoltar}
-          <div class="detalhe__capa ${capa}">${icone(iconeArea)}</div>
+          <img class="detalhe__capa ${capa}" src="${esc(item.imagem)}" alt="${esc(item.imagemDescricao)}" width="800" height="500" />
           <header class="cabecalho-pagina">
-            <div class="detalhe__selos">${seloFicticio(item.ficticio ? 'Dados fictícios' : 'Dados indicativos')}</div>
+            <div class="detalhe__selos">${seloFicticio(item.ficticio ? 'Dados fictícios' : 'Destino real · dados indicativos')}</div>
             <h1>${esc(item.nome)}</h1>
             <p class="detalhe__meta">${esc(meta(item))}</p>
             <p>${esc(item.descricao)}</p>

@@ -4,7 +4,7 @@
 
 Plataforma web de restaurantes e viagens: a pessoa escreve o que deseja em linguagem natural e o INTENT organiza opções compatíveis.
 
-**Estado atual:** identidade visual e interface (Prompt 03). Página inicial completa; as demais telas têm a identidade visual pronta e o conteúdo será construído nas próximas etapas.
+**Estado atual:** dados demonstrativos (Prompt 04). Página inicial completa; as demais telas têm a identidade visual pronta e o conteúdo será construído nas próximas etapas.
 
 ## Executar localmente
 
@@ -36,12 +36,13 @@ js/
   app.js                ponto de entrada: registra rotas e inicia o app
   config.js             configuração central (dados, API, storage, limites)
   router.js             roteamento por hash (#/rota), compatível com GitHub Pages
-  data.js               carregamento dos JSON com cache (compartilhado)
+  data.js               acesso aos dados para todos os módulos (carrega, valida e guarda em cache)
   storage.js            leitura e gravação seguras no localStorage
   api.js                configuração da futura API externa de IA
   ui.js                 componentes visuais reutilizáveis (ícones, cabeçalhos, estados, botões)
   area.js               estrutura compartilhada das áreas e páginas de detalhe
-  labels.js             rótulos legíveis dos valores dos dados
+  labels.js             vocabulário dos dados (valores aceitos e rótulos)
+  schema.js             validação dos registros dos JSON
   intent.js             página inicial e interpretação da intenção
   restaurants.js        área de restaurantes
   travel.js             área de viagens
@@ -53,6 +54,8 @@ data/
   destinations.json     destinos reais com dados indicativos
 assets/
   images/logo.png       logo
+  images/restaurants/   ilustrações SVG dos restaurantes
+  images/destinations/  ilustrações SVG dos destinos
   icons/                favicon e ícone para celular
 ```
 
@@ -86,10 +89,39 @@ Esse arquivo é público. Não coloque chaves nem senhas nele.
 
 ## Dados
 
-- `data/restaurants.json`: restaurantes, endereços e avaliações **fictícios**.
-- `data/destinations.json`: destinos reais, com custo, duração e época **apenas indicativos**.
+Arquivos JSON no formato `{ "_meta": { ... }, "itens": [ ... ] }`. Não há banco de dados.
 
-Os dois arquivos têm a forma `{ "_meta": { ... }, "itens": [ ... ] }`, e cada item tem `"ficticio": true`.
+**`data/restaurants.json`:** 21 restaurantes **fictícios**, 3 por categoria: italiano, japonês, brasileiro, mexicano, hamburgueria, pizzaria e comida saudável. Ficam na "Cidade Exemplo", com bairros e estações de metrô inventados.
+
+| Campo | Conteúdo |
+| --- | --- |
+| `id`, `nome`, `descricao` | identificação |
+| `categoria` | `italiano`, `japones`, `brasileiro`, `mexicano`, `hamburgueria`, `pizzaria`, `saudavel` |
+| `preco` | 1 a 4 (`$` a `$$$$`; faixas em `_meta.faixasPreco`) |
+| `avaliacao`, `totalAvaliacoes` | nota de 0 a 5 e quantidade, ambas demonstrativas |
+| `endereco`, `bairro`, `cidade` | endereço fictício |
+| `metro` | `estacao`, `distanciaMetros`, `minutosAPe`, `proximidade` (`muito-perto`, `perto`, `distante`, `sem-estacao`) |
+| `horarios` | lista de `{ dias, abre, fecha }` |
+| `refeicoes` | `cafe`, `almoco`, `jantar` |
+| `caracteristicas` | por exemplo `romantico`, `familia`, `vegetariano`, `ao-ar-livre`, `delivery` |
+| `imagem`, `imagemDescricao` | ilustração local e texto alternativo |
+| `ficticio` | sempre `true` |
+
+**`data/destinations.json`:** 18 destinos **reais**, 3 por categoria: praia, natureza, grande cidade, histórico, romântico e aventura. Orçamento, época e duração são **estimativas demonstrativas**.
+
+| Campo | Conteúdo |
+| --- | --- |
+| `id`, `nome`, `pais`, `descricao` | identificação |
+| `categoria` | `praia`, `natureza`, `cidade`, `historico`, `romantico`, `aventura` |
+| `regiao`, `clima` | região do mundo; `quente`, `temperado` ou `frio` |
+| `orcamento` | `nivel` de 1 a 4, `minimo` e `maximo` em BRL por pessoa, sem passagem aérea |
+| `melhorEpoca` | `meses` (1–12) e `texto` |
+| `duracao` | `minDias` e `maxDias` |
+| `caracteristicas`, `atracoes` | listas |
+| `imagem`, `imagemDescricao` | ilustração local e texto alternativo |
+| `ficticio` | `false` (lugar real, dados indicativos) |
+
+As imagens são ilustrações SVG próprias, guardadas no projeto, então não há links externos que possam quebrar. Ao carregar, `js/schema.js` valida cada registro com o vocabulário de `js/labels.js`. Registros inválidos ou com ID repetido são ignorados, com aviso no console. Os módulos acessam os dados por `js/data.js`: `carregarRestaurantes()`, `carregarDestinos()`, `carregarTudo()`, `buscarPorId(tipo, id)` e `metadados(tipo)`.
 
 ## Paleta
 

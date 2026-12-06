@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Ilustração de um prato de comida mexicana">
+<title>Ilustração de um prato de comida mexicana</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E3A6E"/><stop offset="1" stop-color="#2A1533"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<circle cx="690" cy="80" r="160" fill="#fff" opacity=".07"/><circle cx="70" cy="460" r="190" fill="#fff" opacity=".05"/>
+<ellipse cx="400" cy="408" rx="200" ry="26" fill="#000" opacity=".18"/><circle cx="400" cy="250" r="160" fill="#F4EFE6"/><circle cx="400" cy="250" r="126" fill="#fff" stroke="#E8E1D4" stroke-width="3"/><path d="M285 300 A115 115 0 0 1 515 300 Z" fill="#F2C14E" stroke="#D49A2A" stroke-width="6"/>
+<path d="M300 262 q15 -22 30 -6 q15 -24 32 -6 q16 -24 34 -6 q16 -24 34 -6 q16 -22 32 -4 q14 -18 26 4" stroke="#5BA846" stroke-width="16" fill="none" stroke-linecap="round"/>
+<circle cx="345" cy="270" r="9" fill="#D9442E"/><circle cx="400" cy="262" r="9" fill="#D9442E"/><circle cx="455" cy="270" r="9" fill="#D9442E"/><circle cx="372" cy="280" r="7" fill="#fff"/><circle cx="430" cy="282" r="7" fill="#fff"/>
+<text x="24" y="478" font-family="Arial, sans-serif" font-size="15" fill="#fff" opacity=".8">Imagem ilustrativa</text>
+</svg>

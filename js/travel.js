@@ -1,11 +1,8 @@
 // Área de viagens: dados, página da área e detalhes.
 // Listagem, busca e filtros serão implementados nas próximas etapas.
-import { CONFIG } from './config.js';
-import { carregarJSON } from './data.js';
+import { carregarDestinos } from './data.js';
 import { criarArea, criarDetalhe } from './area.js';
 import { rotulo } from './labels.js';
-
-export const carregarDestinos = () => carregarJSON(CONFIG.dados.destinos);
 
 export const paginaViagens = criarArea({
   classe: 'area--viagens',
@@ -23,5 +20,5 @@ export const paginaDestinoDetalhe = criarDetalhe({
   iconeArea: 'viagem',
   voltar: { href: '#/viagens', rotulo: 'Viagens' },
   carregar: carregarDestinos,
-  meta: (d) => `${d.pais} · ${rotulo(d.regiao)}`,
+  meta: (d) => `${rotulo(d.categoria, 'destinos', 'categoria')} · ${d.pais} · ${rotulo(d.regiao, 'destinos', 'regiao')}`,
 });

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Ilustração de um prato de comida brasileira">
+<title>Ilustração de um prato de comida brasileira</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A35A2A"/><stop offset="1" stop-color="#56300F"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<circle cx="690" cy="80" r="160" fill="#fff" opacity=".07"/><circle cx="70" cy="460" r="190" fill="#fff" opacity=".05"/>
+<ellipse cx="400" cy="408" rx="200" ry="26" fill="#000" opacity=".18"/><circle cx="400" cy="250" r="160" fill="#F4EFE6"/><circle cx="400" cy="250" r="126" fill="#fff" stroke="#E8E1D4" stroke-width="3"/><path d="M300 230 Q300 340 400 340 Q500 340 500 230 Z" fill="#8B4A2B"/><ellipse cx="400" cy="230" rx="104" ry="26" fill="#6B3520"/><ellipse cx="400" cy="232" rx="90" ry="19" fill="#3B1F14"/>
+<circle cx="370" cy="228" r="6" fill="#5A2E1E"/><circle cx="410" cy="234" r="6" fill="#5A2E1E"/><circle cx="430" cy="226" r="5" fill="#E9C46A"/><circle cx="388" cy="236" r="5" fill="#E9C46A"/>
+<rect x="284" y="250" width="22" height="12" rx="6" fill="#6B3520"/><rect x="494" y="250" width="22" height="12" rx="6" fill="#6B3520"/>
+<path d="M370 190 q-12 -20 0 -40 q12 -20 0 -40" stroke="#C9B8A8" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/><path d="M420 190 q-12 -20 0 -40 q12 -20 0 -40" stroke="#C9B8A8" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>
+<text x="24" y="478" font-family="Arial, sans-serif" font-size="15" fill="#fff" opacity=".8">Imagem ilustrativa</text>
+</svg>

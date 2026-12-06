@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Ilustração de um prato de comida de hambúrguer">
+<title>Ilustração de um prato de comida de hambúrguer</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2552B"/><stop offset="1" stop-color="#5C2410"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<circle cx="690" cy="80" r="160" fill="#fff" opacity=".07"/><circle cx="70" cy="460" r="190" fill="#fff" opacity=".05"/>
+<ellipse cx="400" cy="408" rx="200" ry="26" fill="#000" opacity=".18"/><circle cx="400" cy="250" r="160" fill="#F4EFE6"/><circle cx="400" cy="250" r="126" fill="#fff" stroke="#E8E1D4" stroke-width="3"/><rect x="300" y="300" width="200" height="34" rx="16" fill="#E0A04A"/>
+<rect x="292" y="270" width="216" height="36" rx="18" fill="#6B3A23"/>
+<path d="M292 266 L508 266 L470 292 L440 272 L400 296 L360 272 L330 292 Z" fill="#F6C343"/>
+<path d="M290 258 q18 16 36 0 q18 16 36 0 q18 16 36 0 q18 16 36 0 q18 16 36 0 q18 16 36 0" stroke="#5BA846" stroke-width="12" fill="none" stroke-linecap="round"/>
+<path d="M300 250 Q300 160 400 160 Q500 160 500 250 Z" fill="#E8A54E"/>
+<ellipse cx="370" cy="200" rx="6" ry="3" fill="#FFF3D6"/><ellipse cx="410" cy="188" rx="6" ry="3" fill="#FFF3D6"/><ellipse cx="440" cy="210" rx="6" ry="3" fill="#FFF3D6"/><ellipse cx="395" cy="222" rx="6" ry="3" fill="#FFF3D6"/>
+<text x="24" y="478" font-family="Arial, sans-serif" font-size="15" fill="#fff" opacity=".8">Imagem ilustrativa</text>
+</svg>
