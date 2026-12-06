@@ -1,0 +1,542 @@
+{
+ "_meta": {
+  "aviso": "Dados fictícios para demonstração. Restaurantes, endereços e avaliações não existem.",
+  "versao": 1
+ },
+ "itens": [
+  {
+   "id": "forno-fiamma",
+   "nome": "Forno Fiamma",
+   "categoria": "italiana",
+   "preco": 2,
+   "refeicoes": [
+    "almoco",
+    "jantar"
+   ],
+   "bairro": "Centro",
+   "cidade": "Cidade Exemplo",
+   "endereco": "Rua Fictícia, 100 — Centro",
+   "nota": 4.6,
+   "avaliacoes": 214,
+   "descricao": "Massas frescas feitas na casa e pizzas de fermentação longa em forno a lenha.",
+   "tags": [
+    "romantico",
+    "familia"
+   ],
+   "horario": "12h–23h",
+   "cor": "#B5562F",
+   "mapa": {
+    "x": 8,
+    "y": 10
+   },
+   "ficticio": true,
+   "comentarios": [
+    {
+     "autor": "Pessoa fictícia A",
+     "nota": 5,
+     "texto": "Comentário demonstrativo: experiência muito boa."
+    },
+    {
+     "autor": "Pessoa fictícia B",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: bom, mas com espera."
+    }
+   ]
+  },
+  {
+   "id": "trattoria-nonna-lina",
+   "nome": "Trattoria Nonna Lina",
+   "categoria": "italiana",
+   "preco": 1,
+   "refeicoes": [
+    "almoco",
+    "jantar"
+   ],
+   "bairro": "Vila Aurora",
+   "cidade": "Cidade Exemplo",
+   "endereco": "Rua Fictícia, 137 — Vila Aurora",
+   "nota": 4.3,
+   "avaliacoes": 158,
+   "descricao": "Cozinha caseira italiana com pratos fartos e preço acessível.",
+   "tags": [
+    "familia"
+   ],
+   "horario": "11h30–22h",
+   "cor": "#9C6B2E",
+   "mapa": {
+    "x": 31,
+    "y": 47
+   },
+   "ficticio": true,
+   "comentarios": [
+    {
+     "autor": "Pessoa fictícia A",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: experiência muito boa."
+    },
+    {
+     "autor": "Pessoa fictícia B",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: bom, mas com espera."
+    }
+   ]
+  },
+  {
+   "id": "villa-toscana",
+   "nome": "Villa Toscana",
+   "categoria": "italiana",
+   "preco": 4,
+   "refeicoes": [
+    "jantar"
+   ],
+   "bairro": "Jardins do Lago",
+   "cidade": "Cidade Exemplo",
+   "endereco": "Rua Fictícia, 174 — Jardins do Lago",
+   "nota": 4.8,
+   "avaliacoes": 96,
+   "descricao": "Menu degustação toscano com carta de vinhos e ambiente intimista.",
+   "tags": [
+    "romantico"
+   ],
+   "horario": "19h–00h",
+   "cor": "#6E3B5A",
+   "mapa": {
+    "x": 54,
+    "y": 84
+   },
+   "ficticio": true,
+   "comentarios": [
+    {
+     "autor": "Pessoa fictícia A",
+     "nota": 5,
+     "texto": "Comentário demonstrativo: experiência muito boa."
+    },
+    {
+     "autor": "Pessoa fictícia B",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: bom, mas com espera."
+    }
+   ]
+  },
+  {
+   "id": "sakura-kaze",
+   "nome": "Sakura Kaze",
+   "categoria": "japonesa",
+   "preco": 3,
+   "refeicoes": [
+    "almoco",
+    "jantar"
+   ],
+   "bairro": "Bairro Oriental",
+   "cidade": "Cidade Exemplo",
+   "endereco": "Rua Fictícia, 211 — Bairro Oriental",
+   "nota": 4.7,
+   "avaliacoes": 301,
+   "descricao": "Balcão de sushi com peixes do dia e rodízio aos fins de semana.",
+   "tags": [
+    "romantico"
+   ],
+   "horario": "12h–15h · 18h–23h",
+   "cor": "#A33B4B",
+   "mapa": {
+    "x": 77,
+    "y": 43
+   },
+   "ficticio": true,
+   "comentarios": [
+    {
+     "autor": "Pessoa fictícia A",
+     "nota": 5,
+     "texto": "Comentário demonstrativo: experiência muito boa."
+    },
+    {
+     "autor": "Pessoa fictícia B",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: bom, mas com espera."
+    }
+   ]
+  },
+  {
+   "id": "lamen-do-porto",
+   "nome": "Lámen do Porto",
+   "categoria": "japonesa",
+   "preco": 1,
+   "refeicoes": [
+    "almoco",
+    "jantar"
+   ],
+   "bairro": "Porto Velho",
+   "cidade": "Cidade Exemplo",
+   "endereco": "Rua Fictícia, 248 — Porto Velho",
+   "nota": 4.2,
+   "avaliacoes": 187,
+   "descricao": "Lámen artesanal com caldo de 12 horas, rápido e econômico.",
+   "tags": [
+    "vegetariano"
+   ],
+   "horario": "11h–22h",
+   "cor": "#7A5130",
+   "mapa": {
+    "x": 16,
+    "y": 80
+   },
+   "ficticio": true,
+   "comentarios": [
+    {
+     "autor": "Pessoa fictícia A",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: experiência muito boa."
+    },
+    {
+     "autor": "Pessoa fictícia B",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: bom, mas com espera."
+    }
+   ]
+  },
+  {
+   "id": "brasa-viva",
+   "nome": "Brasa Viva",
+   "categoria": "brasileira",
+   "preco": 3,
+   "refeicoes": [
+    "almoco",
+    "jantar"
+   ],
+   "bairro": "Centro",
+   "cidade": "Cidade Exemplo",
+   "endereco": "Rua Fictícia, 285 — Centro",
+   "nota": 4.5,
+   "avaliacoes": 402,
+   "descricao": "Churrascaria com cortes nobres e buffet de saladas.",
+   "tags": [
+    "familia"
+   ],
+   "horario": "11h30–23h",
+   "cor": "#8A3A1E",
+   "mapa": {
+    "x": 39,
+    "y": 39
+   },
+   "ficticio": true,
+   "comentarios": [
+    {
+     "autor": "Pessoa fictícia A",
+     "nota": 5,
+     "texto": "Comentário demonstrativo: experiência muito boa."
+    },
+    {
+     "autor": "Pessoa fictícia B",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: bom, mas com espera."
+    }
+   ]
+  },
+  {
+   "id": "cantinho-mineiro",
+   "nome": "Cantinho Mineiro",
+   "categoria": "brasileira",
+   "preco": 1,
+   "refeicoes": [
+    "cafe",
+    "almoco"
+   ],
+   "bairro": "Vila Aurora",
+   "cidade": "Cidade Exemplo",
+   "endereco": "Rua Fictícia, 322 — Vila Aurora",
+   "nota": 4.4,
+   "avaliacoes": 265,
+   "descricao": "Comida mineira no fogão a lenha e pão de queijo quentinho.",
+   "tags": [
+    "familia"
+   ],
+   "horario": "7h–16h",
+   "cor": "#8C6A1F",
+   "mapa": {
+    "x": 62,
+    "y": 76
+   },
+   "ficticio": true,
+   "comentarios": [
+    {
+     "autor": "Pessoa fictícia A",
+     "nota": 5,
+     "texto": "Comentário demonstrativo: experiência muito boa."
+    },
+    {
+     "autor": "Pessoa fictícia B",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: bom, mas com espera."
+    }
+   ]
+  },
+  {
+   "id": "mar-azul",
+   "nome": "Mar Azul",
+   "categoria": "frutos-do-mar",
+   "preco": 3,
+   "refeicoes": [
+    "almoco",
+    "jantar"
+   ],
+   "bairro": "Orla Sul",
+   "cidade": "Cidade Exemplo",
+   "endereco": "Rua Fictícia, 359 — Orla Sul",
+   "nota": 4.6,
+   "avaliacoes": 233,
+   "descricao": "Peixes e frutos do mar com vista para o mar e mesas ao ar livre.",
+   "tags": [
+    "ao-ar-livre",
+    "romantico"
+   ],
+   "horario": "12h–23h",
+   "cor": "#1F6E8C",
+   "mapa": {
+    "x": 85,
+    "y": 35
+   },
+   "ficticio": true,
+   "comentarios": [
+    {
+     "autor": "Pessoa fictícia A",
+     "nota": 5,
+     "texto": "Comentário demonstrativo: experiência muito boa."
+    },
+    {
+     "autor": "Pessoa fictícia B",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: bom, mas com espera."
+    }
+   ]
+  },
+  {
+   "id": "folha-verde",
+   "nome": "Folha Verde",
+   "categoria": "vegetariana",
+   "preco": 2,
+   "refeicoes": [
+    "cafe",
+    "almoco"
+   ],
+   "bairro": "Jardins do Lago",
+   "cidade": "Cidade Exemplo",
+   "endereco": "Rua Fictícia, 396 — Jardins do Lago",
+   "nota": 4.5,
+   "avaliacoes": 144,
+   "descricao": "Cozinha vegetariana e vegana com ingredientes orgânicos.",
+   "tags": [
+    "vegetariano",
+    "ao-ar-livre"
+   ],
+   "horario": "8h–17h",
+   "cor": "#3F7A3A",
+   "mapa": {
+    "x": 24,
+    "y": 72
+   },
+   "ficticio": true,
+   "comentarios": [
+    {
+     "autor": "Pessoa fictícia A",
+     "nota": 5,
+     "texto": "Comentário demonstrativo: experiência muito boa."
+    },
+    {
+     "autor": "Pessoa fictícia B",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: bom, mas com espera."
+    }
+   ]
+  },
+  {
+   "id": "taqueria-sol",
+   "nome": "Taqueria El Sol",
+   "categoria": "mexicana",
+   "preco": 2,
+   "refeicoes": [
+    "almoco",
+    "jantar"
+   ],
+   "bairro": "Porto Velho",
+   "cidade": "Cidade Exemplo",
+   "endereco": "Rua Fictícia, 433 — Porto Velho",
+   "nota": 4.3,
+   "avaliacoes": 129,
+   "descricao": "Tacos, burritos e guacamole preparado na hora.",
+   "tags": [
+    "vegetariano"
+   ],
+   "horario": "12h–23h",
+   "cor": "#C0612B",
+   "mapa": {
+    "x": 47,
+    "y": 31
+   },
+   "ficticio": true,
+   "comentarios": [
+    {
+     "autor": "Pessoa fictícia A",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: experiência muito boa."
+    },
+    {
+     "autor": "Pessoa fictícia B",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: bom, mas com espera."
+    }
+   ]
+  },
+  {
+   "id": "bistro-lumiere",
+   "nome": "Bistrô Lumière",
+   "categoria": "francesa",
+   "preco": 4,
+   "refeicoes": [
+    "jantar"
+   ],
+   "bairro": "Centro",
+   "cidade": "Cidade Exemplo",
+   "endereco": "Rua Fictícia, 470 — Centro",
+   "nota": 4.7,
+   "avaliacoes": 88,
+   "descricao": "Clássicos franceses em ambiente à luz de velas.",
+   "tags": [
+    "romantico"
+   ],
+   "horario": "19h–23h30",
+   "cor": "#4C4A7A",
+   "mapa": {
+    "x": 70,
+    "y": 68
+   },
+   "ficticio": true,
+   "comentarios": [
+    {
+     "autor": "Pessoa fictícia A",
+     "nota": 5,
+     "texto": "Comentário demonstrativo: experiência muito boa."
+    },
+    {
+     "autor": "Pessoa fictícia B",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: bom, mas com espera."
+    }
+   ]
+  },
+  {
+   "id": "cafe-bussola",
+   "nome": "Café Bússola",
+   "categoria": "cafeteria",
+   "preco": 1,
+   "refeicoes": [
+    "cafe"
+   ],
+   "bairro": "Centro",
+   "cidade": "Cidade Exemplo",
+   "endereco": "Rua Fictícia, 507 — Centro",
+   "nota": 4.4,
+   "avaliacoes": 312,
+   "descricao": "Cafés especiais, pães de fermentação natural e doces da casa.",
+   "tags": [
+    "vegetariano"
+   ],
+   "horario": "7h–19h",
+   "cor": "#6B4A2F",
+   "mapa": {
+    "x": 9,
+    "y": 27
+   },
+   "ficticio": true,
+   "comentarios": [
+    {
+     "autor": "Pessoa fictícia A",
+     "nota": 5,
+     "texto": "Comentário demonstrativo: experiência muito boa."
+    },
+    {
+     "autor": "Pessoa fictícia B",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: bom, mas com espera."
+    }
+   ]
+  },
+  {
+   "id": "burger-norte",
+   "nome": "Burger Norte",
+   "categoria": "hamburgueria",
+   "preco": 2,
+   "refeicoes": [
+    "almoco",
+    "jantar"
+   ],
+   "bairro": "Orla Sul",
+   "cidade": "Cidade Exemplo",
+   "endereco": "Rua Fictícia, 544 — Orla Sul",
+   "nota": 4.1,
+   "avaliacoes": 276,
+   "descricao": "Hambúrgueres artesanais, opção vegetariana e área kids.",
+   "tags": [
+    "familia",
+    "vegetariano"
+   ],
+   "horario": "11h30–23h",
+   "cor": "#9A2E2E",
+   "mapa": {
+    "x": 32,
+    "y": 64
+   },
+   "ficticio": true,
+   "comentarios": [
+    {
+     "autor": "Pessoa fictícia A",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: experiência muito boa."
+    },
+    {
+     "autor": "Pessoa fictícia B",
+     "nota": 3,
+     "texto": "Comentário demonstrativo: bom, mas com espera."
+    }
+   ]
+  },
+  {
+   "id": "tempero-arabe",
+   "nome": "Tempero Árabe",
+   "categoria": "arabe",
+   "preco": 2,
+   "refeicoes": [
+    "almoco",
+    "jantar"
+   ],
+   "bairro": "Bairro Oriental",
+   "cidade": "Cidade Exemplo",
+   "endereco": "Rua Fictícia, 581 — Bairro Oriental",
+   "nota": 4.4,
+   "avaliacoes": 175,
+   "descricao": "Esfihas abertas, kibes e pratos para compartilhar.",
+   "tags": [
+    "vegetariano",
+    "familia"
+   ],
+   "horario": "11h–22h",
+   "cor": "#8A6D2B",
+   "mapa": {
+    "x": 55,
+    "y": 23
+   },
+   "ficticio": true,
+   "comentarios": [
+    {
+     "autor": "Pessoa fictícia A",
+     "nota": 5,
+     "texto": "Comentário demonstrativo: experiência muito boa."
+    },
+    {
+     "autor": "Pessoa fictícia B",
+     "nota": 4,
+     "texto": "Comentário demonstrativo: bom, mas com espera."
+    }
+   ]
+  }
+ ]
+}

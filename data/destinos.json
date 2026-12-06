@@ -1,0 +1,320 @@
+{
+ "_meta": {
+  "aviso": "Destinos reais com custo, duração e época apenas indicativos, para demonstração.",
+  "versao": 1
+ },
+ "itens": [
+  {
+   "id": "rio-de-janeiro",
+   "nome": "Rio de Janeiro",
+   "pais": "Brasil",
+   "regiao": "america-do-sul",
+   "tipos": [
+    "praia",
+    "cultura",
+    "natureza"
+   ],
+   "clima": "quente",
+   "custo": 2,
+   "duracaoDias": 5,
+   "melhorEpoca": "dez–mar",
+   "descricao": "Praias famosas, Cristo Redentor e Pão de Açúcar.",
+   "atracoes": [
+    "Cristo Redentor",
+    "Pão de Açúcar",
+    "Praia de Copacabana"
+   ],
+   "cor": "#1F8CA8",
+   "ficticio": true
+  },
+  {
+   "id": "fernando-de-noronha",
+   "nome": "Fernando de Noronha",
+   "pais": "Brasil",
+   "regiao": "america-do-sul",
+   "tipos": [
+    "praia",
+    "natureza",
+    "aventura"
+   ],
+   "clima": "quente",
+   "custo": 4,
+   "duracaoDias": 6,
+   "melhorEpoca": "ago–dez",
+   "descricao": "Arquipélago com mergulho, golfinhos e praias preservadas.",
+   "atracoes": [
+    "Baía do Sancho",
+    "Mergulho",
+    "Mirante dos Golfinhos"
+   ],
+   "cor": "#0E7E7A",
+   "ficticio": true
+  },
+  {
+   "id": "gramado",
+   "nome": "Gramado",
+   "pais": "Brasil",
+   "regiao": "america-do-sul",
+   "tipos": [
+    "gastronomia",
+    "cultura"
+   ],
+   "clima": "frio",
+   "custo": 2,
+   "duracaoDias": 4,
+   "melhorEpoca": "jun–ago",
+   "descricao": "Serra gaúcha com chocolate, fondue e clima de montanha.",
+   "atracoes": [
+    "Lago Negro",
+    "Rua Coberta",
+    "Vinícolas"
+   ],
+   "cor": "#7A4E2C",
+   "ficticio": true
+  },
+  {
+   "id": "buenos-aires",
+   "nome": "Buenos Aires",
+   "pais": "Argentina",
+   "regiao": "america-do-sul",
+   "tipos": [
+    "cultura",
+    "gastronomia"
+   ],
+   "clima": "temperado",
+   "custo": 2,
+   "duracaoDias": 5,
+   "melhorEpoca": "mar–mai",
+   "descricao": "Tango, parrillas e arquitetura europeia.",
+   "atracoes": [
+    "Caminito",
+    "Recoleta",
+    "Teatro Colón"
+   ],
+   "cor": "#3B6EA5",
+   "ficticio": true
+  },
+  {
+   "id": "patagonia",
+   "nome": "Patagônia",
+   "pais": "Argentina/Chile",
+   "regiao": "america-do-sul",
+   "tipos": [
+    "natureza",
+    "aventura"
+   ],
+   "clima": "frio",
+   "custo": 4,
+   "duracaoDias": 10,
+   "melhorEpoca": "nov–mar",
+   "descricao": "Geleiras, trilhas e paisagens extremas.",
+   "atracoes": [
+    "Perito Moreno",
+    "Torres del Paine",
+    "El Chaltén"
+   ],
+   "cor": "#4D7C8F",
+   "ficticio": true
+  },
+  {
+   "id": "lisboa",
+   "nome": "Lisboa",
+   "pais": "Portugal",
+   "regiao": "europa",
+   "tipos": [
+    "cultura",
+    "gastronomia"
+   ],
+   "clima": "temperado",
+   "custo": 3,
+   "duracaoDias": 5,
+   "melhorEpoca": "abr–out",
+   "descricao": "Bondes, miradouros, fado e pastéis de nata.",
+   "atracoes": [
+    "Alfama",
+    "Belém",
+    "Bairro Alto"
+   ],
+   "cor": "#C0812E",
+   "ficticio": true
+  },
+  {
+   "id": "roma",
+   "nome": "Roma",
+   "pais": "Itália",
+   "regiao": "europa",
+   "tipos": [
+    "cultura",
+    "gastronomia"
+   ],
+   "clima": "temperado",
+   "custo": 3,
+   "duracaoDias": 5,
+   "melhorEpoca": "abr–jun",
+   "descricao": "História a céu aberto e a melhor cozinha italiana.",
+   "atracoes": [
+    "Coliseu",
+    "Vaticano",
+    "Trastevere"
+   ],
+   "cor": "#A0522D",
+   "ficticio": true
+  },
+  {
+   "id": "paris",
+   "nome": "Paris",
+   "pais": "França",
+   "regiao": "europa",
+   "tipos": [
+    "cultura",
+    "gastronomia"
+   ],
+   "clima": "temperado",
+   "custo": 4,
+   "duracaoDias": 6,
+   "melhorEpoca": "abr–jun",
+   "descricao": "Museus, cafés e a Torre Eiffel.",
+   "atracoes": [
+    "Torre Eiffel",
+    "Louvre",
+    "Montmartre"
+   ],
+   "cor": "#5A5A8C",
+   "ficticio": true
+  },
+  {
+   "id": "islandia",
+   "nome": "Islândia",
+   "pais": "Islândia",
+   "regiao": "europa",
+   "tipos": [
+    "natureza",
+    "aventura"
+   ],
+   "clima": "frio",
+   "custo": 4,
+   "duracaoDias": 8,
+   "melhorEpoca": "jun–ago",
+   "descricao": "Cachoeiras, vulcões e aurora boreal no inverno.",
+   "atracoes": [
+    "Círculo Dourado",
+    "Lagoa Azul",
+    "Jökulsárlón"
+   ],
+   "cor": "#3A6F8F",
+   "ficticio": true
+  },
+  {
+   "id": "kyoto",
+   "nome": "Kyoto",
+   "pais": "Japão",
+   "regiao": "asia",
+   "tipos": [
+    "cultura",
+    "gastronomia"
+   ],
+   "clima": "temperado",
+   "custo": 3,
+   "duracaoDias": 6,
+   "melhorEpoca": "mar–mai",
+   "descricao": "Templos, jardins zen e tradição japonesa.",
+   "atracoes": [
+    "Fushimi Inari",
+    "Arashiyama",
+    "Gion"
+   ],
+   "cor": "#B03A48",
+   "ficticio": true
+  },
+  {
+   "id": "bali",
+   "nome": "Bali",
+   "pais": "Indonésia",
+   "regiao": "asia",
+   "tipos": [
+    "praia",
+    "natureza",
+    "cultura"
+   ],
+   "clima": "quente",
+   "custo": 2,
+   "duracaoDias": 9,
+   "melhorEpoca": "abr–out",
+   "descricao": "Templos, arrozais e praias tropicais.",
+   "atracoes": [
+    "Ubud",
+    "Uluwatu",
+    "Tanah Lot"
+   ],
+   "cor": "#2E8B57",
+   "ficticio": true
+  },
+  {
+   "id": "cancun",
+   "nome": "Cancún",
+   "pais": "México",
+   "regiao": "america-do-norte",
+   "tipos": [
+    "praia",
+    "aventura"
+   ],
+   "clima": "quente",
+   "custo": 3,
+   "duracaoDias": 6,
+   "melhorEpoca": "dez–abr",
+   "descricao": "Mar caribenho, cenotes e ruínas maias.",
+   "atracoes": [
+    "Cenotes",
+    "Chichén Itzá",
+    "Isla Mujeres"
+   ],
+   "cor": "#1A9BB0",
+   "ficticio": true
+  },
+  {
+   "id": "nova-york",
+   "nome": "Nova York",
+   "pais": "Estados Unidos",
+   "regiao": "america-do-norte",
+   "tipos": [
+    "cultura",
+    "gastronomia"
+   ],
+   "clima": "temperado",
+   "custo": 4,
+   "duracaoDias": 6,
+   "melhorEpoca": "set–nov",
+   "descricao": "Broadway, museus e bairros icônicos.",
+   "atracoes": [
+    "Central Park",
+    "MoMA",
+    "Brooklyn"
+   ],
+   "cor": "#44546A",
+   "ficticio": true
+  },
+  {
+   "id": "cidade-do-cabo",
+   "nome": "Cidade do Cabo",
+   "pais": "África do Sul",
+   "regiao": "africa",
+   "tipos": [
+    "natureza",
+    "praia",
+    "aventura"
+   ],
+   "clima": "temperado",
+   "custo": 3,
+   "duracaoDias": 7,
+   "melhorEpoca": "nov–mar",
+   "descricao": "Montanha da Mesa, vinícolas e pinguins.",
+   "atracoes": [
+    "Table Mountain",
+    "Boulders Beach",
+    "Cabo da Boa Esperança"
+   ],
+   "cor": "#6A7F3A",
+   "ficticio": true
+  }
+ ]
+}
