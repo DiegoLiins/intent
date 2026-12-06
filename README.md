@@ -40,7 +40,6 @@ js/
   storage.js            leitura e gravação seguras no localStorage
   api.js                configuração da futura API externa de IA
   ui.js                 componentes visuais reutilizáveis (ícones, cabeçalhos, estados, botões)
-  area.js               estrutura compartilhada das áreas e páginas de detalhe
   labels.js             vocabulário dos dados (valores aceitos e rótulos)
   schema.js             validação dos registros dos JSON
   selections.js         favoritos e comparação salvos no navegador
@@ -63,7 +62,7 @@ assets/
   icons/                favicon e ícone para celular
 ```
 
-Ajustes em relação à estrutura sugerida, para evitar duplicação: `js/data.js` (carregador de JSON único), `js/ui.js` e `js/area.js` (componentes e páginas compartilhados por Restaurantes e Viagens), `js/labels.js` e `js/favorites.js`.
+Ajustes em relação à estrutura sugerida, para evitar duplicação: `js/data.js` (carregador de JSON único), `js/ui.js`, `js/cards.js` e `js/listing.js` (componentes compartilhados por Restaurantes e Viagens), `js/labels.js`, `js/schema.js`, `js/selections.js`, `js/favorites.js` e `js/ideas.js`.
 
 ## Telas
 
