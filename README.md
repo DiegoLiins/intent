@@ -2,54 +2,75 @@
 
 > Transformar intenção em ação.
 
-Aplicativo web de restaurantes e viagens: a pessoa escreve o que deseja em linguagem natural e o INTENT interpreta o pedido e organiza as opções compatíveis.
+Plataforma web de restaurantes e viagens: a pessoa escreve o que deseja em linguagem natural e o INTENT organiza opções compatíveis.
 
-Site: https://diegoliins.github.io/intent/
-
-## Funcionalidades
-
-- **Início:** campo de intenção em linguagem natural, exemplos e acesso a Restaurantes e Viagens.
-- **Resultados:** critérios interpretados (removíveis com um clique), resumo e opções com % de compatibilidade.
-- **Restaurantes e Viagens:** busca, filtros, ordenação, só favoritos e páginas de detalhe.
-- **Comparar:** até 3 restaurantes e 3 destinos lado a lado, com o melhor valor destacado.
-- **Preferências:** tema claro/escuro, modo de interpretação, favoritos e limpeza dos dados locais.
-
-## Modos de interpretação
-
-- **Demonstrativo (padrão):** interpretador local por palavras-chave, sem internet.
-- **Conectado à IA:** envia o texto para uma API externa (n8n + modelo de linguagem). Configure a URL em `js/config.js`; o contrato está em [docs/api-contrato.md](docs/api-contrato.md). Se a API falhar, o modo demonstrativo assume com aviso.
-
-## Dados
-
-- `data/restaurantes.json`: restaurantes, endereços e avaliações **fictícios**.
-- `data/destinos.json`: destinos reais com custo, duração e época **apenas indicativos**.
-- Favoritos, comparação e preferências ficam no `localStorage` do navegador (chave `intent.v1`).
+**Estado atual:** estrutura inicial (Prompt 02). As funcionalidades ainda não foram implementadas.
 
 ## Executar localmente
 
-Os dados e os módulos JavaScript não carregam abrindo o `index.html` com dois cliques (`file://`). Use um servidor local na pasta do projeto:
+O app usa módulos JavaScript e carrega arquivos JSON. Por isso, ele **não funciona** abrindo o `index.html` com dois cliques (`file://`). Ele precisa de um servidor local.
 
-```
-python3 -m http.server 8080
-```
+1. Abra o terminal na pasta do projeto.
+2. Rode o servidor:
+   - Windows: `python -m http.server 8080`
+   - macOS/Linux: `python3 -m http.server 8080`
+3. Acesse http://localhost:8080.
+4. Para parar o servidor, use `Ctrl + C`.
 
-e acesse http://localhost:8080 (no Windows: `python -m http.server 8080`).
+Qualquer servidor estático funciona, como a extensão Live Server do VS Code. Não há build nem dependências.
+
+Versão publicada: https://diegoliins.github.io/intent/
 
 ## Estrutura
 
 ```
-index.html          casca da SPA
-css/                tokens (paleta), base, layout, componentes, páginas
-data/               JSON de demonstração
-js/config.js        configuração (modo padrão, URL da API, timeout)
-js/core/            roteador por hash, estado, localStorage, utilidades de DOM
-js/services/        dados, interpretador local, cliente HTTP, contrato, matcher, serviço de intenção
-js/components/      cards e elementos de interface reutilizáveis
-js/pages/           uma página por tela
-docs/               contrato da API externa
+index.html              casca da aplicação (cabeçalho, <main id="app">, rodapé)
+css/
+  global.css            paleta, tokens e estilos base
+  components.css        componentes reutilizáveis (cabeçalho, navegação, avisos)
+  home.css              página inicial
+  restaurants.css       área de restaurantes
+  travel.css            área de viagens
+  responsive.css        ajustes por tamanho de tela
+js/
+  app.js                ponto de entrada: registra rotas e inicia o app
+  config.js             configuração central (dados, API, storage, limites)
+  router.js             roteamento por hash (#/rota), compatível com GitHub Pages
+  data.js               carregamento dos JSON com cache (compartilhado)
+  storage.js            leitura e gravação seguras no localStorage
+  api.js                configuração da futura API externa de IA
+  intent.js             página inicial e interpretação da intenção
+  restaurants.js        área de restaurantes
+  travel.js             área de viagens
+  recommendations.js    cálculo de recomendações e compatibilidade
+  comparison.js         comparação de opções
+data/
+  restaurants.json      restaurantes fictícios
+  destinations.json     destinos reais com dados indicativos
+assets/
+  images/logo.png       logo
+  icons/                favicon e ícone para celular
 ```
 
-HTML5, CSS3 e JavaScript ES6+ com módulos nativos. Sem frameworks, sem build e sem banco de dados.
+Ajuste em relação à estrutura sugerida: entrou o `js/data.js`, para que `restaurants.js` e `travel.js` usem o mesmo carregador de JSON em vez de duplicar código.
+
+## Configuração
+
+Tudo fica em `js/config.js`:
+
+- `dados`: caminhos dos arquivos JSON.
+- `api.url`: endereço HTTPS da futura API de IA. Deixe vazio enquanto ela não existir; nesse caso o app usa o modo demonstrativo.
+- `api.timeoutMs`, `api.maxCaracteres`, `api.versaoContrato`: limites da comunicação com a API.
+- `storage.chave`: chave usada no localStorage.
+
+Esse arquivo é público. Não coloque chaves nem senhas nele.
+
+## Dados
+
+- `data/restaurants.json`: restaurantes, endereços e avaliações **fictícios**.
+- `data/destinations.json`: destinos reais, com custo, duração e época **apenas indicativos**.
+
+Os dois arquivos têm a forma `{ "_meta": { ... }, "itens": [ ... ] }`, e cada item tem `"ficticio": true`.
 
 ## Paleta
 

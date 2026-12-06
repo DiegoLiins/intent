@@ -1,0 +1,38 @@
+/* Paleta, tokens e estilos base. */
+:root {
+  --azul-claro: #5B98B7;     /* Detalhes */
+  --azul-principal: #00669E; /* Interface */
+  --azul-escuro: #003048;    /* Fundos */
+  --dourado: #E49F35;        /* Destaques */
+  --dourado-claro: #FCB84F;  /* Acentos */
+
+  --fundo: #F3F7FA;
+  --superficie: #FFFFFF;
+  --borda: #D5E3EC;
+  --texto: #10222D;
+  --texto-suave: #4E6573;
+
+  --fonte: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --raio: 14px;
+  --esp: 16px;
+  --largura: 1160px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fonte);
+  line-height: 1.55;
+  background: var(--fundo);
+  color: var(--texto);
+}
+img { display: block; max-width: 100%; }
+a { color: var(--azul-principal); }
+h1, h2 { line-height: 1.2; margin: 0 0 12px; }
+:focus-visible { outline: 3px solid var(--dourado); outline-offset: 2px; }
+.container { width: 100%; max-width: var(--largura); margin: 0 auto; padding: 0 var(--esp); }
+.conteudo { flex: 1; padding-top: 32px; padding-bottom: 48px; }
+.conteudo:focus { outline: none; }
