@@ -3,6 +3,7 @@ import { criarCatalogo, interpretar } from '../js/interpreter.js';
 import { recomendar } from '../js/matcher.js';
 import { normalizarSolicitacao } from '../js/search.js';
 import { CONFIG } from '../js/config.js';
+import { ajuste, calcularPerfil, lerDados } from '../js/personalization.js';
 
 const carregar = (c) => fetch(c).then((r) => r.json()).then((j) => j.itens);
 const [restaurantes, destinos] = await Promise.all([carregar('../data/restaurants.json'), carregar('../data/destinations.json')]);
@@ -160,6 +161,68 @@ caso('Intenção externa inválida é rejeitada', () => {
   let erro = null;
   try { normalizarSolicitacao({ intent: 'compra' }, vocab); } catch (e) { erro = e; }
   certo(erro, 'deve lançar erro');
+});
+
+// ---- Personalização ----
+const DIA = 86400000;
+const agora = Date.parse('2026-12-06T12:00:00Z');
+const quando = (dias) => new Date(agora - dias * DIA).toISOString();
+const vazio = { historico: [], interacoes: [], avaliacoes: {} };
+const ajustador = (perfil) => (tipo, item) => ajuste(perfil, tipo, item);
+
+caso('Sem dados locais, a ordem não muda', () => {
+  const perfil = calcularPerfil(vazio, {}, catalogo, agora);
+  const s = interpretar('quero um restaurante', vocab);
+  igual(recomendar(s, catalogo, undefined, { ajustar: ajustador(perfil) }).restaurantes.itens.map((x) => x.item.id), recomendar(s, catalogo).restaurantes.itens.map((x) => x.item.id), 'mesma ordem');
+});
+caso('Favoritos italianos priorizam a categoria', () => {
+  const perfil = calcularPerfil(vazio, { restaurantes: ['trattoria-nonna-lina', 'osteria-del-ponte'] }, catalogo, agora);
+  const r = recomendar(interpretar('quero um restaurante', vocab), catalogo, undefined, { ajustar: ajustador(perfil) }).restaurantes.itens;
+  certo(r.slice(0, 2).every((x) => x.item.categoria === 'italiano'), 'italianos primeiro');
+  certo(r[0].personalizacao.motivos.some((m) => m.includes('italiano')), 'motivo exibido');
+});
+caso('Personalização não altera a pontuação de compatibilidade', () => {
+  const perfil = calcularPerfil(vazio, { restaurantes: ['sakura-kaze', 'omakase-hikari'] }, catalogo, agora);
+  const s = interpretar('Restaurante italiano com preço acessível para jantar', vocab);
+  const base = Object.fromEntries(recomendar(s, catalogo).restaurantes.itens.map((x) => [x.item.id, x.pontuacao]));
+  const pers = recomendar(s, catalogo, undefined, { ajustar: ajustador(perfil) }).restaurantes.itens;
+  certo(pers.every((x) => base[x.item.id] === x.pontuacao), 'mesma pontuação');
+  certo(pers.every((x) => x.item.categoria === 'italiano' || x.pontuacao >= CONFIG.recomendacao.pontuacaoMinima), 'não inclui incompatíveis');
+});
+caso('Rejeição explícita afasta o item', () => {
+  const perfil = calcularPerfil({ ...vazio, avaliacoes: { 'restaurantes:omakase-hikari': { valor: -1, data: quando(0) } } }, {}, catalogo, agora);
+  const r = recomendar(interpretar('quero um restaurante', vocab), catalogo, undefined, { ajustar: ajustador(perfil) }).restaurantes.itens;
+  certo(!r.slice(0, 3).some((x) => x.item.id === 'omakase-hikari'), 'não aparece entre os primeiros');
+  certo(perfil.restaurantes.categorias.japones < 0, 'categoria com afinidade negativa');
+});
+caso('Preferências recentes pesam mais', () => {
+  const recente = calcularPerfil({ ...vazio, interacoes: [{ tipo: 'destinos', id: 'roma', acao: 'comparar', data: quando(0) }] }, {}, catalogo, agora);
+  const antiga = calcularPerfil({ ...vazio, interacoes: [{ tipo: 'destinos', id: 'roma', acao: 'comparar', data: quando(28) }] }, {}, catalogo, agora);
+  certo(Math.abs(antiga.destinos.categorias.historico - recente.destinos.categorias.historico / 4) < 1e-9, 'meia-vida de 14 dias');
+});
+caso('Histórico de pesquisas e frequência das escolhas', () => {
+  const historico = [1, 2, 3].map((d) => ({ texto: `pizza ${d}`, data: quando(d), intent: 'restaurant_search', sinais: { restaurantes: { categorias: ['pizzaria'], precos: [1, 2] }, destinos: { categorias: [], precos: [] } } }));
+  const perfil = calcularPerfil({ ...vazio, historico }, {}, catalogo, agora);
+  certo(perfil.restaurantes.categorias.pizzaria > 2.5, 'três pesquisas somam');
+  const r = recomendar(interpretar('quero um restaurante', vocab), catalogo, undefined, { ajustar: ajustador(perfil) }).restaurantes.itens;
+  igual(r[0].item.categoria, 'pizzaria', 'pizzaria primeiro');
+});
+caso('Um único sinal fraco não muda a ordem', () => {
+  const perfil = calcularPerfil({ ...vazio, interacoes: [{ tipo: 'restaurantes', id: 'smash-club', acao: 'comparar', data: quando(0) }] }, {}, catalogo, agora);
+  certo(ajuste(perfil, 'restaurantes', restaurantes.find((x) => x.id === 'smash-club')).bonus === 0, 'abaixo do mínimo de sinais');
+});
+caso('Dados locais corrompidos são ignorados', () => {
+  const chave = CONFIG.storage.chave;
+  const original = localStorage.getItem(chave);
+  try {
+    localStorage.setItem(chave, '{isto não é json');
+    igual(lerDados().historico, [], 'JSON inválido');
+    localStorage.setItem(chave, JSON.stringify({ personalizacao: { ativa: 'sim', historico: [{ texto: 1 }], interacoes: [{ tipo: 'x' }], avaliacoes: { 'restaurantes:a': { valor: 7 } } } }));
+    const d = lerDados();
+    igual([d.ativa, d.historico.length, d.interacoes.length, Object.keys(d.avaliacoes).length], [true, 0, 0, 0], 'campos inválidos descartados');
+  } finally {
+    if (original === null) localStorage.removeItem(chave); else localStorage.setItem(chave, original);
+  }
 });
 
 const falhas = resultados.filter((r) => !r.ok);

@@ -72,4 +72,6 @@ export function atualizarIdeia(id, mudancas) {
   gravarIdeias(ideias().map((i) => (i.id === id ? { ...i, ...mudancas, nota: String(mudancas.nota ?? i.nota).slice(0, LIMITE_NOTA) } : i)), silencioso);
 }
 
+export const notificarMudanca = (chave) => window.dispatchEvent(new CustomEvent(EVENTO, { detail: { chave } }));
+
 export const aoMudar = (fn) => window.addEventListener(EVENTO, (e) => fn(e.detail));

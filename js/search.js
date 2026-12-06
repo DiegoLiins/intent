@@ -6,6 +6,7 @@ import { criarCatalogo, INTENCOES, interpretar } from './interpreter.js';
 import { recomendar } from './matcher.js';
 import { rotulo, valores } from './labels.js';
 import { normalizar } from './text.js';
+import { ajuste, perfilAtual, personalizacaoAtiva } from './personalization.js';
 
 const nivel = (v) => (Number.isInteger(v) && v >= 1 && v <= 4 ? v : null);
 const inteiro = (v, min, max) => (Number.isInteger(v) && v >= min && v <= max ? v : null);
@@ -72,6 +73,17 @@ async function catalogoCompleto() {
   return { restaurantes, destinos, vocabulario: criarCatalogo(restaurantes, destinos) };
 }
 
+// Personalização opcional: calculada só com dados locais, independente do agente externo.
+function opcoesPersonalizacao(cat) {
+  if (!personalizacaoAtiva()) return {};
+  const perfil = perfilAtual(cat);
+  return { ajustar: (tipo, item) => ajuste(perfil, tipo, item) };
+}
+const recomendarPersonalizado = (solicitacao, cat) => {
+  const opcoes = opcoesPersonalizacao(cat);
+  return { ...recomendar(solicitacao, cat, undefined, opcoes), personalizado: Boolean(opcoes.ajustar) };
+};
+
 // Modo local: texto → interpretação por regras → recomendações.
 export async function pesquisarTexto(texto) {
   const cat = await catalogoCompleto();
@@ -93,13 +105,13 @@ export async function pesquisar(texto, { signal, aoConsultarIA } = {}) {
       const resposta = await enviarIntencao(texto, { area: AREA_POR_INTENCAO[local.intent] || 'general', preferences: {} }, { signal });
       const solicitacao = normalizarSolicitacao(adaptarResposta(resposta, cat.vocabulario), cat.vocabulario);
       if (solicitacao.avisos.length) console.warn('[INTENT] Resposta do agente com valores ignorados:', solicitacao.avisos);
-      return { solicitacao, ...recomendar(solicitacao, cat), origem: 'ia', mensagemAgente: resposta.message };
+      return { solicitacao, ...recomendarPersonalizado(solicitacao, cat), origem: 'ia', mensagemAgente: resposta.message };
     } catch (erro) {
       console.warn('[INTENT] Usando interpretação local:', erro.message);
-      return { solicitacao: local, ...recomendar(local, cat), origem: 'local', reserva: { tipo: erro.tipo || 'contrato', mensagem: erro.message } };
+      return { solicitacao: local, ...recomendarPersonalizado(local, cat), origem: 'local', reserva: { tipo: erro.tipo || 'contrato', mensagem: erro.message } };
     }
   }
-  return { solicitacao: local, ...recomendar(local, cat), origem: 'local', motivoLocal: ia.motivo };
+  return { solicitacao: local, ...recomendarPersonalizado(local, cat), origem: 'local', motivoLocal: ia.motivo };
 }
 
 // Filtros estruturados (ex.: vindos da API externa) → recomendações.

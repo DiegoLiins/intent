@@ -2,9 +2,11 @@
 import { CONFIG } from './config.js';
 import { descreverFiltros, pesquisar, ROTULOS_INTENCAO } from './search.js';
 import { cabecalhoPagina, carregando, esc, estado, icone, pagina } from './ui.js';
-import { cartaoDestino, cartaoRestaurante } from './cards.js';
+import { botaoAcao, cartaoDestino, cartaoRestaurante } from './cards.js';
+import { registrarPesquisa } from './personalization.js';
+import { recarregar } from './router.js';
 
-function blocoCompatibilidade(res) {
+function blocoCompatibilidade(res, tipo) {
   const nivel = res.pontuacao === null ? 'neutra' : res.pontuacao >= 85 ? 'alta' : res.pontuacao >= CONFIG.recomendacao.pontuacaoMinima ? 'media' : 'baixa';
   const selo = res.pontuacao === null ? 'Sem critérios específicos' : `${res.pontuacao}% compatível`;
   return `<div class="compat compat--${nivel}">
@@ -14,16 +16,18 @@ function blocoCompatibilidade(res) {
       ${res.atendidos.map((a) => `<li class="compat__ok">${icone('check')}<span>${esc(a.texto)}</span></li>`).join('')}
       ${res.naoAtendidos.map((n) => `<li class="compat__nao">${icone(n.parcial ? 'alerta' : 'fechar')}<span>${esc(n.texto)}${n.parcial ? ' (parcial)' : ''}</span></li>`).join('')}
     </ul>` : ''}
+    ${res.personalizacao?.motivos.length ? `<p class="compat__personal">${icone('ajustes')}<span>${esc(res.personalizacao.motivos.join(' · '))}</span></p>` : ''}
+    ${botaoAcao('gostei', tipo, res.item) ? `<div class="compat__feedback">${botaoAcao('gostei', tipo, res.item)}${botaoAcao('nao-gostei', tipo, res.item)}</div>` : ''}
   </div>`;
 }
 
-function secao(titulo, dominio, cartao, rota) {
+function secao(titulo, dominio, cartao, rota, tipo) {
   if (!dominio) return '';
   const aviso = dominio.apenasProximos
     ? `<p class="resultados__aviso">${icone('alerta')}Nenhuma opção atende bem a todos os critérios. ${dominio.itens.length ? 'Estas são as mais próximas:' : ''}</p>`
     : '';
   const corpo = dominio.itens.length
-    ? `<div class="grade-cartoes">${dominio.itens.map((res) => cartao(res.item, blocoCompatibilidade(res))).join('')}</div>`
+    ? `<div class="grade-cartoes">${dominio.itens.map((res) => cartao(res.item, blocoCompatibilidade(res, tipo))).join('')}</div>`
     : `<p class="texto-suave">Nenhum registro compatível nos dados de demonstração.</p>`;
   const mais = dominio.total > dominio.itens.length ? `<p class="texto-suave resultados__mais">Mostrando ${dominio.itens.length} de ${dominio.total} compatíveis. <a href="#/${rota}">Ver todos em ${titulo}</a></p>` : '';
   return `<section class="resultados__secao" aria-labelledby="res-${rota}">
@@ -74,6 +78,11 @@ export const paginaResultados = {
       window.removeEventListener('hashchange', sair);
     }
     if (location.hash !== hash) return;
+    registrarPesquisa(texto, res.solicitacao);
+    const ajustada = [res.restaurantes, res.destinos].some((d) => d?.itens.some((x) => x.personalizacao?.bonus));
+    const avisoPersonal = res.personalizado
+      ? `<p class="personal-aviso">${icone('ajustes')}<span>${ajustada ? 'Ordem ajustada pelas suas preferências locais' : 'Personalização ativa, sem sinais suficientes para mudar a ordem'} (estimativa demonstrativa). <a href="#/preferencias">Gerenciar preferências</a></span></p>`
+      : '';
     const filtros = descreverFiltros(res.solicitacao.filters);
     const interpretacao = `<div class="interpretacao" aria-label="Como o INTENT entendeu">
       <p class="interpretacao__tipo"><span class="selo">${esc(ROTULOS_INTENCAO[res.intent])}</span><span class="texto-suave">${res.origem === 'ia' ? 'Interpretado pelo agente de IA do INTENT' : 'Interpretação local por palavras-chave (modo demonstrativo)'}</span></p>
@@ -88,14 +97,17 @@ export const paginaResultados = {
         <p>Experimente uma destas frases:</p>
         <ul class="chips">${e.suggestions.map((s) => `<li><a class="chip" href="#/resultados?q=${encodeURIComponent(s)}">${esc(s)}</a></li>`).join('')}</ul></div>`;
     } else {
-      corpo = secao('Restaurantes', res.restaurantes, cartaoRestaurante, 'restaurantes') + secao('Viagens', res.destinos, cartaoDestino, 'viagens');
+      corpo = secao('Restaurantes', res.restaurantes, cartaoRestaurante, 'restaurantes', 'restaurantes') + secao('Viagens', res.destinos, cartaoDestino, 'viagens', 'destinos');
     }
-    raiz.innerHTML = pagina('area--resultados', `${topo}${formulario(texto)}${res.intent === 'clarification_required' ? '' : interpretacao}${corpo}
+    raiz.innerHTML = pagina('area--resultados', `${topo}${formulario(texto)}${res.intent === 'clarification_required' ? '' : interpretacao + avisoPersonal}${corpo}
       <p class="nota-rodape">Recomendações calculadas apenas com os dados demonstrativos do INTENT. A pontuação considera somente os critérios identificados no seu texto.</p>`);
     raiz.querySelector('[data-refinar]').addEventListener('submit', (e) => {
       e.preventDefault();
       const q = e.target.elements.q.value.trim();
-      if (q) location.hash = `#/resultados?q=${encodeURIComponent(q)}`;
+      if (!q) return;
+      const destino = `#/resultados?q=${encodeURIComponent(q)}`;
+      if (location.hash === destino) recarregar();
+      else location.hash = destino;
     });
   },
 };

@@ -2,6 +2,7 @@
 import { carregarDestinos } from './data.js';
 import { rotulo } from './labels.js';
 import { atualizarIdeia, alternarIdeia, ETAPAS, ideias, LIMITE_NOTA } from './selections.js';
+import { registrarInteracao } from './personalization.js';
 import { cabecalhoPagina, carregando, debounce, esc, estado, icone, notificar, pagina } from './ui.js';
 import { formatarBRL, textoDuracao, textoOrcamento } from './cards.js';
 
@@ -92,6 +93,7 @@ export const paginaIdeias = {
       const d = destinos.find((x) => x.id === id);
       if (!d) return;
       alternarIdeia(id);
+      registrarInteracao('destinos', id, 'ideia');
       notificar(`${d.nome} foi adicionado às ideias de viagem.`);
       desenhar(raiz, destinos);
       document.getElementById(`etapa-${id}`)?.focus();

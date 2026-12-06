@@ -100,6 +100,7 @@ export const paginaDestinoDetalhe = {
           <p class="detalhe__descricao">${esc(d.descricao)}</p>
           ${d.atracoes.length ? `<div><h2 class="detalhe__subtitulo">Para conhecer</h2><ul class="lista-simples">${d.atracoes.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
           <div class="detalhe__acoes">${botaoAcao('favorito', 'destinos', d)}${botaoAcao('comparar', 'destinos', d)}${botaoAcao('ideia', 'destinos', d)}</div>
+          <div class="detalhe__acoes detalhe__acoes--feedback">${botaoAcao('gostei', 'destinos', d)}${botaoAcao('nao-gostei', 'destinos', d)}</div>
         </header>
         <dl class="ficha">
           <div><dt>Orçamento demonstrativo</dt><dd><strong>${textoOrcamento(o)}</strong> · ${esc(rotulo(o.nivel, 'destinos', 'orcamento'))}<br /><span class="texto-suave">${esc(meta.orcamento?.referencia || 'por pessoa')}</span></dd></div>

@@ -110,6 +110,7 @@ export const paginaRestauranteDetalhe = {
           <div class="cartao__meta">${avaliacao(r.avaliacao, r.totalAvaliacoes, { completo: true })}<span class="separador" aria-hidden="true">·</span>${preco(r.preco)}</div>
           <p class="detalhe__descricao">${esc(r.descricao)}</p>
           <div class="detalhe__acoes">${botaoAcao('favorito', 'restaurantes', r)}${botaoAcao('comparar', 'restaurantes', r)}</div>
+          <div class="detalhe__acoes detalhe__acoes--feedback">${botaoAcao('gostei', 'restaurantes', r)}${botaoAcao('nao-gostei', 'restaurantes', r)}</div>
         </header>
         <dl class="ficha">
           <div><dt>Categoria</dt><dd>${esc(rotulo(r.categoria, 'restaurantes', 'categoria'))}</dd></div>

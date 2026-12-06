@@ -20,6 +20,20 @@ export const CONFIG = Object.freeze({
     maxRespostaBytes: 100000, // respostas maiores são recusadas
   }),
 
+  // Personalização demonstrativa: regras simples sobre as ações do usuário, guardadas só no navegador.
+  // Não é um modelo de Machine Learning. Pesos positivos aproximam; negativos afastam.
+  personalizacao: Object.freeze({
+    pesos: Object.freeze({ favorito: 3, gostei: 3, naoGostei: -3, ideia: 2, comparar: 1, pesquisa: 1 }),
+    meiaVidaDias: 14,        // sinais com data perdem metade do peso a cada 14 dias (preferências recentes pesam mais)
+    minimoSinais: 2,         // abaixo disso, a categoria ou faixa ainda não influencia a ordem
+    bonusCategoria: 8,       // pontos máximos somados à ordenação pela categoria preferida
+    bonusPreco: 4,           // pontos máximos pela faixa de preço ou orçamento preferido
+    bonusAprovado: 5,        // item marcado como "Mais assim"
+    penalidadeRejeitado: 40, // item marcado como "Não me interessa"
+    maxHistorico: 20,
+    maxInteracoes: 200,
+  }),
+
   storage: Object.freeze({
     chave: 'intent.v1',
   }),

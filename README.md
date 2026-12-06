@@ -4,7 +4,7 @@
 
 Plataforma web de restaurantes e viagens: a pessoa escreve o que deseja em linguagem natural e o INTENT organiza opções compatíveis.
 
-**Estado atual:** integração com o agente externo preparada (Prompt 08). Todas as telas funcionam no modo local; o agente de IA fica desligado até o proprietário informar a URL do webhook.
+**Estado atual:** personalização adaptativa (Prompt 09). Todas as telas funcionam no modo local; o agente de IA fica desligado até o proprietário informar a URL do webhook.
 
 ## Executar localmente
 
@@ -51,6 +51,8 @@ js/
   matcher.js            pontuação de compatibilidade e justificativas
   search.js             fachada do motor: escolhe agente externo ou interpretação local
   api.js                cliente do agente externo (POST, timeout, validação, adaptação do contrato)
+  personalization.js    personalização local: histórico, interações, avaliações e cálculo das afinidades
+  preferences.js        página de Preferências
 tests/
   motor.html            testes do motor, executados no navegador
   api.html              testes do cliente da API (sem conexão externa)
@@ -142,6 +144,16 @@ O agente é desenvolvido pelo proprietário no n8n. O site só se comunica com e
 4. Em qualquer falha (tempo esgotado, rede, CORS, HTTP, JSON ou contrato inválido) ou cancelamento, o site usa a interpretação local e avisa o usuário.
 
 Publicado com `N8N_WEBHOOK_URL: ''` e `ENABLE_AI: false`, ou seja, sem conexão. Para ativar, veja [docs/api-contrato.md](docs/api-contrato.md).
+
+## Personalização
+
+Opcional e guardada só no `localStorage`; não há banco de dados, login nem Machine Learning treinado.
+
+- **Sinais:** favoritos (+3), "Mais assim" (+3), "Não me interessa" (−3), destino salvo nas ideias (+2), item adicionado à comparação (+1) e categoria ou preço citados em pesquisas (+1). Visualizar um item não conta.
+- **Recência:** sinais com data perdem metade do peso a cada 14 dias.
+- **Efeito:** nos Resultados, a ordem recebe até +8 pontos pela categoria e +4 pela faixa de preço preferidas, +5 para itens marcados "Mais assim" e −40 para "Não me interessa". A pontuação de compatibilidade exibida não muda, e itens incompatíveis não entram por causa da personalização. Tudo é configurável em `CONFIG.personalizacao`.
+- **Preferências** (`#/preferencias`): liga e desliga a personalização e mostra as categorias e faixas de preço estimadas, as avaliações, o histórico recente e os favoritos. Permite apagar as preferências ou todos os dados locais.
+- Funciona igual com ou sem o agente externo.
 
 ## Dados
 

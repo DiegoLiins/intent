@@ -2,6 +2,7 @@
 import { esc, icone, seloFicticio } from './ui.js';
 import { rotulo } from './labels.js';
 import { ehFavorito, naComparacao, naIdeias } from './selections.js';
+import { avaliacao as avaliacaoUsuario, personalizacaoAtiva } from './personalization.js';
 
 export const formatarNota = (n) => n.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -28,6 +29,8 @@ export function textoMetro(m, { curto = false } = {}) {
 const ACOES = {
   favorito: { classe: 'btn-favorito', icone: 'coracao', ativo: ehFavorito, sim: 'Favorito', nao: 'Favoritar', tirar: 'Remover dos favoritos', por: 'Adicionar aos favoritos' },
   comparar: { classe: 'btn-comparar', icone: 'comparar', ativo: naComparacao, sim: 'Comparando', nao: 'Comparar', tirar: 'Remover da comparação', por: 'Adicionar à comparação' },
+  gostei: { classe: 'btn-gostei', icone: 'gostei', ativo: (t, id) => avaliacaoUsuario(t, id) === 1, sim: 'Mais assim', nao: 'Mais assim', tirar: 'Remover a marcação “Mais assim”', por: 'Mais opções como', personal: true },
+  'nao-gostei': { classe: 'btn-nao-gostei', icone: 'naogostei', ativo: (t, id) => avaliacaoUsuario(t, id) === -1, sim: 'Não me interessa', nao: 'Não me interessa', tirar: 'Remover a marcação “Não me interessa”', por: 'Não me interessa', personal: true },
   ideia: { classe: 'btn-ideia', icone: 'escrever', ativo: (_, id) => naIdeias(id), sim: 'Nas ideias', nao: 'Salvar nas ideias', tirar: 'Remover das ideias de viagem', por: 'Salvar nas ideias de viagem' },
 };
 
@@ -43,6 +46,7 @@ export function estadoBotao(botao) {
 
 export function botaoAcao(nomeAcao, tipo, item) {
   const acao = ACOES[nomeAcao];
+  if (acao.personal && !personalizacaoAtiva()) return '';
   const modelo = document.createElement('template');
   modelo.innerHTML = `<button type="button" class="btn-acao ${acao.classe}" data-acao="${nomeAcao}" data-item="${esc(tipo)}:${esc(item.id)}" data-nome="${esc(item.nome)}">${icone(acao.icone)}<span class="btn-acao__texto"></span></button>`;
   estadoBotao(modelo.content.firstElementChild);

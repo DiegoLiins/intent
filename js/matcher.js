@@ -128,9 +128,10 @@ const DESEMPATE = {
   destinos: (a, b) => a.item.nome.localeCompare(b.item.nome, 'pt-BR') || a.item.id.localeCompare(b.item.id),
 };
 
-function ranquear(tipo, itens, filtros, criterios, cfg) {
-  const pontuados = itens.map((i) => pontuar(i, filtros, criterios, cfg.pesos[tipo], cfg))
-    .sort((a, b) => (b.pontuacao ?? 0) - (a.pontuacao ?? 0) || DESEMPATE[tipo](a, b));
+// ajustar (opcional): (tipo, item) => { bonus, motivos, avaliacao }. Só altera a ordem; a pontuação de compatibilidade não muda.
+function ranquear(tipo, itens, filtros, criterios, cfg, ajustar) {
+  const pontuados = itens.map((i) => ({ ...pontuar(i, filtros, criterios, cfg.pesos[tipo], cfg), personalizacao: ajustar ? ajustar(tipo, i) : null }))
+    .sort((a, b) => ((b.pontuacao ?? 0) + (b.personalizacao?.bonus ?? 0)) - ((a.pontuacao ?? 0) + (a.personalizacao?.bonus ?? 0)) || DESEMPATE[tipo](a, b));
   const compativeis = pontuados.filter((p) => p.pontuacao === null || p.pontuacao >= cfg.pontuacaoMinima);
   if (compativeis.length) return { itens: compativeis.slice(0, cfg.maxResultados), total: compativeis.length, apenasProximos: false };
   const proximos = pontuados.filter((p) => p.pontuacao > 0).slice(0, cfg.maxProximos);
@@ -138,12 +139,12 @@ function ranquear(tipo, itens, filtros, criterios, cfg) {
 }
 
 // solicitacao: { intent, filters: { restaurant?, travel? } }. catalogo: { restaurantes, destinos } (somente registros reais dos JSON).
-export function recomendar(solicitacao, catalogo, cfg = CONFIG.recomendacao) {
+export function recomendar(solicitacao, catalogo, cfg = CONFIG.recomendacao, { ajustar = null } = {}) {
   const { intent, filters = {} } = solicitacao;
   const resultado = { intent, filtros: filters, restaurantes: null, destinos: null, esclarecimento: solicitacao.clarification || null };
   if (intent === 'clarification_required') return resultado;
-  if (intent !== 'travel_search' && filters.restaurant) resultado.restaurantes = ranquear('restaurantes', catalogo.restaurantes, filters.restaurant, CRITERIOS_RESTAURANTE, cfg);
-  if (intent !== 'restaurant_search' && filters.travel) resultado.destinos = ranquear('destinos', catalogo.destinos, filters.travel, CRITERIOS_DESTINO, cfg);
+  if (intent !== 'travel_search' && filters.restaurant) resultado.restaurantes = ranquear('restaurantes', catalogo.restaurantes, filters.restaurant, CRITERIOS_RESTAURANTE, cfg, ajustar);
+  if (intent !== 'restaurant_search' && filters.travel) resultado.destinos = ranquear('destinos', catalogo.destinos, filters.travel, CRITERIOS_DESTINO, cfg, ajustar);
   return resultado;
 }
 

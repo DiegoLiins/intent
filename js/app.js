@@ -11,6 +11,8 @@ import { paginaResultados } from './recommendations.js';
 import { paginaFavoritos } from './favorites.js';
 import { paginaComparar } from './comparison.js';
 import { paginaIdeias } from './ideas.js';
+import { paginaPreferencias } from './preferences.js';
+import { avaliar, registrarInteracao } from './personalization.js';
 
 const paginaNaoEncontrada = {
   titulo: 'Página não encontrada',
@@ -32,7 +34,7 @@ botaoMenu.addEventListener('click', () => abrirMenu(!nav.classList.contains('abe
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && nav.classList.contains('aberto')) { abrirMenu(false); botaoMenu.focus(); }
 });
-matchMedia('(min-width: 761px)').addEventListener('change', () => abrirMenu(false));
+matchMedia('(min-width: 961px)').addEventListener('change', () => abrirMenu(false));
 
 function marcarNavegacao({ secao }) {
   abrirMenu(false);
@@ -64,11 +66,15 @@ document.addEventListener('click', (e) => {
       const r = alternarComparacao(tipo, id);
       const max = CONFIG.comparacaoMax;
       if (r.cheio) notificar(`Você já escolheu ${max} ${plural}. Remova um para adicionar outro.`, { href: '#/comparar', rotuloAcao: 'Ver comparação' });
-      else if (r.ativo) notificar(`${nome} entrou na comparação (${r.total} de ${max}).`, { href: '#/comparar', rotuloAcao: 'Comparar' });
+      else if (r.ativo) { registrarInteracao(tipo, id, 'comparar'); notificar(`${nome} entrou na comparação (${r.total} de ${max}).`, { href: '#/comparar', rotuloAcao: 'Comparar' }); }
       else notificar(`${nome} saiu da comparação.`);
     } else if (botao.dataset.acao === 'ideia') {
       const ativo = alternarIdeia(id);
+      if (ativo) registrarInteracao('destinos', id, 'ideia');
       notificar(ativo ? `${nome} foi salvo nas ideias de viagem.` : `${nome} foi removido das ideias de viagem.`, ativo ? { href: '#/ideias', rotuloAcao: 'Ver ideias' } : {});
+    } else if (botao.dataset.acao === 'gostei' || botao.dataset.acao === 'nao-gostei') {
+      const valor = avaliar(tipo, id, botao.dataset.acao === 'gostei' ? 1 : -1);
+      notificar(valor === 1 ? `Anotado: vamos priorizar opções como ${nome}.` : valor === -1 ? `Anotado: ${nome} vai aparecer menos nas recomendações.` : `Marcação removida de ${nome}.`, valor ? { href: '#/preferencias', rotuloAcao: 'Preferências' } : {});
     }
     return;
   }
@@ -79,7 +85,7 @@ document.addEventListener('click', (e) => {
 aoMudar(() => {
   document.querySelectorAll('.btn-acao[data-acao]').forEach(estadoBotao);
   atualizarContador();
-  if (['favoritos', 'comparar'].includes(rotaAtual()?.secao)) recarregar();
+  if (['favoritos', 'comparar', 'preferencias'].includes(rotaAtual()?.secao)) recarregar();
 });
 window.addEventListener('storage', (e) => {
   if (e.key === CONFIG.storage.chave) { atualizarContador(); recarregar(); }
@@ -91,6 +97,7 @@ registrar('restaurantes/:id', paginaRestauranteDetalhe);
 registrar('viagens', paginaViagens);
 registrar('viagens/:id', paginaDestinoDetalhe);
 registrar('ideias', paginaIdeias);
+registrar('preferencias', paginaPreferencias);
 registrar('resultados', paginaResultados);
 registrar('favoritos', paginaFavoritos);
 registrar('comparar', paginaComparar);
