@@ -4,7 +4,7 @@
 
 Plataforma web de restaurantes e viagens: a pessoa escreve o que deseja em linguagem natural e o INTENT organiza opções compatíveis.
 
-**Estado atual:** dados demonstrativos (Prompt 04). Página inicial completa; as demais telas têm a identidade visual pronta e o conteúdo será construído nas próximas etapas.
+**Estado atual:** área de restaurantes (Prompt 05). Página inicial, Restaurantes, Favoritos e Comparar funcionam; Viagens e Resultados serão construídos nas próximas etapas.
 
 ## Executar localmente
 
@@ -43,6 +43,8 @@ js/
   area.js               estrutura compartilhada das áreas e páginas de detalhe
   labels.js             vocabulário dos dados (valores aceitos e rótulos)
   schema.js             validação dos registros dos JSON
+  selections.js         favoritos e comparação salvos no navegador
+  cards.js              cartões, avaliação, preço e botões de favoritar/comparar
   intent.js             página inicial e interpretação da intenção
   restaurants.js        área de restaurantes
   travel.js             área de viagens
@@ -86,6 +88,15 @@ Tudo fica em `js/config.js`:
 - `storage.chave`: chave usada no localStorage.
 
 Esse arquivo é público. Não coloque chaves nem senhas nele.
+
+## Restaurantes
+
+- **Listagem:** cartões com imagem, nome, categoria, preço, avaliação demonstrativa, bairro, metrô e descrição resumida.
+- **Pesquisa e filtros combináveis:** nome (sem diferenciar acentos), categoria, faixa de preço, bairro e distância do metrô. Os filtros ficam na URL, então o link pode ser compartilhado e o "voltar" do navegador mantém a seleção.
+- **Ordenação:** melhor nota (padrão), mais avaliados, menor ou maior preço e nome.
+- **Detalhes** (`#/restaurantes/<id>`): todos os campos do JSON.
+- **Favoritos e comparação:** salvos no `localStorage`. A comparação aceita até `CONFIG.comparacaoMax` (3) restaurantes e destaca o menor preço, a maior nota e o metrô mais próximo.
+- Não há reservas, pedidos ou pagamentos.
 
 ## Dados
 

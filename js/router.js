@@ -3,6 +3,17 @@ const rotas = [];
 let raiz;
 let paginaPadrao;
 let aoMudar = () => {};
+let atual = null;
+
+export const rotaAtual = () => atual;
+export const recarregar = () => renderizar({ manterPosicao: true });
+
+// Atualiza a consulta da URL sem recarregar a página (usado pelos filtros).
+export function atualizarConsulta(parametros) {
+  const caminho = location.hash.replace(/^#\/?/, '').split('?')[0];
+  const consulta = new URLSearchParams(Object.entries(parametros).filter(([, v]) => v)).toString();
+  history.replaceState(null, '', `#/${caminho}${consulta ? `?${consulta}` : ''}`);
+}
 
 export function registrar(padrao, pagina) {
   rotas.push({ partes: padrao.split('/').filter(Boolean), pagina });
@@ -26,10 +37,15 @@ function resolver() {
   return { pagina: paginaPadrao, params: {}, consulta: new URLSearchParams(consulta), secao: null };
 }
 
-async function renderizar() {
+async function renderizar({ manterPosicao = false } = {}) {
   const contexto = resolver();
   const { pagina } = contexto;
   document.title = pagina.titulo ? `${pagina.titulo} · INTENT` : 'INTENT · Transformar intenção em ação';
+  atual = contexto;
+  if (manterPosicao) {
+    await pagina.renderizar(raiz, contexto);
+    return;
+  }
   aoMudar(contexto);
   raiz.classList.remove('entrada');
   await pagina.renderizar(raiz, contexto);
