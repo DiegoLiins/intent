@@ -1,7 +1,9 @@
 # INTENT — Como o site funciona, funcionalidades e limites
 
 > **Transformar intenção em ação.**
+>
 > Endereços: <https://intent-9yqw.onrender.com> e <https://diegoliins.github.io/intent/>
+>
 > Código: <https://github.com/DiegoLiins/intent>
 
 ## 1. O que é o INTENT
@@ -35,10 +37,10 @@ O mesmo código é publicado em dois lugares: no **GitHub Pages** e no **Render*
 
 1. A pessoa escreve o pedido na página inicial e clica em **Encontrar**.
 2. O site envia ao webhook do n8n:
-   - o texto, com no máximo 500 caracteres;
-   - a área (restaurantes ou viagens);
-   - um resumo das preferências, se a personalização estiver ligada;
-   - um código de sessão aleatório, que identifica só a aba.
+    - o texto, com no máximo 500 caracteres;
+    - a área (restaurantes ou viagens);
+    - um resumo das preferências, se a personalização estiver ligada;
+    - um código de sessão aleatório, que identifica só a aba.
 3. No n8n, o **AI Agent com Gemini** responde em JSON, com o tipo de intenção (`restaurant_search`, `travel_search`, `general_search` ou `clarification_required`) e os filtros (categoria, preço, bairro, ocasião, tipo de destino, país, orçamento, duração, mês etc.). O **Simple Memory** guarda os últimos 5 pedidos da aba, o que permite refinar a busca ("e mais barato?").
 4. O site **valida** a resposta: descarta campos desconhecidos e valores fora da lista. Se o agente demorar mais de 15 s, der erro ou responder fora do formato, o site usa a **interpretação local por palavras-chave** e avisa na tela.
 5. O **motor de recomendação** (local, em JavaScript) dá a cada item uma pontuação de compatibilidade com pesos configuráveis. Ele não penaliza critérios que o usuário não informou e mostra a justificativa e os critérios não atendidos.
@@ -71,35 +73,35 @@ Tudo fica **no navegador** (`localStorage`), sem login e sem servidor: favoritos
 
 ### 3.2 Restaurantes
 - **Reais (OpenStreetMap):** São Paulo (3.036), Rio de Janeiro (2.097), Recife (437) e Belo Horizonte (682).
-  - **Filtros:** cidade, nome, cozinha, bairro, características (vegano, Wi-Fi, acessível etc.) e "aberto agora".
-  - **Dados:** endereço, horário, telefone e site, quando cadastrados.
+    - **Filtros:** cidade, nome, cozinha, bairro, características (vegano, Wi-Fi, acessível etc.) e "aberto agora".
+    - **Dados:** endereço, horário, telefone e site, quando cadastrados.
 - **Demonstrativos:** 21 restaurantes fictícios.
-  - **Filtros:** busca por nome, categoria, preço, bairro e metrô, com ordenação por avaliação.
-  - **Detalhes:** página completa de cada restaurante.
-  - **Reserva de mesa simulada.**
+    - **Filtros:** busca por nome, categoria, preço, bairro e metrô, com ordenação por avaliação.
+    - **Detalhes:** página completa de cada restaurante.
+    - **Reserva de mesa simulada.**
 
 ### 3.3 Viagens
 - **Destinos:** 18 destinos reais, com filtros de categoria, orçamento e busca por nome ou país.
 - **Detalhes:** melhor época, duração, clima, características e orçamento estimado.
 - **Ideias de viagem:** para organizar os destinos de interesse.
 - **Passagens e hotéis simulados:**
-  - **Busca:** origem (São Paulo, Rio, BH, Recife ou Brasília), ida, volta e até 9 passageiros.
-  - **Voos:** de 4 companhias fictícias, diretos ou com escala. Podem ser ordenados por preço, duração ou horário, com os selos "Mais barato" e "Mais rápido".
-  - **Calendário de preços:** mostra os dias mais baratos para ir e quanto você economiza.
-  - **Hotéis:** 5 categorias, do hostel ao resort, do mais barato ao mais caro, com café da manhã e cancelamento grátis.
-  - **Resumo:** o total é atualizado na hora.
+    - **Busca:** origem (São Paulo, Rio, BH, Recife ou Brasília), ida, volta e até 9 passageiros.
+    - **Voos:** de 4 companhias fictícias, diretos ou com escala. Podem ser ordenados por preço, duração ou horário, com os selos "Mais barato" e "Mais rápido".
+    - **Calendário de preços:** mostra os dias mais baratos para ir e quanto você economiza.
+    - **Hotéis:** 5 categorias, do hostel ao resort, do mais barato ao mais caro, com café da manhã e cancelamento grátis.
+    - **Resumo:** o total é atualizado na hora.
 
 ### 3.4 Pagamento e reservas simulados
 - **Formas de pagamento:**
-  - **Pix:** QR Code fictício e 5% de desconto.
-  - **Cartão de crédito:** até 10× sem juros. O cartão de teste é `4111 1111 1111 1111`.
-  - **Boleto:** linha digitável fictícia.
+    - **Pix:** QR Code fictício e 5% de desconto.
+    - **Cartão de crédito:** até 10× sem juros. O cartão de teste é `4111 1111 1111 1111`.
+    - **Boleto:** linha digitável fictícia.
 - **Cupom fictício:** `INTENT10` dá 10% de desconto.
 - **Validação dos campos:**
-  - nome com sobrenome e e-mail;
-  - CPF, com dígitos verificadores;
-  - número do cartão, pelo algoritmo de Luhn;
-  - validade e CVV.
+    - nome com sobrenome e e-mail;
+    - CPF, com dígitos verificadores;
+    - número do cartão, pelo algoritmo de Luhn;
+    - validade e CVV.
 - **Minhas reservas:** lista de viagens e mesas, com comprovante, código, impressão e cancelamento.
 - **Mesa:** escolha de data, pessoas e horário. Alguns horários aparecem esgotados, e os que já passaram ficam bloqueados.
 
@@ -112,9 +114,9 @@ Tudo fica **no navegador** (`localStorage`), sem login e sem servidor: favoritos
 - **Favoritos:** de restaurantes e destinos.
 - **Comparação:** de até 3 itens, lado a lado.
 - **Preferências:**
-  - **o que mostra:** cozinhas e faixas de preço preferidas, histórico e itens rejeitados;
-  - **como aprende:** com favoritos, "Mais assim", "Não me interessa" e buscas. Ver um item não conta como gostar dele;
-  - **controle:** a personalização pode ser desligada e todos os dados podem ser apagados.
+    - **o que mostra:** cozinhas e faixas de preço preferidas, histórico e itens rejeitados;
+    - **como aprende:** com favoritos, "Mais assim", "Não me interessa" e buscas. Ver um item não conta como gostar dele;
+    - **controle:** a personalização pode ser desligada e todos os dados podem ser apagados.
 
 ### 3.7 Interface
 - **Responsividade:** funciona no celular e no computador.
@@ -131,9 +133,9 @@ Tudo fica **no navegador** (`localStorage`), sem login e sem servidor: favoritos
 
 ### 4.2 Dados
 - **Restaurantes reais:**
-  - **notas e preço:** não existem, porque o OpenStreetMap não tem esses dados;
-  - **informações incompletas:** horário, telefone e características só aparecem quando alguém cadastrou;
-  - **bairro aproximado:** alguns lugares não informam o bairro e mostram o mais próximo, marcado como "região aproximada".
+    - **notas e preço:** não existem, porque o OpenStreetMap não tem esses dados;
+    - **informações incompletas:** horário, telefone e características só aparecem quando alguém cadastrou;
+    - **bairro aproximado:** alguns lugares não informam o bairro e mostram o mais próximo, marcado como "região aproximada".
 - **Cópia fixa:** os dados reais são uma cópia de dezembro de 2026. Lugares que abrirem ou fecharem só aparecem depois de rodar o script de atualização (seção 5.4 do guia de manutenção).
 - **Só 4 cidades na busca:** nas outras cidades, use o Mapa.
 - **Destinos:** orçamento, duração e época são estimativas.
