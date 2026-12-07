@@ -67,8 +67,8 @@ Painel: <https://app.n8n.cloud>
 1. Abra o workflow do INTENT e desligue a publicação: use **Unpublish** ou desligue o botão **Active**. O webhook `https://intentsystem.app.n8n.cloud/webhook/intent` deixa de responder.
 2. Se houver outro workflow publicado (o do endereço `/webhook/c40fa541-…`), despublique-o também.
 3. Abra **Manage → Billing / Plan**:
-   - **Sem cartão cadastrado:** o teste termina sozinho, sem cobrança.
-   - **Com cartão cadastrado:** cancele a assinatura **antes do fim do teste**.
+    - **Sem cartão cadastrado:** o teste termina sozinho, sem cobrança.
+    - **Com cartão cadastrado:** cancele a assinatura **antes do fim do teste**.
 4. Opcional: em **Credentials**, apague a credencial do Gemini.
 
 > Com o n8n desligado, o INTENT continua funcionando com a interpretação local por palavras-chave e avisa na tela.
