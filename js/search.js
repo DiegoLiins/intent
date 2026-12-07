@@ -2,7 +2,7 @@
 // Valida a solicitação, usa apenas registros dos JSON e devolve resultados com pontuação e justificativas.
 import { adaptarResposta, enviarIntencao, estadoIA } from './api.js';
 import { carregarTudo } from './data.js';
-import { criarCatalogo, INTENCOES, interpretar } from './interpreter.js';
+import { criarCatalogo, INTENCOES, interpretar, SUGESTOES_PADRAO } from './interpreter.js';
 import { recomendar } from './matcher.js';
 import { rotulo, valores } from './labels.js';
 import { normalizar } from './text.js';
@@ -63,7 +63,7 @@ export function normalizarSolicitacao(entrada, catalogo) {
     };
   }
   const clarification = entrada.intent === 'clarification_required'
-    ? { question: String(entrada.clarification?.question || 'Pode dar mais detalhes sobre o que você procura?'), suggestions: Array.isArray(entrada.clarification?.suggestions) ? entrada.clarification.suggestions.map(String).slice(0, 5) : [] }
+    ? { question: String(entrada.clarification?.question || 'Pode dar mais detalhes sobre o que você procura?'), suggestions: Array.isArray(entrada.clarification?.suggestions) && entrada.clarification.suggestions.length ? entrada.clarification.suggestions.map(String).slice(0, 5) : [...SUGESTOES_PADRAO] }
     : null;
   return { intent: entrada.intent, filters, clarification, source: entrada.source || 'api', avisos };
 }

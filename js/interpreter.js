@@ -2,6 +2,7 @@
 // por regras e palavras-chave. Determinística e sem dependência da interface.
 import { encontrar, normalizar } from './text.js';
 
+export const SUGESTOES_PADRAO = Object.freeze(['Restaurante italiano barato para jantar', 'Viagem de praia com calor e barata', 'Destino romântico na Europa']);
 export const INTENCOES = ['restaurant_search', 'travel_search', 'general_search', 'clarification_required'];
 
 // Cada regra: [valor, padrão normalizado]. Os padrões aceitam expressões regulares.
@@ -234,7 +235,7 @@ function esclarecer(texto, termos, motivo) {
     clarification: {
       reason: motivo,
       question: 'Você procura um restaurante ou uma viagem? Conte um pouco mais.',
-      suggestions: ['Restaurante italiano barato para jantar', 'Viagem de praia com calor e barata', 'Destino romântico na Europa'],
+      suggestions: [...SUGESTOES_PADRAO],
     },
     terms: termos,
     text: String(texto),

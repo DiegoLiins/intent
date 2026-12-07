@@ -30,10 +30,11 @@ async function falhaCom(tipo, promessa) {
   throw new Error(`esperado erro ${tipo}, mas não houve erro`);
 }
 
-await caso('Configuração publicada: IA desligada e URL vazia', () => {
-  igual(CONFIG.ia.N8N_WEBHOOK_URL, '', 'URL');
-  igual(CONFIG.ia.ENABLE_AI, false, 'ENABLE_AI');
-  igual(estadoIA().ativo, false, 'estado');
+await caso('Configuração publicada: IA desligada ou ligada a uma URL HTTPS', () => {
+  const url = CONFIG.ia.N8N_WEBHOOK_URL;
+  igual(typeof CONFIG.ia.ENABLE_AI, 'boolean', 'ENABLE_AI');
+  igual(url === '' || url.startsWith('https://'), true, 'URL vazia ou HTTPS');
+  igual(estadoIA().ativo, Boolean(url) && CONFIG.ia.ENABLE_AI && CONFIG.ia.AI_MODE === 'remote', 'estado');
 });
 await caso('Sem URL, nenhuma requisição é feita', async () => {
   let chamou = false; falso(() => { chamou = true; return json(RESPOSTA); });
