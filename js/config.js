@@ -7,6 +7,7 @@ export const CONFIG = Object.freeze({
   dados: Object.freeze({
     restaurantes: 'data/restaurants.json',
     destinos: 'data/destinations.json',
+    reais: Object.freeze({ indice: 'data/reais/indice.json', pasta: 'data/reais/' }), // restaurantes reais (OpenStreetMap)
   }),
 
   // Integração com o agente de IA externo (n8n), mantido pelo proprietário do projeto.

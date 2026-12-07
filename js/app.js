@@ -6,6 +6,7 @@ import { estadoBotao } from './cards.js';
 import { alternarComparacao, alternarFavorito, alternarIdeia, aoMudar, limparComparacao, totalComparacao } from './selections.js';
 import { paginaInicio } from './intent.js';
 import { paginaRestaurantes, paginaRestauranteDetalhe } from './restaurants.js';
+import { paginaRestaurantesReais } from './real-restaurants.js';
 import { paginaViagens, paginaDestinoDetalhe } from './travel.js';
 import { paginaResultados } from './recommendations.js';
 import { paginaFavoritos } from './favorites.js';
@@ -41,7 +42,7 @@ matchMedia('(min-width: 1041px)').addEventListener('change', () => abrirMenu(fal
 function marcarNavegacao({ secao }) {
   abrirMenu(false);
   nav.querySelectorAll('[data-rota]').forEach((link) => {
-    if (link.dataset.rota === secao) link.setAttribute('aria-current', 'page');
+    if (link.dataset.rota === (secao === 'restaurantes-reais' ? 'restaurantes' : secao)) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
 }
@@ -96,6 +97,7 @@ window.addEventListener('storage', (e) => {
 registrar('', paginaInicio);
 registrar('restaurantes', paginaRestaurantes);
 registrar('restaurantes/:id', paginaRestauranteDetalhe);
+registrar('restaurantes-reais', paginaRestaurantesReais);
 registrar('viagens', paginaViagens);
 registrar('viagens/:id', paginaDestinoDetalhe);
 registrar('ideias', paginaIdeias);

@@ -6,6 +6,37 @@ import { cabecalhoPagina, carregando, esc, estado, icone, pagina } from './ui.js
 import { botaoAcao, cartaoDestino, cartaoRestaurante } from './cards.js';
 import { registrarPesquisa } from './personalization.js';
 import { recarregar } from './router.js';
+import { carregarCidade, carregarIndice, CATEGORIAS_REAIS, detectarLocal, filtrarReais, GOSTO_DA_PREFERENCIA } from './real.js';
+import { avisoReais, cartaoReal } from './real-restaurants.js';
+
+const MAX_REAIS = 6;
+// Seção de restaurantes reais (OpenStreetMap), separada das recomendações demonstrativas e sem pontuação.
+async function preencherReais(caixa, texto, res) {
+  const r = res.solicitacao.filters?.restaurant || {};
+  const categoria = (r.category || []).find((c) => CATEGORIAS_REAIS[c]) || '';
+  const gostos = [...new Set((r.additional_preferences || []).map((p) => GOSTO_DA_PREFERENCIA[p]).filter(Boolean))];
+  try {
+    const indice = await carregarIndice();
+    const local = detectarLocal(texto, indice, res.localAgente);
+    if (!caixa.isConnected) return;
+    if (!local) {
+      caixa.innerHTML = `<div class="mapa-cta">${icone('local')}<div><strong>Restaurantes reais</strong><p>Cite ${esc(indice.map((c) => c.nome).join(', ').replace(/, ([^,]*)$/, ' ou $1'))}, ou um bairro delas, para ver restaurantes de verdade do OpenStreetMap.</p></div><a class="btn btn--secundario" href="#/restaurantes-reais${categoria ? `?categoria=${categoria}` : ''}">Ver restaurantes reais</a></div>`;
+      return;
+    }
+    const { cidade, bairro } = local;
+    const dados = await carregarCidade(cidade.id);
+    if (!caixa.isConnected) return;
+    const lista = filtrarReais(dados.itens, { categoria, bairro, gostos });
+    const params = new URLSearchParams(Object.entries({ cidade: cidade.id, categoria, bairro, gosto: gostos[0] || '' }).filter(([, v]) => v)).toString();
+    const onde = bairro ? `${bairro}, ${cidade.nome}` : cidade.nome;
+    caixa.innerHTML = `<h2 class="subtitulo" id="res-reais">Restaurantes reais em ${esc(onde)} <span class="texto-suave">(${lista.length.toLocaleString('pt-BR')} ${lista.length === 1 ? 'encontrado' : 'encontrados'})</span></h2>
+      ${avisoReais(dados.meta)}
+      ${lista.length ? `<div class="grade-cartoes">${lista.slice(0, MAX_REAIS).map((x) => cartaoReal(x, cidade.nome)).join('')}</div>` : '<p class="texto-suave">Nenhum restaurante real com esses critérios no OpenStreetMap. Muitos lugares não informam cozinha ou características.</p>'}
+      <p class="texto-suave resultados__mais">${lista.length > MAX_REAIS ? `Mostrando ${MAX_REAIS} de ${lista.length.toLocaleString('pt-BR')}. ` : ''}<a href="#/restaurantes-reais?${esc(params)}">Ver e filtrar restaurantes reais em ${esc(cidade.nome)}</a></p>`;
+  } catch (erro) {
+    if (caixa.isConnected) caixa.innerHTML = `<p class="resultados__aviso">${icone('alerta')}Não foi possível carregar os restaurantes reais (${esc(erro.message)}).</p>`;
+  }
+}
 
 function blocoCompatibilidade(res, tipo) {
   const nivel = res.pontuacao === null ? 'neutra' : res.pontuacao >= 85 ? 'alta' : res.pontuacao >= CONFIG.recomendacao.pontuacaoMinima ? 'media' : 'baixa';
@@ -106,10 +137,13 @@ export const paginaResultados = {
         <p>Experimente uma destas frases:</p>
         <ul class="chips">${e.suggestions.map((s) => `<li><a class="chip" href="#/resultados?q=${encodeURIComponent(s)}">${esc(s)}</a></li>`).join('')}</ul></div>`;
     } else {
-      corpo = secao('Restaurantes', res.restaurantes, cartaoRestaurante, 'restaurantes', 'restaurantes') + secao('Viagens', res.destinos, cartaoDestino, 'viagens', 'destinos');
+      const reais = res.intent === 'travel_search' ? '' : '<section class="resultados__secao" aria-labelledby="res-reais" data-reais><p class="texto-suave">Procurando restaurantes reais…</p></section>';
+      corpo = reais + secao('Restaurantes demonstrativos', res.restaurantes, cartaoRestaurante, 'restaurantes', 'restaurantes') + secao('Viagens', res.destinos, cartaoDestino, 'viagens', 'destinos');
     }
     raiz.innerHTML = pagina('area--resultados', `${topo}${formulario(texto)}${chamadaMapa}${res.intent === 'clarification_required' ? '' : interpretacao + avisoPersonal}${corpo}
-      <p class="nota-rodape">Recomendações calculadas apenas com os dados demonstrativos do INTENT. A pontuação considera somente os critérios identificados no seu texto.</p>`);
+      <p class="nota-rodape">A pontuação de compatibilidade vale só para os dados demonstrativos e considera somente os critérios identificados no seu texto. Os restaurantes reais vêm do OpenStreetMap e não têm pontuação, nota nem preço.</p>`);
+    const caixaReais = raiz.querySelector('[data-reais]');
+    if (caixaReais) preencherReais(caixaReais, texto, res);
     raiz.querySelector('[data-refinar]').addEventListener('submit', (e) => {
       e.preventDefault();
       const q = e.target.elements.q.value.trim();

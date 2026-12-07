@@ -1,5 +1,4 @@
 /* Página Mapa (Leaflet + OpenStreetMap). */
-.selo--real { background: var(--primaria-suave); color: var(--primaria); }
 
 .mapa-controles {
   display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr) minmax(0, 2.4fr) auto; align-items: end; gap: var(--esp-4);

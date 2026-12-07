@@ -199,6 +199,8 @@ Arquivos JSON no formato `{ "_meta": { ... }, "itens": [ ... ] }`. Não há banc
 | `imagem`, `imagemDescricao` | ilustração local e texto alternativo |
 | `ficticio` | sempre `true` |
 
+**`data/reais/`:** restaurantes **reais** do OpenStreetMap em São Paulo, Rio de Janeiro, Recife e Belo Horizonte (um arquivo por cidade e o `indice.json` com os bairros). Aparecem na aba "Reais · OpenStreetMap" de Restaurantes e na seção "Restaurantes reais" dos Resultados, sempre separados dos fictícios. Não têm nota nem preço. Para atualizar, rode `scripts/gerar-restaurantes-reais.py` (instruções no início do arquivo e em `docs/guia-manutencao.md`, seção 5.4).
+
 **`data/destinations.json`:** 18 destinos **reais**, 3 por categoria: praia, natureza, grande cidade, histórico, romântico e aventura. Orçamento, época e duração são **estimativas demonstrativas**.
 
 | Campo | Conteúdo |

@@ -209,6 +209,18 @@ Os tipos de lugar (`TIPOS_LUGAR`), as cozinhas (`COZINHAS_INTENT`) e os filtros 
 
 Essas APIs exigem chave, que **não pode ficar no site**. O caminho é criar no n8n ou no Make um webhook que recebe o ponto e o raio, consulta a API com a chave guardada no fluxo e devolve a mesma estrutura que `normalizarLugares()` produz (`id`, `nome`, `tipo`, `rotulo`, `lat`, `lng`, `endereco`, `horario`, `site`, `fonte`). Depois, em `js/places.js`, troque a chamada ao Overpass por esse webhook. Mostre sempre a fonte no selo. Os termos do Google restringem exibir dados do Places em mapas que não sejam do Google.
 
+### 5.4 Restaurantes reais de SP, Rio, Recife e BH
+
+- **Onde estão:** `data/reais/` (um JSON por cidade e `indice.json`, com os bairros). A tela fica em `js/real-restaurants.js` e as regras de busca em `js/real.js`.
+- **Na busca:** quando o texto (ou o agente de IA) cita uma das 4 cidades ou um bairro delas, os Resultados mostram "Restaurantes reais em …", filtrados por cozinha, bairro e características (vegano, ao ar livre, acessível, delivery, pets). Os fictícios continuam numa seção separada, com pontuação.
+- **O que não existe no OpenStreetMap:** nota, número de avaliações e preço. Por isso os reais não têm pontuação. Quando o lugar não informa o bairro, o INTENT usa o bairro mais próximo cadastrado no mapa e mostra "(região aproximada)".
+- **Atualizar os dados (uma vez por semestre basta):**
+  1. `pip install osmium`
+  2. Baixe `sudeste-latest.osm.pbf` e `nordeste-latest.osm.pbf` em download.geofabrik.de/south-america/brazil e salve como `sudeste.pbf` e `nordeste.pbf` numa pasta.
+  3. Na mesma pasta, salve o contorno de cada cidade do Nominatim como `sao-paulo.json`, `rio-de-janeiro.json`, `recife.json` e `belo-horizonte.json`, por exemplo: `https://nominatim.openstreetmap.org/search?city=Recife&state=PE&country=Brazil&format=json&polygon_geojson=1&limit=1&polygon_threshold=0.0005`
+  4. `python3 scripts/gerar-restaurantes-reais.py CAMINHO_DA_PASTA`, depois commit e Push.
+- **Licença:** os dados são do OpenStreetMap (ODbL). Mantenha o crédito "© colaboradores do OpenStreetMap".
+
 ## 6. Lista rápida
 
 - [ ] Projeto aberto no VS Code e rodando com o Live Server

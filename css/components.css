@@ -331,3 +331,17 @@
 .topo__inner .nav { order: 1; margin-left: auto; }
 .topo__inner .tema-botao { order: 2; }
 .topo__inner .topo__menu { order: 3; }
+
+/* Restaurantes reais (OpenStreetMap) */
+.selo--real { background: var(--primaria-suave); color: var(--primaria); }
+.abas { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: var(--esp-4); border-radius: var(--raio-pilula); background: var(--cinza-100); }
+.abas a { padding: 6px 16px; border-radius: var(--raio-pilula); color: var(--texto-suave); font-weight: 600; font-size: .9rem; text-decoration: none; }
+.abas a:hover { color: var(--texto); }
+.abas a[aria-current="page"] { background: var(--superficie, #fff); color: var(--primaria); box-shadow: var(--sombra-1); }
+.aviso-real { margin-bottom: var(--esp-5); color: var(--texto-suave); font-size: .9rem; }
+.aviso-real .selo { margin-right: 6px; }
+.cartao--real .cartao__categoria { color: var(--primaria); }
+.cartao__info--aberto { color: var(--sucesso); }
+.cartao__links { display: flex; flex-wrap: wrap; gap: var(--esp-4); margin-top: auto; padding-top: var(--esp-2); font-size: .9rem; }
+.cartao__links a { color: var(--primaria); font-weight: 600; }
+.listagem__mais { display: flex; justify-content: center; margin-top: var(--esp-5); }

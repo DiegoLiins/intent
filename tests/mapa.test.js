@@ -4,6 +4,7 @@ import { prepararLugares } from '../js/map.js';
 import { interpretar, criarCatalogo } from '../js/interpreter.js';
 import { validarDestino } from '../js/schema.js';
 import { CONFIG } from '../js/config.js';
+import { detectarLocal, filtrarReais, validarReal } from '../js/real.js';
 
 const fetchReal = window.fetch;
 const KYOTO = { lat: 35.0116, lng: 135.7681 };
@@ -180,6 +181,29 @@ await caso('Busca "perto de mim" vira parâmetros do mapa', async () => {
   igual(mapa('café com wi-fi aberto agora por perto'), { ponto: 'minha', tipos: 'cafes', gostos: 'wifi', aberto: '1', buscar: '1' }, 'café');
   igual(mapa('restaurante italiano barato para jantar'), { nada: '1' }, 'sem "perto"');
   igual(mapa('viagem de praia perto de mim'), { nada: '1' }, 'viagem');
+});
+
+const INDICE = [
+  { id: 'sao-paulo', nome: 'São Paulo', bairros: ['Pinheiros', 'Centro', 'Vila Madalena'] },
+  { id: 'rio-de-janeiro', nome: 'Rio de Janeiro', bairros: ['Copacabana', 'Centro'] },
+  { id: 'recife', nome: 'Recife', bairros: ['Boa Viagem', 'Centro'] },
+];
+await caso('Reais: cidade e bairro citados no texto ou pelo agente', () => {
+  igual(detectarLocal('japonês em Pinheiros', INDICE)?.cidade.id, 'sao-paulo', 'bairro único define a cidade');
+  igual(detectarLocal('pizza no centro do Recife', INDICE)?.bairro, 'Centro', 'bairro com cidade');
+  igual(detectarLocal('restaurante no centro', INDICE), null, 'bairro ambíguo sem cidade');
+  igual(detectarLocal('jantar romântico', INDICE, 'Copacabana')?.cidade.id, 'rio-de-janeiro', 'localização do agente');
+  igual(detectarLocal('comer em sp', INDICE)?.bairro, '', 'só a cidade');
+});
+const R = (id, extra) => ({ id: `osm-n${id}`, nome: `R${id}`, lat: -23.5, lng: -46.6, osm: `node/${id}`, cozinhas: [], categorias: [], caracteristicas: [], ...extra });
+await caso('Reais: filtros por cozinha, bairro, característica e horário; não inventa dados', () => {
+  const itens = [R(1, { categorias: ['italiano'], bairro: 'Pinheiros', caracteristicas: ['vegano'], horario: '24/7' }), R(2, { categorias: ['italiano'], bairro: 'Centro' }), R(3, { categorias: ['japones'], bairro: 'Pinheiros' })];
+  igual(filtrarReais(itens, { categoria: 'italiano' }).map((r) => r.id), ['osm-n1', 'osm-n2'], 'cozinha (mais informações primeiro)');
+  igual(filtrarReais(itens, { bairro: 'pinheiros', gostos: ['vegano'] }).map((r) => r.id), ['osm-n1'], 'bairro e característica');
+  igual(filtrarReais(itens, { aberto: true }).map((r) => r.id), ['osm-n1'], 'aberto agora só com horário informado');
+  igual(validarReal(R(4)).length, 0, 'registro válido');
+  igual(validarReal({ ...R(5), site: 'javascript:alert(1)' }), ['site'], 'site inseguro recusado');
+  igual(validarReal({ ...R(6), id: 'ficticio-1' }), ['id'], 'id fora do padrão OSM');
 });
 
 const ok = resultados.filter((r) => r.ok).length;

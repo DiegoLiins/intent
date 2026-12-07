@@ -60,7 +60,8 @@ export const paginaRestaurantes = {
     const faixas = meta.faixasPreco || {};
 
     raiz.innerHTML = pagina('area--restaurantes', `${topo}
-      <p class="aviso-ficticio">${seloFicticio()} Restaurantes, endereços, estações e avaliações são inventados para teste. O INTENT não faz reservas. <a href="#/mapa?ponto=minha&amp;tipos=restaurantes&amp;buscar=1">Ver restaurantes reais perto de você</a></p>
+      <nav class="abas" aria-label="Fonte dos restaurantes"><a href="#/restaurantes" aria-current="page">Demonstrativos</a><a href="#/restaurantes-reais">Reais · OpenStreetMap</a></nav>
+      <p class="aviso-ficticio">${seloFicticio()} Restaurantes, endereços, estações e avaliações são inventados para teste. O INTENT não faz reservas. <a href="#/restaurantes-reais">Ver restaurantes reais de SP, Rio, Recife e BH</a></p>
       <form class="filtros" role="search" aria-label="Filtrar restaurantes">
         ${campoBusca('Pesquisar por nome', f.q, 'Ex.: Sakura')}
         ${campoSelect('categoria', 'Categoria', opcoes(Object.entries(VOCABULARIO.restaurantes.categoria), f.categoria, 'Todas'))}

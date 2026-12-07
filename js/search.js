@@ -93,6 +93,13 @@ export async function pesquisarTexto(texto) {
 
 const AREA_POR_INTENCAO = { restaurant_search: 'restaurants', travel_search: 'travel' };
 
+// Localização em texto livre devolvida pelo agente (ex.: "Pinheiros"), usada para os restaurantes reais.
+function localDoAgente(resposta) {
+  const f = resposta?.filters || {};
+  const v = f.restaurant?.location ?? f.location;
+  return typeof v === 'string' ? v.slice(0, 80) : '';
+}
+
 // Identificador aleatório da aba, para a memória de conversa do agente. Não identifica a pessoa e some ao fechar a aba.
 function idSessao() {
   try {
@@ -117,7 +124,7 @@ export async function pesquisar(texto, { signal, aoConsultarIA } = {}) {
       const resposta = await enviarIntencao(texto, contexto, { signal });
       const solicitacao = normalizarSolicitacao(adaptarResposta(resposta, cat.vocabulario), cat.vocabulario);
       if (solicitacao.avisos.length) console.warn('[INTENT] Resposta do agente com valores ignorados:', solicitacao.avisos);
-      return { solicitacao, ...recomendarPersonalizado(solicitacao, cat), origem: 'ia', mensagemAgente: resposta.message, perfilEnviado: Object.keys(preferences).length > 0 };
+      return { solicitacao, ...recomendarPersonalizado(solicitacao, cat), origem: 'ia', mensagemAgente: resposta.message, perfilEnviado: Object.keys(preferences).length > 0, localAgente: localDoAgente(resposta) };
     } catch (erro) {
       console.warn('[INTENT] Usando interpretação local:', erro.message);
       return { solicitacao: local, ...recomendarPersonalizado(local, cat), origem: 'local', reserva: { tipo: erro.tipo || 'contrato', mensagem: erro.message } };
