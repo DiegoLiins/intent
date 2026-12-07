@@ -35,6 +35,7 @@ Painel: <https://dashboard.render.com>. Os três serviços ficam no workspace **
 | `carbontrace-api` | https://carbontrace-api-flqf.onrender.com |
 
 **Suspender**, que tira o serviço do ar mas permite religar depois:
+
 1. Clique no serviço.
 2. Vá em **Settings** e role até o fim da página.
 3. Clique em **Suspend Service** e confirme.
@@ -43,12 +44,14 @@ Painel: <https://dashboard.render.com>. Os três serviços ficam no workspace **
 **Apagar** (definitivo): no mesmo lugar, clique em **Delete Service**, digite o nome do serviço e confirme.
 
 **Conferir a cobrança:**
+
 1. Em **Workspace Settings → Billing**, confira se o plano é **Hobby** (gratuito) e se não há cartão cadastrado. Se houver, remova-o depois de desligar os serviços.
 2. Em **Account Settings → API Keys**, apague as chaves de API usadas durante o projeto.
 
 ## 4. Aiven (MySQL do CarbonTrace)
 
 Painel: <https://console.aiven.io>
+
 1. Abra o projeto e clique no serviço **MySQL**.
 2. Veja o plano na página do serviço. Se for "Free", não há cobrança.
 3. Para parar, clique em **Power off service**, no menu de ações (⋮) ou no canto superior direito.
@@ -60,6 +63,7 @@ Painel: <https://console.aiven.io>
 ## 5. n8n Cloud (agente de IA do INTENT)
 
 Painel: <https://app.n8n.cloud>
+
 1. Abra o workflow do INTENT e desligue a publicação: use **Unpublish** ou desligue o botão **Active**. O webhook `https://intentsystem.app.n8n.cloud/webhook/intent` deixa de responder.
 2. Se houver outro workflow publicado (o do endereço `/webhook/c40fa541-…`), despublique-o também.
 3. Abra **Manage → Billing / Plan**:
@@ -77,6 +81,7 @@ Painel: <https://app.n8n.cloud>
 ## 7. GitHub (opcional)
 
 Não gera cobrança. Se quiser tirar o INTENT do ar também no GitHub Pages:
+
 1. Abra o repositório `DiegoLiins/intent` e vá em **Settings → Pages**.
 2. Em **Source**, escolha **None**.
 

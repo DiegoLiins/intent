@@ -49,6 +49,7 @@ O mesmo código é publicado em dois lugares: no **GitHub Pages** e no **Render*
 ### 2.3 Preços simulados
 
 Os preços de voos, hotéis e mesas são calculados no navegador, em `js/booking.js`. São **determinísticos**: a mesma busca sempre mostra os mesmos preços. Eles variam conforme:
+
 - **Distância** entre a origem e o destino.
 - **Dia da semana:** terças e quartas são mais baratas; sextas e domingos, mais caros.
 - **Antecedência:** comprar em cima da hora custa mais.
@@ -64,6 +65,7 @@ Tudo fica **no navegador** (`localStorage`), sem login e sem servidor: favoritos
 ## 3. Funcionalidades
 
 ### 3.1 Busca e IA
+
 - **Busca em linguagem natural** na página inicial, com sugestões de frases.
 - **Interpretação pelo agente de IA** (Gemini no n8n), com a interpretação local como plano B automático.
 - **Filtros identificados:** a tela de resultados mostra os filtros entendidos, a pontuação de cada item e o motivo da recomendação.
@@ -72,6 +74,7 @@ Tudo fica **no navegador** (`localStorage`), sem login e sem servidor: favoritos
 - **Pedidos vagos:** o agente pede mais detalhes e o site sugere frases.
 
 ### 3.2 Restaurantes
+
 - **Reais (OpenStreetMap):** São Paulo (3.036), Rio de Janeiro (2.097), Recife (437) e Belo Horizonte (682).
     - **Filtros:** cidade, nome, cozinha, bairro, características (vegano, Wi-Fi, acessível etc.) e "aberto agora".
     - **Dados:** endereço, horário, telefone e site, quando cadastrados.
@@ -81,6 +84,7 @@ Tudo fica **no navegador** (`localStorage`), sem login e sem servidor: favoritos
     - **Reserva de mesa simulada.**
 
 ### 3.3 Viagens
+
 - **Destinos:** 18 destinos reais, com filtros de categoria, orçamento e busca por nome ou país.
 - **Detalhes:** melhor época, duração, clima, características e orçamento estimado.
 - **Ideias de viagem:** para organizar os destinos de interesse.
@@ -92,6 +96,7 @@ Tudo fica **no navegador** (`localStorage`), sem login e sem servidor: favoritos
     - **Resumo:** o total é atualizado na hora.
 
 ### 3.4 Pagamento e reservas simulados
+
 - **Formas de pagamento:**
     - **Pix:** QR Code fictício e 5% de desconto.
     - **Cartão de crédito:** até 10× sem juros. O cartão de teste é `4111 1111 1111 1111`.
@@ -106,11 +111,13 @@ Tudo fica **no navegador** (`localStorage`), sem login e sem servidor: favoritos
 - **Mesa:** escolha de data, pessoas e horário. Alguns horários aparecem esgotados, e os que já passaram ficam bloqueados.
 
 ### 3.5 Mapa
+
 - **Lugares reais por perto:** usa a sua localização, ou um endereço digitado, e consulta o OpenStreetMap ao vivo.
 - **Filtros de gosto:** tipo de comida, vegano, ao ar livre, acessível etc., com o motivo de cada lugar combinar com o pedido.
 - **Atalho na busca:** "perto de mim" abre o mapa já filtrado.
 
 ### 3.6 Organização e personalização
+
 - **Favoritos:** de restaurantes e destinos.
 - **Comparação:** de até 3 itens, lado a lado.
 - **Preferências:**
@@ -119,6 +126,7 @@ Tudo fica **no navegador** (`localStorage`), sem login e sem servidor: favoritos
     - **controle:** a personalização pode ser desligada e todos os dados podem ser apagados.
 
 ### 3.7 Interface
+
 - **Responsividade:** funciona no celular e no computador.
 - **Tema:** modo claro e escuro.
 - **Acessibilidade:** navegação por teclado, foco visível e textos alternativos.
@@ -127,11 +135,13 @@ Tudo fica **no navegador** (`localStorage`), sem login e sem servidor: favoritos
 ## 4. Limites
 
 ### 4.1 Simulações
+
 - **Nada é real:** nenhuma passagem é emitida, nenhum hotel ou restaurante recebe reserva e nenhum valor é cobrado. Companhias, voos, hotéis, preços e descontos são inventados e não refletem o mercado.
 - **Viagens:** a origem só pode ser uma de 5 cidades e os voos são sempre de ida e volta. Não há escolha de assento, bagagem extra ou crianças.
 - **Restaurantes reais:** não têm reserva, para ninguém achar que reservou num lugar de verdade.
 
 ### 4.2 Dados
+
 - **Restaurantes reais:**
     - **notas e preço:** não existem, porque o OpenStreetMap não tem esses dados;
     - **informações incompletas:** horário, telefone e características só aparecem quando alguém cadastrou;
@@ -142,12 +152,14 @@ Tudo fica **no navegador** (`localStorage`), sem login e sem servidor: favoritos
 - **Mapa ao vivo:** depende de servidores públicos e gratuitos (Overpass, Nominatim), que podem ficar lentos ou fora do ar.
 
 ### 4.3 Inteligência artificial
+
 - **Escopo:** o agente só **interpreta** o pedido. Ele não inventa lugares, e os resultados vêm sempre dos dados do site.
 - **Limite do Gemini:** o plano gratuito limita os pedidos por minuto. Buscas muito seguidas caem na interpretação local.
 - **Plano do n8n Cloud:** o teste gratuito dura 14 dias e permite 1.000 execuções. Depois disso, o site continua funcionando só com a interpretação local, até o webhook ser trocado em `js/config.js`.
 - **Interpretação local:** funciona por palavras-chave, então entende menos variações que o agente.
 
 ### 4.4 Conta, privacidade e segurança
+
 - **Sem login:** favoritos, preferências e reservas não passam para outro navegador ou aparelho, e se perdem se os dados do navegador forem apagados.
 - **Dados enviados ao agente:** só o texto do pedido e um resumo das preferências, com a personalização ligada. Nome, CPF, e-mail e cartão nunca saem do navegador.
 - **Dados guardados do pagamento:** do cartão, só os 4 últimos dígitos ficam no comprovante.
