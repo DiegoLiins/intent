@@ -166,3 +166,28 @@ export function resumo(mapa) {
 }
 
 export const perfilAtual = (catalogo) => calcularPerfil(lerDados(), { restaurantes: favoritos('restaurantes'), destinos: favoritos('destinos') }, catalogo);
+
+// Resumo do perfil enviado ao agente externo (só com a personalização ligada). Usa os rótulos do contrato.
+const NIVEIS_AGENTE = { restaurantes: { 1: 'economico', 2: 'moderado', 3: 'caro', 4: 'luxo' }, destinos: { 1: 'economico', 2: 'moderado', 3: 'alto', 4: 'luxo' } };
+export function contextoParaAgente(dados, perfil, { textoAtual = '', cfg = CONFIG.personalizacao } = {}) {
+  if (!dados?.ativa || !perfil) return {};
+  const confiavel = (mapa) => Math.max(0, ...Object.values(mapa).map(Math.abs)) >= cfg.minimoSinais;
+  const parte = (tipo) => {
+    const { categorias, precos } = perfil[tipo];
+    const cat = confiavel(categorias) ? resumo(categorias) : { preferidos: [], evitados: [] };
+    const pre = confiavel(precos) ? resumo(precos) : { preferidos: [] };
+    return {
+      preferidos: cat.preferidos.slice(0, 3).map((p) => p.valor),
+      precos: pre.preferidos.slice(0, 2).map((p) => NIVEIS_AGENTE[tipo][p.valor]).filter(Boolean),
+      evitados: cat.evitados.slice(0, 3).map((p) => p.valor),
+    };
+  };
+  const r = parte('restaurantes'); const d = parte('destinos');
+  const atual = normalizar(textoAtual);
+  const recentes = dados.historico.map((h) => h.texto).filter((t) => normalizar(t) !== atual).slice(0, 5);
+  const contexto = {};
+  if (r.preferidos.length || r.precos.length || r.evitados.length) contexto.restaurants = { preferred_categories: r.preferidos, preferred_price: r.precos, avoided_categories: r.evitados };
+  if (d.preferidos.length || d.precos.length || d.evitados.length) contexto.travel = { preferred_destination_types: d.preferidos, preferred_budget: d.precos, avoided_destination_types: d.evitados };
+  if (recentes.length) contexto.recent_searches = recentes;
+  return contexto;
+}

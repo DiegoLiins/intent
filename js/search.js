@@ -6,7 +6,7 @@ import { criarCatalogo, INTENCOES, interpretar, SUGESTOES_PADRAO } from './inter
 import { recomendar } from './matcher.js';
 import { rotulo, valores } from './labels.js';
 import { normalizar } from './text.js';
-import { ajuste, perfilAtual, personalizacaoAtiva } from './personalization.js';
+import { ajuste, contextoParaAgente, lerDados, perfilAtual, personalizacaoAtiva } from './personalization.js';
 
 const nivel = (v) => (Number.isInteger(v) && v >= 1 && v <= 4 ? v : null);
 const inteiro = (v, min, max) => (Number.isInteger(v) && v >= min && v <= max ? v : null);
@@ -93,6 +93,15 @@ export async function pesquisarTexto(texto) {
 
 const AREA_POR_INTENCAO = { restaurant_search: 'restaurants', travel_search: 'travel' };
 
+// Identificador aleatório da aba, para a memória de conversa do agente. Não identifica a pessoa e some ao fechar a aba.
+function idSessao() {
+  try {
+    let id = sessionStorage.getItem('intent.sessao');
+    if (!id) { id = crypto.randomUUID(); sessionStorage.setItem('intent.sessao', id); }
+    return id;
+  } catch { return undefined; }
+}
+
 // Fluxo completo: usa o agente externo quando habilitado e válido; em qualquer falha, a interpretação local.
 // Retorna também a origem da interpretação ('ia' ou 'local') e, se houver, o motivo do uso da reserva local.
 export async function pesquisar(texto, { signal, aoConsultarIA } = {}) {
@@ -102,10 +111,13 @@ export async function pesquisar(texto, { signal, aoConsultarIA } = {}) {
   if (ia.ativo) {
     aoConsultarIA?.();
     try {
-      const resposta = await enviarIntencao(texto, { area: AREA_POR_INTENCAO[local.intent] || 'general', preferences: {} }, { signal });
+      const dados = lerDados();
+      const preferences = dados.ativa ? contextoParaAgente(dados, perfilAtual(cat), { textoAtual: texto }) : {};
+      const contexto = { area: AREA_POR_INTENCAO[local.intent] || 'general', preferences, session_id: idSessao() };
+      const resposta = await enviarIntencao(texto, contexto, { signal });
       const solicitacao = normalizarSolicitacao(adaptarResposta(resposta, cat.vocabulario), cat.vocabulario);
       if (solicitacao.avisos.length) console.warn('[INTENT] Resposta do agente com valores ignorados:', solicitacao.avisos);
-      return { solicitacao, ...recomendarPersonalizado(solicitacao, cat), origem: 'ia', mensagemAgente: resposta.message };
+      return { solicitacao, ...recomendarPersonalizado(solicitacao, cat), origem: 'ia', mensagemAgente: resposta.message, perfilEnviado: Object.keys(preferences).length > 0 };
     } catch (erro) {
       console.warn('[INTENT] Usando interpretação local:', erro.message);
       return { solicitacao: local, ...recomendarPersonalizado(local, cat), origem: 'local', reserva: { tipo: erro.tipo || 'contrato', mensagem: erro.message } };

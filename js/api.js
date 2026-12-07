@@ -34,14 +34,13 @@ export function estadoIA(cfg = CONFIG.ia) {
   return url.ok ? { ativo: true, motivo: '' } : { ativo: false, motivo: url.motivo };
 }
 
-export function montarRequisicao(message, { area = 'general', preferences = {} } = {}) {
-  return {
-    message: String(message ?? '').trim().slice(0, CONFIG.ia.maxCaracteres),
-    context: {
-      area: AREAS.includes(area) ? area : 'general',
-      preferences: preferences && typeof preferences === 'object' && !Array.isArray(preferences) ? preferences : {},
-    },
+export function montarRequisicao(message, { area = 'general', preferences = {}, session_id: sessao } = {}) {
+  const context = {
+    area: AREAS.includes(area) ? area : 'general',
+    preferences: preferences && typeof preferences === 'object' && !Array.isArray(preferences) ? preferences : {},
   };
+  if (typeof sessao === 'string' && /^[\w-]{8,64}$/.test(sessao)) context.session_id = sessao;
+  return { message: String(message ?? '').trim().slice(0, CONFIG.ia.maxCaracteres), context };
 }
 
 const ehObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);

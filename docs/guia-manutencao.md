@@ -100,6 +100,8 @@ Restaurantes: category (italiano, japones, brasileiro, mexicano, hamburgueria, p
 Viagens: destination_type (praia, natureza, cidade, historico, romantico, aventura), country (nome do país ou região: europa, asia, america-do-sul, america-do-norte, africa, oceania), budget (economico, moderado, alto, luxo, ou número em reais), duration (número de dias), travel_style (ex.: cultura, gastronomia, aventura, romantico, mergulho), additional_preferences (ex.: clima-quente, clima-frio, mes-1 a mes-12).
 Use null ou [] quando o usuário não informar um critério. Nunca invente restaurantes ou destinos.
 Se o pedido for vago, use intent "clarification_required" e faça uma pergunta curta em "message".
+Preferências: a mensagem pode trazer "Preferências do usuário" (cozinhas e preços preferidos, o que ele evita, pesquisas recentes). O que o usuário escreveu sempre vale mais. Use as preferências só para preencher critérios que ele não informou, por exemplo em "onde jantar hoje?". Nunca sugira uma categoria que ele evita. Se usar uma preferência, diga isso em "message" (ex.: "Considerei que você costuma escolher italiano.").
+Conversa: se o pedido for um ajuste do anterior ("e mais barato?", "agora japonês"), mantenha os filtros anteriores e altere só o que foi pedido.
 ```
 
 ### 4.2 n8n
@@ -112,7 +114,12 @@ Se o pedido for vago, use intent "clarification_required" e faça uma pergunta c
 2. Adicione um nó de IA, como **AI Agent** ou **OpenAI → Message a model**:
    - Credencial do provedor de IA **cadastrada no n8n**, nunca no site.
    - Instrução de sistema: o texto da seção 4.1.
-   - Mensagem do usuário: `{{ $json.body.message }}`
+   - Mensagem do usuário (modo **Expression**):
+     ```
+     Pedido: {{ $json.body.message }}
+     Preferências do usuário: {{ JSON.stringify($json.body.context.preferences || {}) }}
+     ```
+   - **Memória (opcional):** ligue um nó **Simple Memory** em "Memory" do AI Agent, com **Session ID** = `Define below` → `{{ $json.body.context.session_id }}` e **Context Window Length** = `5`. Assim o agente entende ajustes como "e mais barato?". Cada aba do navegador tem um identificador aleatório próprio, que não identifica a pessoa.
    - Se houver a opção, peça saída em JSON (JSON mode ou Structured Output Parser).
 3. Adicione o nó **Respond to Webhook**:
    - **Respond With:** `JSON`

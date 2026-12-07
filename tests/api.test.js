@@ -136,8 +136,29 @@ await caso('Pedido de esclarecimento da IA', () => {
   const s = normalizarSolicitacao(adaptarResposta(resp, vocab), vocab);
   igual(s.clarification, { question: 'Você prefere restaurante ou viagem?', suggestions: ['Restaurante', 'Viagem'] }, 'esclarecimento');
 });
+await caso('Contexto: session_id válido é enviado; inválido é descartado', () => {
+  igual(montarRequisicao('x', { session_id: 'abc12345-6789' }).context.session_id, 'abc12345-6789', 'válido');
+  igual('session_id' in montarRequisicao('x', { session_id: '<script>' }).context, false, 'inválido');
+  igual('session_id' in montarRequisicao('x').context, false, 'ausente');
+});
+await caso('Perfil para o agente: só com sinais suficientes e sem a pesquisa atual', async () => {
+  const { contextoParaAgente } = await import('../js/personalization.js');
+  const perfil = {
+    restaurantes: { categorias: { italiano: 6, japones: 1, mexicano: -3 }, precos: { 1: 2, 2: 4 } },
+    destinos: { categorias: { praia: 1 }, precos: {} },
+    avaliacoes: {},
+  };
+  const dados = { ativa: true, historico: [{ texto: 'pizza barata' }, { texto: 'praia no Brasil' }], interacoes: [], avaliacoes: {} };
+  const c = contextoParaAgente(dados, perfil, { textoAtual: 'Pizza barata' });
+  igual(c.restaurants, { preferred_categories: ['italiano', 'japones'], preferred_price: ['moderado', 'economico'], avoided_categories: ['mexicano'] }, 'restaurantes');
+  igual('travel' in c, false, 'viagens sem sinais suficientes');
+  igual(c.recent_searches, ['praia no Brasil'], 'histórico sem a pesquisa atual');
+  igual(contextoParaAgente({ ...dados, ativa: false }, perfil), {}, 'personalização desligada');
+});
+
 
 const falhas = resultados.filter((r) => !r.ok);
 document.getElementById('resumo').innerHTML = `<span class="${falhas.length ? 'falha' : 'ok'}">${resultados.length - falhas.length} de ${resultados.length} testes passaram.</span>`;
 document.getElementById('lista').innerHTML = resultados.map((r) => `<li class="${r.ok ? 'ok' : 'falha'}">${r.ok ? '✓' : '✗'} ${r.nome}${r.erro ? `<pre>${r.erro.replace(/</g, '&lt;')}</pre>` : ''}</li>`).join('');
 window.resultadoTestes = resultados;
+

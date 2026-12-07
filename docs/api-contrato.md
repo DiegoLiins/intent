@@ -54,7 +54,16 @@ Para desligar, volte `ENABLE_AI` para `false` ou `AI_MODE` para `'local'`.
 
 - `message`: texto do usuário, sem espaços nas pontas, com no máximo 500 caracteres.
 - `context.area`: `restaurants`, `travel` ou `general`. É uma pista calculada pela interpretação local; o agente pode ignorá-la.
-- `context.preferences`: reservado para preferências futuras. Hoje é sempre `{}`.
+- `context.preferences`: resumo das preferências locais do usuário (IA adaptativa). Vai `{}` quando a personalização está desligada ou ainda não há sinais suficientes. Campos possíveis, todos opcionais:
+  ```json
+  {
+    "restaurants": { "preferred_categories": ["italiano"], "preferred_price": ["moderado"], "avoided_categories": ["mexicano"] },
+    "travel": { "preferred_destination_types": ["praia"], "preferred_budget": ["economico"], "avoided_destination_types": [] },
+    "recent_searches": ["pizza barata", "praia no Brasil"]
+  }
+  ```
+  Usa os mesmos valores dos filtros (tabela abaixo). No máximo 3 categorias, 2 preços e 5 pesquisas recentes. Não inclui favoritos, nomes ou dados pessoais. O que o usuário escreveu tem prioridade sobre essas preferências.
+- `context.session_id` (opcional): identificador aleatório da aba do navegador (`sessionStorage`), para a memória de conversa do agente. Some quando a aba é fechada.
 
 ## 3. Resposta esperada
 

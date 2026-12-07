@@ -96,6 +96,7 @@ export const paginaResultados = {
       <p class="interpretacao__tipo"><span class="selo">${esc(ROTULOS_INTENCAO[res.intent])}</span><span class="texto-suave">${res.origem === 'ia' ? 'Interpretado pelo agente de IA do INTENT' : 'Interpretação local por palavras-chave (modo demonstrativo)'}</span></p>
       ${res.reserva ? `<p class="resultados__aviso" role="status">${icone('alerta')}O agente de IA não pôde ser usado (${esc(res.reserva.mensagem.replace(/\.$/, ''))}). Mostrando a interpretação local.</p>` : ''}
       ${res.origem === 'ia' && res.mensagemAgente ? `<p class="interpretacao__mensagem">${esc(res.mensagemAgente)}</p>` : ''}
+      ${res.perfilEnviado ? '<p class="texto-suave">O agente recebeu um resumo das suas preferências locais para completar o que você não especificou. <a href="#/preferencias">Gerenciar</a></p>' : ''}
       ${filtros.length ? `<dl class="interpretacao__filtros">${filtros.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '<p class="texto-suave">Nenhum critério específico identificado.</p>'}
     </div>`;
     let corpo;
