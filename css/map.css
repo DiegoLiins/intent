@@ -12,6 +12,18 @@
 .mapa-tipos .chip:has(input:checked) { border-color: var(--primaria); background: var(--primaria-suave); color: var(--primaria); }
 .mapa-tipos .chip:has(input:focus-visible) { box-shadow: var(--anel-foco); }
 .mapa-controles .btn .icone { width: 18px; height: 18px; }
+.mapa-gosto { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: var(--esp-4); align-items: end; padding-top: var(--esp-4); border-top: 1px solid var(--borda); }
+.mapa-gosto legend .texto-suave, .mapa-gosto label .texto-suave { font-weight: 400; }
+.mapa-prioridade { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--esp-2); font-size: .88rem; color: var(--texto-suave); cursor: pointer; }
+.mapa-prioridade input { width: 16px; height: 16px; margin: 0; accent-color: var(--primaria); }
+.lugar__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-lugar { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--raio-pilula); border: 1px solid var(--borda); font-size: .76rem; color: var(--texto-suave); }
+.tag-lugar .icone { width: 12px; height: 12px; }
+.tag-lugar--pedido { border-color: var(--primaria); background: var(--primaria-suave); color: var(--primaria); font-weight: 600; }
+.tag-lugar--preferencia { border-color: var(--dourado); background: var(--dourado-suave); color: var(--dourado-texto); font-weight: 600; }
+.tag-lugar--aberto { color: var(--sucesso); border-color: currentColor; }
+.tag-lugar--fechado { color: var(--erro); border-color: currentColor; }
+.popup__motivos { color: var(--primaria); font-weight: 600; font-size: .82rem; }
 
 .mapa-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); gap: var(--esp-5); align-items: start; }
 .mapa-caixa { position: sticky; top: calc(var(--altura-topo) + var(--esp-4)); }
@@ -82,6 +94,15 @@
   .lugares { max-height: none; }
 }
 @media (max-width: 520px) {
-  .mapa-controles { grid-template-columns: 1fr; padding: var(--esp-4); }
+  .mapa-controles, .mapa-gosto { grid-template-columns: 1fr; }
+  .mapa-controles { padding: var(--esp-4); }
   .mapa-controles .btn { justify-self: stretch; }
 }
+
+/* Chamada para o mapa na tela de Resultados. */
+.mapa-cta { display: flex; align-items: center; gap: var(--esp-4); padding: var(--esp-4) var(--esp-5); margin-bottom: var(--esp-5); border: 1px solid var(--primaria); border-radius: var(--raio-g); background: var(--primaria-suave); }
+.mapa-cta > .icone { width: 28px; height: 28px; flex: none; color: var(--primaria); }
+.mapa-cta div { flex: 1; min-width: 0; }
+.mapa-cta strong { display: block; color: var(--texto); }
+.mapa-cta p { margin: 2px 0 0; font-size: .9rem; color: var(--texto-suave); }
+@media (max-width: 640px) { .mapa-cta { flex-wrap: wrap; } .mapa-cta .btn { width: 100%; justify-content: center; } }

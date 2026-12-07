@@ -1,6 +1,7 @@
 // Resultados: interpreta a intenção (modo local) e exibe as recomendações com pontuação e justificativas.
 import { CONFIG } from './config.js';
 import { descreverFiltros, pesquisar, ROTULOS_INTENCAO } from './search.js';
+import { consultaMapaDoTexto, COZINHAS_INTENT, GOSTOS } from './places.js';
 import { cabecalhoPagina, carregando, esc, estado, icone, pagina } from './ui.js';
 import { botaoAcao, cartaoDestino, cartaoRestaurante } from './cards.js';
 import { registrarPesquisa } from './personalization.js';
@@ -84,6 +85,13 @@ export const paginaResultados = {
       ? `<p class="personal-aviso">${icone('ajustes')}<span>${ajustada ? 'Ordem ajustada pelas suas preferências locais' : 'Personalização ativa, sem sinais suficientes para mudar a ordem'} (estimativa demonstrativa). <a href="#/preferencias">Gerenciar preferências</a></span></p>`
       : '';
     const filtros = descreverFiltros(res.solicitacao.filters);
+    const paramsMapa = consultaMapaDoTexto(texto, res.solicitacao);
+    let chamadaMapa = '';
+    if (paramsMapa) {
+      const pm = new URLSearchParams(paramsMapa);
+      const criterios = [COZINHAS_INTENT[pm.get('cozinha')]?.rotulo, ...(pm.get('gostos') || '').split(',').filter(Boolean).map((g) => GOSTOS[g].rotulo), pm.get('aberto') ? 'aberto agora' : ''].filter(Boolean);
+      chamadaMapa = `<div class="mapa-cta">${icone('local')}<div><strong>Lugares reais perto de você</strong><p>${criterios.length ? `Com ${esc(criterios.join(', ').toLowerCase())}. ` : ''}Veja no mapa lugares reais do OpenStreetMap ao seu redor. Os resultados abaixo são demonstrativos.</p></div><a class="btn" href="#/mapa?${esc(paramsMapa)}">Ver no mapa</a></div>`;
+    }
     const interpretacao = `<div class="interpretacao" aria-label="Como o INTENT entendeu">
       <p class="interpretacao__tipo"><span class="selo">${esc(ROTULOS_INTENCAO[res.intent])}</span><span class="texto-suave">${res.origem === 'ia' ? 'Interpretado pelo agente de IA do INTENT' : 'Interpretação local por palavras-chave (modo demonstrativo)'}</span></p>
       ${res.reserva ? `<p class="resultados__aviso" role="status">${icone('alerta')}O agente de IA não pôde ser usado (${esc(res.reserva.mensagem.replace(/\.$/, ''))}). Mostrando a interpretação local.</p>` : ''}
@@ -99,7 +107,7 @@ export const paginaResultados = {
     } else {
       corpo = secao('Restaurantes', res.restaurantes, cartaoRestaurante, 'restaurantes', 'restaurantes') + secao('Viagens', res.destinos, cartaoDestino, 'viagens', 'destinos');
     }
-    raiz.innerHTML = pagina('area--resultados', `${topo}${formulario(texto)}${res.intent === 'clarification_required' ? '' : interpretacao + avisoPersonal}${corpo}
+    raiz.innerHTML = pagina('area--resultados', `${topo}${formulario(texto)}${chamadaMapa}${res.intent === 'clarification_required' ? '' : interpretacao + avisoPersonal}${corpo}
       <p class="nota-rodape">Recomendações calculadas apenas com os dados demonstrativos do INTENT. A pontuação considera somente os critérios identificados no seu texto.</p>`);
     raiz.querySelector('[data-refinar]').addEventListener('submit', (e) => {
       e.preventDefault();

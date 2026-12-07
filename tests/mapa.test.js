@@ -1,5 +1,7 @@
 // Testes de js/places.js com fetch substituído por respostas de teste (nenhuma rede é usada).
-import { buscarLugaresReais, distancia, ErroLugares, montarConsulta, normalizarLugares, textoDistancia } from '../js/places.js';
+import { abertoAgora, buscarLugaresReais, consultaMapaDoTexto, distancia, ErroLugares, montarConsulta, normalizarLugares, textoDistancia } from '../js/places.js';
+import { prepararLugares } from '../js/map.js';
+import { interpretar, criarCatalogo } from '../js/interpreter.js';
 import { validarDestino } from '../js/schema.js';
 import { CONFIG } from '../js/config.js';
 
@@ -126,6 +128,58 @@ await caso('Mesma busca repetida usa o cache (não sobrecarrega o serviço)', as
   await buscarLugaresReais(p, { tipos: ['restaurantes'], cfg: cfg() });
   await buscarLugaresReais(p, { tipos: ['restaurantes'], cfg: cfg() });
   igual(chamadas.length, 1, 'chamadas');
+});
+
+await caso('Cozinha e gostos entram na consulta (cozinha só nos restaurantes)', () => {
+  const q = montarConsulta(KYOTO, { tipos: ['restaurantes', 'cafes'], cozinha: 'italiano', gostos: ['vegano', 'xyz'] });
+  certo(q.includes('["cuisine"~"(^|;) *(italian|pizza|pasta) *(;|$)",i]'), 'cozinha');
+  certo((q.match(/diet:vegan/g) || []).length === 3, 'vegano em todos os tipos');
+  certo((q.match(/cuisine/g) || []).length === 1, 'cozinha só em restaurantes');
+  certo(!q.includes('xyz'), 'gosto desconhecido');
+});
+await caso('Normalização: exige os gostos e a cozinha pedidos e informa o que o lugar oferece', () => {
+  const dados = { elements: [
+    no(10, { amenity: 'restaurant', name: 'Pizza Vegana', cuisine: 'pizza', 'diet:vegan': 'yes', outdoor_seating: 'yes' }),
+    no(11, { amenity: 'restaurant', name: 'Pizza Comum', cuisine: 'pizza' }),
+    no(12, { amenity: 'restaurant', name: 'Sushi Vegano', cuisine: 'sushi', 'diet:vegan': 'only' }),
+  ] };
+  const l = normalizarLugares(dados, KYOTO, { tipos: ['restaurantes'], cozinha: 'italiano', gostos: ['vegano'] });
+  igual(l.map((x) => x.nome), ['Pizza Vegana'], 'filtrados');
+  igual(l[0].oferece, ['vegano', 'ar-livre'], 'oferece');
+  igual(l[0].cozinhas, ['italiano', 'pizzaria'], 'cozinhas');
+});
+await caso('Aberto agora: formatos comuns, madrugada e formatos desconhecidos', () => {
+  const seg10h = new Date(2026, 11, 7, 10, 0);
+  const dom10h = new Date(2026, 11, 6, 10, 0);
+  igual(seg10h.getDay(), 1, 'data de teste');
+  igual(abertoAgora('Mo-Fr 08:00-18:00; Sa 09:00-13:00; Su off', seg10h), true, 'segunda');
+  igual(abertoAgora('Mo-Fr 08:00-18:00; Sa 09:00-13:00; Su off', dom10h), false, 'domingo');
+  igual(abertoAgora('Mo-Fr 11:30-15:00,18:00-23:00', new Date(2026, 11, 7, 16, 0)), false, 'intervalo');
+  igual(abertoAgora('Mo-Su 18:00-02:00', new Date(2026, 11, 8, 1, 0)), true, 'depois da meia-noite');
+  igual(abertoAgora('24/7', seg10h), true, '24/7');
+  igual(abertoAgora('Mo-Fr 08:00-18:00; PH off', seg10h), null, 'feriado desconhecido');
+  igual(abertoAgora('', seg10h), null, 'vazio');
+});
+await caso('Preparar lugares: motivos, filtro "aberto agora" e preferidos primeiro', () => {
+  const base = { cozinha: [], oferece: [], horario: '', distancia: 0 };
+  const lugares = [
+    { ...base, id: 'a', nome: 'Perto', cozinhas: ['japones'], distancia: 100, horario: '24/7' },
+    { ...base, id: 'b', nome: 'Italiano', cozinhas: ['italiano'], oferece: ['vegano'], distancia: 500, horario: '24/7' },
+    { ...base, id: 'c', nome: 'Sem horário', cozinhas: ['italiano'], distancia: 50 },
+  ];
+  const r = prepararLugares(lugares, { cozinha: '', gostos: ['vegano'], aberto: true, preferidas: ['italiano'] });
+  igual(r.lugares.map((l) => l.id), ['b', 'a'], 'ordem');
+  igual(r.ocultos, 1, 'ocultos'); igual(r.semHorario, 1, 'sem horário');
+  igual(r.lugares[0].motivos.map((m) => m.texto), ['Opção vegana', 'Aberto agora', 'Você costuma escolher italiano'], 'motivos');
+});
+await caso('Busca "perto de mim" vira parâmetros do mapa', async () => {
+  const [rs, ds] = await Promise.all(['restaurants', 'destinations'].map((n) => fetchReal(`../data/${n}.json`).then((r) => r.json()).then((d) => d.itens)));
+  const cat = criarCatalogo(rs, ds);
+  const mapa = (t) => Object.fromEntries(new URLSearchParams(consultaMapaDoTexto(t, interpretar(t, cat)) || 'nada=1'));
+  igual(mapa('pizza vegana perto de mim'), { ponto: 'minha', tipos: 'restaurantes', cozinha: 'pizzaria', gostos: 'vegano', buscar: '1' }, 'pizza vegana');
+  igual(mapa('café com wi-fi aberto agora por perto'), { ponto: 'minha', tipos: 'cafes', gostos: 'wifi', aberto: '1', buscar: '1' }, 'café');
+  igual(mapa('restaurante italiano barato para jantar'), { nada: '1' }, 'sem "perto"');
+  igual(mapa('viagem de praia perto de mim'), { nada: '1' }, 'viagem');
 });
 
 const ok = resultados.filter((r) => r.ok).length;

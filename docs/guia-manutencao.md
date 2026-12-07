@@ -172,6 +172,9 @@ A página **Mapa** (`#/mapa`) já funciona, sem chave nenhuma:
 - **Mapa:** Leaflet 1.9.4, em arquivos locais (`assets/vendor/leaflet/`), com o mapa do OpenStreetMap. No modo escuro, as cores do mapa são invertidas por CSS.
 - **Destinos:** os 18 destinos aparecem com marcador dourado, pelas coordenadas do campo `coordenadas` de `data/destinations.json`. Os dados continuam demonstrativos.
 - **Lugares reais ao redor:** restaurantes, cafés e padarias, bares, atrações e hospedagem, buscados no OpenStreetMap pela API Overpass ao redor de um destino, da localização do usuário (com permissão do navegador) ou do centro do mapa. Distâncias de 500 m a 5 km.
+- **Do seu jeito:** filtros de cozinha (italiana, japonesa, pizza, saudável…), opção vegana ou vegetariana, aberto agora, mesas ao ar livre, acessível, Wi-Fi, aceita pets e delivery. Só aparecem os lugares que informam essas características no OpenStreetMap. Cada lugar mostra por que combina (por exemplo "Pizza · Opção vegana · Aberto agora").
+- **Suas preferências:** com a personalização ligada, as cozinhas que você mais escolhe no INTENT aparecem primeiro, com o motivo "Você costuma escolher italiano".
+- **Busca em linguagem natural:** frases com "perto de mim", "por perto" ou "aqui perto" (ex.: "pizza vegana perto de mim", "café com wi-fi aberto agora por perto") mostram nos Resultados o botão "Ver no mapa", que abre o mapa já filtrado na sua localização. A conversão fica em `consultaMapaDoTexto()`, em `js/places.js`.
 - **Separação:** cada lugar real tem o selo "Lugar real · OpenStreetMap" e links para o OpenStreetMap e para a rota. Nada é misturado com os dados fictícios, e nada é salvo.
 - **Atalhos:** o detalhe de cada destino tem o botão "Lugares reais por perto" (`#/mapa?destino=kyoto`) e a página de Restaurantes tem o link "Ver restaurantes reais perto de você" (`#/mapa?ponto=minha`).
 
@@ -187,7 +190,7 @@ Em `js/config.js`, bloco `mapa`:
 | `raios`, `raioPadrao`, `tiposPadrao`, `maxLugares` | Opções da busca |
 | `TILE_URL`, `TILE_ATRIBUICAO` | Imagens do mapa e o crédito exigido pelo OpenStreetMap |
 
-Os tipos de lugar e as etiquetas do OpenStreetMap usadas em cada um ficam em `TIPOS_LUGAR`, no início de `js/places.js`.
+Os tipos de lugar (`TIPOS_LUGAR`), as cozinhas (`COZINHAS_INTENT`) e os filtros de gosto (`GOSTOS`), com as etiquetas do OpenStreetMap usadas em cada um, ficam no início de `js/places.js`. "Aberto agora" usa o relógio do aparelho e entende os horários mais comuns; horários em formatos raros contam como "sem horário".
 
 ### 5.2 Limites dos serviços gratuitos
 

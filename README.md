@@ -163,7 +163,7 @@ Publicado com `N8N_WEBHOOK_URL: ''` e `ENABLE_AI: false`, ou seja, sem conexão.
 
 ## Mapa e lugares reais
 
-A página Mapa mostra os destinos (dados demonstrativos) e busca lugares reais ao redor de um destino, da sua localização ou do centro do mapa, no OpenStreetMap (API Overpass, sem chave). Os lugares reais têm selo próprio e não são salvos. Configuração no bloco `mapa` de `js/config.js`; detalhes na seção 5 de `docs/guia-manutencao.md`. Testes: `/tests/mapa.html`.
+A página Mapa mostra os destinos (dados demonstrativos) e busca lugares reais ao redor de um destino, da sua localização ou do centro do mapa, no OpenStreetMap (API Overpass, sem chave). Os lugares reais têm selo próprio e não são salvos. Filtros de cozinha, vegano/vegetariano, aberto agora, ao ar livre, acessível, Wi-Fi, pets e delivery, com o motivo de cada lugar combinar e prioridade para as cozinhas que você mais escolhe. Na busca, frases com "perto de mim" levam ao mapa já filtrado. Configuração no bloco `mapa` de `js/config.js`; detalhes na seção 5 de `docs/guia-manutencao.md`. Testes: `/tests/mapa.html`.
 
 ## Modo claro e escuro
 

@@ -42,8 +42,8 @@ export const CONFIG = Object.freeze({
     ENABLE_REAL_PLACES: true,  // liga ou desliga a busca de lugares reais
     OVERPASS_URLS: Object.freeze([ // tentados em ordem; se um falhar, o próximo é usado
       'https://overpass-api.de/api/interpreter',
-      'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
       'https://overpass.private.coffee/api/interpreter',
+      'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
     ]),
     REQUEST_TIMEOUT: 20000,    // por servidor, em milissegundos
     maxRespostaBytes: 3000000,
