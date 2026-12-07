@@ -2,7 +2,8 @@
 import { CONFIG } from './config.js';
 import { descreverFiltros, pesquisar, ROTULOS_INTENCAO } from './search.js';
 import { consultaMapaDoTexto, COZINHAS_INTENT, GOSTOS } from './places.js';
-import { cabecalhoPagina, carregando, esc, estado, icone, pagina } from './ui.js';
+import { cabecalhoPagina, carregando, esc, estado, icone, normalizar, pagina } from './ui.js';
+import { APELIDOS_ORIGEM } from './booking.js';
 import { botaoAcao, cartaoDestino, cartaoRestaurante } from './cards.js';
 import { registrarPesquisa } from './personalization.js';
 import { recarregar } from './router.js';
@@ -51,6 +52,18 @@ function blocoCompatibilidade(res, tipo) {
     ${res.personalizacao?.motivos.length ? `<p class="compat__personal">${icone('ajustes')}<span>${esc(res.personalizacao.motivos.join(' · '))}</span></p>` : ''}
     ${botaoAcao('gostei', tipo, res.item) ? `<div class="compat__feedback">${botaoAcao('gostei', tipo, res.item)}${botaoAcao('nao-gostei', tipo, res.item)}</div>` : ''}
   </div>`;
+}
+
+const PEDE_PRECO = /passage|\bvoos?\b|aere|hote(l|is)|hosped|reserv|mais barat|menor preco/;
+// Origem ("saindo de Recife") e mês citados no pedido, para abrir Passagens e hotéis já preenchido.
+export function paramsViagem(texto, filters = {}) {
+  const t = normalizar(texto);
+  const p = new URLSearchParams();
+  const origem = Object.entries(APELIDOS_ORIGEM).find(([, a]) => new RegExp(`\\b(saindo|partindo|voando|indo)? ?(de|do|da) (${a})\\b`).test(t) && !new RegExp(`\\b(para|pra|em) (${a})\\b`).test(t));
+  if (origem) p.set('origem', origem[0]);
+  const mes = (filters.travel?.additional_preferences || []).map((x) => /^mes-(\d{1,2})$/.exec(x)?.[1]).find(Boolean);
+  if (mes) p.set('mes', mes);
+  return p.toString();
 }
 
 function secao(titulo, dominio, cartao, rota, tipo) {
@@ -142,6 +155,13 @@ export const paginaResultados = {
     }
     raiz.innerHTML = pagina('area--resultados', `${topo}${formulario(texto)}${chamadaMapa}${res.intent === 'clarification_required' ? '' : interpretacao + avisoPersonal}${corpo}
       <p class="nota-rodape">A pontuação de compatibilidade vale só para os dados demonstrativos e considera somente os critérios identificados no seu texto. Os restaurantes reais vêm do OpenStreetMap e não têm pontuação, nota nem preço.</p>`);
+    const viagem = paramsViagem(texto, res.solicitacao.filters);
+    raiz.querySelectorAll('[data-reservar-viagem]').forEach((a) => { if (viagem) a.href += `?${viagem}`; });
+    const primeiro = raiz.querySelector('[data-reservar-viagem]');
+    if (primeiro && PEDE_PRECO.test(normalizar(texto))) {
+      const nome = primeiro.closest('.cartao').querySelector('.cartao__titulo').textContent.trim();
+      raiz.querySelector('.interpretacao')?.insertAdjacentHTML('afterend', `<div class="mapa-cta">${icone('viagem')}<div><strong>Passagens e hotéis para ${esc(nome)}</strong><p>Veja voos e hospedagens do mais barato ao mais caro e os dias mais baratos para ir. Preços e pagamento são simulados.</p></div><a class="btn" href="${esc(primeiro.getAttribute('href'))}">Ver preços</a></div>`);
+    }
     const caixaReais = raiz.querySelector('[data-reais]');
     if (caixaReais) preencherReais(caixaReais, texto, res);
     raiz.querySelector('[data-refinar]').addEventListener('submit', (e) => {

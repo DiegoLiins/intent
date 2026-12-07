@@ -1,0 +1,93 @@
+/* Reservas, passagens e pagamento simulados. */
+.reserva-busca { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.reserva-secao { margin: 0 0 var(--esp-6); padding: 0; border: 0; min-width: 0; }
+.reserva-secao__topo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--esp-3); margin-bottom: var(--esp-4); }
+.reserva-secao__topo .subtitulo { margin: 0; }
+.campo--inline { grid-auto-flow: column; align-items: center; gap: var(--esp-2); }
+.dica-preco { display: flex; align-items: center; gap: var(--esp-2); margin: 0 0 var(--esp-3); padding: var(--esp-3) var(--esp-4); border-radius: var(--raio-p); background: var(--dourado-suave); color: var(--dourado-texto); font-weight: 600; font-size: .92rem; }
+.dica-preco .icone { flex: none; }
+
+.calendario { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(112px, 1fr); gap: var(--esp-2); overflow-x: auto; padding-bottom: var(--esp-2); }
+.calendario__dia { display: grid; gap: 2px; padding: var(--esp-3); border: 1px solid var(--borda); border-radius: var(--raio-p); background: var(--superficie); color: var(--texto); font: inherit; text-align: left; cursor: pointer; transition: border-color var(--transicao); }
+.calendario__dia span { font-size: .8rem; color: var(--texto-suave); text-transform: capitalize; }
+.calendario__dia em { font-style: normal; font-size: .72rem; font-weight: 700; color: var(--sucesso); }
+.calendario__dia:hover { border-color: var(--azul-claro); }
+.calendario__dia.barato { border-color: var(--sucesso); background: var(--sucesso-suave); }
+.calendario__dia.ativo { border-color: var(--primaria); box-shadow: inset 0 0 0 1px var(--primaria); }
+
+.ofertas { display: grid; gap: var(--esp-2); }
+.oferta, .tarifa, .metodo, .horario { position: relative; cursor: pointer; border: 1px solid var(--borda); border-radius: var(--raio); background: var(--superficie); transition: border-color var(--transicao), box-shadow var(--transicao); }
+.oferta { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: var(--esp-4); padding: var(--esp-4) var(--esp-5); }
+.oferta:hover, .tarifa:hover, .metodo:hover, .horario:hover { border-color: var(--azul-claro); }
+.oferta.ativa, .tarifa.ativa, .metodo.ativa, .horario.ativa { border-color: var(--primaria); box-shadow: inset 0 0 0 1px var(--primaria); }
+.oferta input, .tarifa input, .metodo input { accent-color: var(--primaria); width: 18px; height: 18px; margin: 0; }
+.oferta__principal { display: grid; gap: 2px; min-width: 0; }
+.oferta__selos { display: flex; flex-wrap: wrap; gap: var(--esp-1); justify-content: flex-end; }
+.oferta__preco { display: grid; text-align: right; font-size: 1.1rem; }
+.oferta__preco .texto-suave { font-size: .78rem; }
+.selo--barato { background: var(--sucesso-suave); color: var(--sucesso); }
+
+.tarifas, .metodos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--esp-2); margin: var(--esp-4) 0 0; padding: 0; border: 0; }
+.tarifas legend { font-weight: 600; margin-bottom: var(--esp-2); }
+.tarifa, .metodo { display: grid; grid-template-columns: auto 1fr; column-gap: var(--esp-2); row-gap: 2px; align-items: center; padding: var(--esp-3) var(--esp-4); }
+.tarifa span, .metodo span { grid-column: 2; font-size: .84rem; color: var(--texto-suave); }
+.tarifa .tarifa__preco { color: var(--texto); font-weight: 700; font-size: 1rem; }
+
+.resumo-pedido { position: sticky; bottom: var(--esp-3); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-4); padding: var(--esp-4) var(--esp-5); border: 1px solid var(--borda); border-radius: var(--raio-g); background: var(--superficie); box-shadow: var(--sombra-3); }
+.resumo-pedido > div { display: grid; }
+.resumo-pedido > div strong { font-size: 1.5rem; }
+.resumo-pedido--lateral { position: sticky; top: calc(var(--altura-topo) + var(--esp-4)); bottom: auto; display: block; box-shadow: var(--sombra-2); }
+.resumo-pedido__itens { list-style: none; margin: 0 0 var(--esp-4); padding: 0; display: grid; gap: var(--esp-3); }
+.resumo-pedido__itens li { display: flex; justify-content: space-between; gap: var(--esp-3); }
+.resumo-pedido__itens li div { display: grid; gap: 2px; min-width: 0; }
+.resumo-pedido__itens .texto-suave { font-size: .84rem; }
+.resumo-pedido__totais { margin: var(--esp-4) 0 0; display: grid; gap: var(--esp-2); }
+.resumo-pedido__totais div { display: flex; justify-content: space-between; }
+.resumo-pedido__totais dd { margin: 0; }
+.resumo-pedido__totais .total { padding-top: var(--esp-2); border-top: 1px solid var(--borda); font-size: 1.25rem; font-weight: 700; }
+.cupom { display: flex; align-items: end; gap: var(--esp-2); }
+.cupom .campo { flex: 1; }
+
+.pagamento { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: var(--esp-6); align-items: start; }
+.pagamento .filtros, .reserva-mesa .filtros { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.campo small { color: var(--erro); font-size: .8rem; min-height: 1em; }
+.campo [aria-invalid="true"] { border-color: var(--erro); }
+.erro-form { color: var(--erro); font-weight: 600; min-height: 1.2em; margin: var(--esp-2) 0; }
+.cobranca { text-align: center; display: grid; justify-items: center; gap: var(--esp-3); padding: var(--esp-6); border: 1px solid var(--borda); border-radius: var(--raio-g); background: var(--superficie); }
+.qr { width: 200px; height: 200px; border-radius: var(--raio-p); }
+.cobranca__codigo { max-width: 100%; overflow-wrap: anywhere; padding: var(--esp-3); border-radius: var(--raio-p); background: var(--cinza-100); font-size: .82rem; }
+
+.horarios-mesa { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--esp-2); }
+.horario { display: grid; justify-items: center; padding: var(--esp-3) var(--esp-2); }
+.horario input { position: absolute; opacity: 0; pointer-events: none; }
+.horario:has(input:focus-visible) { box-shadow: var(--anel-foco); }
+.horario span { font-size: .78rem; color: var(--sucesso); font-weight: 600; }
+.horario.indisponivel { cursor: not-allowed; opacity: .5; }
+.horario.indisponivel span { color: var(--texto-suave); }
+
+.reservas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--esp-2); }
+.reserva-item a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--esp-4); padding: var(--esp-4) var(--esp-5); border: 1px solid var(--borda); border-radius: var(--raio); background: var(--superficie); color: inherit; text-decoration: none; }
+.reserva-item a:hover { border-color: var(--azul-claro); }
+.reserva-item a > span:nth-child(2) { display: grid; gap: 2px; min-width: 0; }
+.reserva-item__icone { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--primaria-suave); color: var(--primaria); }
+.reserva-item__fim { display: grid; justify-items: end; gap: var(--esp-1); font-weight: 700; }
+.reserva-item.cancelada a, .comprovante.cancelada .resumo-pedido__itens { opacity: .65; }
+.comprovante { display: grid; gap: var(--esp-5); max-width: 760px; padding: var(--esp-6); border: 1px solid var(--borda); border-radius: var(--raio-g); background: var(--superficie); }
+.comprovante header { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.comprovante h1 { width: 100%; margin: var(--esp-2) 0 0; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.comprovante__codigo strong { font-size: 1.4rem; letter-spacing: .12em; color: var(--primaria); }
+
+@media (max-width: 760px) {
+  .pagamento { grid-template-columns: 1fr; }
+  .resumo-pedido--lateral { position: static; order: -1; }
+  .oferta { grid-template-columns: auto 1fr; padding: var(--esp-3) var(--esp-4); gap: var(--esp-2) var(--esp-3); }
+  .oferta__selos, .oferta__preco { grid-column: 2; justify-content: flex-start; text-align: left; }
+  .reserva-item a { grid-template-columns: auto 1fr; }
+  .reserva-item__fim { grid-column: 2; justify-items: start; }
+  .comprovante { padding: var(--esp-5); }
+  .resumo-pedido .btn { width: 100%; justify-content: center; }
+}
+@media print {
+  .topo, .rodape, .voltar, .detalhe__acoes, .nota-rodape { display: none !important; }
+  .comprovante { border: 0; padding: 0; }
+}

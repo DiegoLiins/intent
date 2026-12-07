@@ -61,7 +61,7 @@ export const paginaRestaurantes = {
 
     raiz.innerHTML = pagina('area--restaurantes', `${topo}
       <nav class="abas" aria-label="Fonte dos restaurantes"><a href="#/restaurantes" aria-current="page">Demonstrativos</a><a href="#/restaurantes-reais">Reais · OpenStreetMap</a></nav>
-      <p class="aviso-ficticio">${seloFicticio()} Restaurantes, endereços, estações e avaliações são inventados para teste. O INTENT não faz reservas. <a href="#/restaurantes-reais">Ver restaurantes reais de SP, Rio, Recife e BH</a></p>
+      <p class="aviso-ficticio">${seloFicticio()} Restaurantes, endereços, estações e avaliações são inventados para teste. A reserva de mesa é simulada. <a href="#/restaurantes-reais">Ver restaurantes reais de SP, Rio, Recife e BH</a></p>
       <form class="filtros" role="search" aria-label="Filtrar restaurantes">
         ${campoBusca('Pesquisar por nome', f.q, 'Ex.: Sakura')}
         ${campoSelect('categoria', 'Categoria', opcoes(Object.entries(VOCABULARIO.restaurantes.categoria), f.categoria, 'Todas'))}
@@ -111,6 +111,7 @@ export const paginaRestauranteDetalhe = {
           <div class="cartao__meta">${avaliacao(r.avaliacao, r.totalAvaliacoes, { completo: true })}<span class="separador" aria-hidden="true">·</span>${preco(r.preco)}</div>
           <p class="detalhe__descricao">${esc(r.descricao)}</p>
           <div class="detalhe__acoes">${botaoAcao('favorito', 'restaurantes', r)}${botaoAcao('comparar', 'restaurantes', r)}</div>
+          <a class="btn" href="#/restaurantes/${encodeURIComponent(r.id)}/reservar">${icone('relogio')}Reservar mesa</a>
           <div class="detalhe__acoes detalhe__acoes--feedback">${botaoAcao('gostei', 'restaurantes', r)}${botaoAcao('nao-gostei', 'restaurantes', r)}</div>
         </header>
         <dl class="ficha">
@@ -124,6 +125,6 @@ export const paginaRestauranteDetalhe = {
           <div><dt>Características</dt><dd>${lista(r.caracteristicas, 'caracteristicas')}</dd></div>
         </dl>
       </div>
-      <p class="nota-rodape">Todas as informações deste restaurante são fictícias, criadas para demonstração. Não há reservas, pedidos nem pagamentos.</p>`);
+      <p class="nota-rodape">Todas as informações deste restaurante são fictícias, criadas para demonstração. A reserva de mesa é uma simulação: o restaurante não existe e ninguém é avisado.</p>`);
   },
 };

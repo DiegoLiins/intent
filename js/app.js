@@ -14,6 +14,7 @@ import { paginaComparar } from './comparison.js';
 import { paginaIdeias } from './ideas.js';
 import { paginaPreferencias } from './preferences.js';
 import { paginaMapa } from './map.js';
+import { paginaComprovante, paginaMesa, paginaPagamento, paginaReservas, paginaViagemReserva } from './checkout.js';
 import { iniciarTema } from './theme.js';
 import { avaliar, registrarInteracao } from './personalization.js';
 
@@ -42,7 +43,7 @@ matchMedia('(min-width: 1041px)').addEventListener('change', () => abrirMenu(fal
 function marcarNavegacao({ secao }) {
   abrirMenu(false);
   nav.querySelectorAll('[data-rota]').forEach((link) => {
-    if (link.dataset.rota === (secao === 'restaurantes-reais' ? 'restaurantes' : secao)) link.setAttribute('aria-current', 'page');
+    if (link.dataset.rota === ({ 'restaurantes-reais': 'restaurantes', pagamento: 'reservas' }[secao] ?? secao)) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
 }
@@ -98,6 +99,11 @@ registrar('', paginaInicio);
 registrar('restaurantes', paginaRestaurantes);
 registrar('restaurantes/:id', paginaRestauranteDetalhe);
 registrar('restaurantes-reais', paginaRestaurantesReais);
+registrar('viagens/:id/reservar', paginaViagemReserva);
+registrar('restaurantes/:id/reservar', paginaMesa);
+registrar('pagamento', paginaPagamento);
+registrar('reservas', paginaReservas);
+registrar('reservas/:codigo', paginaComprovante);
 registrar('viagens', paginaViagens);
 registrar('viagens/:id', paginaDestinoDetalhe);
 registrar('ideias', paginaIdeias);

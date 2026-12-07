@@ -50,7 +50,7 @@ export const paginaViagens = {
     const total = ideias().length;
     raiz.innerHTML = pagina('area--viagens', `${topo}
       <div class="aviso-ficticio">
-        <p>${seloFicticio('Dados demonstrativos')} Destinos reais. Orçamento, época e duração são estimativas para teste. O INTENT não vende passagens nem faz reservas.</p>
+        <p>${seloFicticio('Dados demonstrativos')} Destinos reais. Orçamento, época e duração são estimativas para teste. Passagens, hotéis e pagamentos são simulados.</p>
         <a class="btn btn--secundario" href="#/ideias">${icone('escrever')}Minhas ideias de viagem${total ? ` (${total})` : ''}</a>
       </div>
       <form class="filtros" role="search" aria-label="Filtrar destinos">
@@ -101,6 +101,7 @@ export const paginaDestinoDetalhe = {
           ${d.atracoes.length ? `<div><h2 class="detalhe__subtitulo">Para conhecer</h2><ul class="lista-simples">${d.atracoes.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
           <div class="detalhe__acoes">${botaoAcao('favorito', 'destinos', d)}${botaoAcao('comparar', 'destinos', d)}${botaoAcao('ideia', 'destinos', d)}</div>
           <div class="detalhe__acoes detalhe__acoes--feedback">${botaoAcao('gostei', 'destinos', d)}${botaoAcao('nao-gostei', 'destinos', d)}</div>
+          <a class="btn" href="#/viagens/${encodeURIComponent(d.id)}/reservar">${icone('viagem')}Passagens e hotéis</a>
           ${d.coordenadas ? `<a class="btn btn--secundario" href="#/mapa?destino=${encodeURIComponent(d.id)}">${icone('local')}Lugares reais por perto</a>` : ''}
         </header>
         <dl class="ficha">
@@ -112,6 +113,6 @@ export const paginaDestinoDetalhe = {
           <div><dt>Características</dt><dd>${etiquetas(d.caracteristicas, 'destinos', 'caracteristicas')}</dd></div>
         </dl>
       </div>
-      <p class="nota-rodape">O destino é real, mas orçamento, melhor época e duração são estimativas demonstrativas e não servem para planejar uma viagem de verdade. Não há reservas, passagens nem pagamentos.</p>`);
+      <p class="nota-rodape">O destino é real, mas orçamento, melhor época e duração são estimativas demonstrativas e não servem para planejar uma viagem de verdade. Passagens, hotéis e pagamentos do INTENT são simulações.</p>`);
   },
 };

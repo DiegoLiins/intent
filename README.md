@@ -217,6 +217,15 @@ Arquivos JSON no formato `{ "_meta": { ... }, "itens": [ ... ] }`. Não há banc
 
 As imagens são ilustrações SVG próprias, guardadas no projeto, então não há links externos que possam quebrar. Ao carregar, `js/schema.js` valida cada registro com o vocabulário de `js/labels.js`. Registros inválidos ou com ID repetido são ignorados, com aviso no console. Os módulos acessam os dados por `js/data.js`: `carregarRestaurantes()`, `carregarDestinos()`, `carregarTudo()`, `buscarPorId(tipo, id)` e `metadados(tipo)`.
 
+## Reservas, passagens e pagamento (simulados)
+
+Tudo é **fictício** e fica só no navegador: companhias, voos, hotéis, preços, descontos, Pix, boleto e cartão.
+- **Passagens e hotéis** (`#/viagens/:id/reservar`): origem (SP, Rio, BH, Recife, Brasília), datas e passageiros; voos e hotéis do mais barato ao mais caro, selos "Mais barato"/"Mais rápido" e calendário dos dias mais baratos. Preços calculados em `js/booking.js` (distância, dia da semana, antecedência e alta temporada).
+- **Mesa** (`#/restaurantes/:id/reservar`): só nos restaurantes demonstrativos, com descontos fictícios fora do horário de pico. Os restaurantes reais não têm reserva.
+- **Pagamento** (`#/pagamento`): Pix (5% de desconto), cartão (até 10×; teste com 4111 1111 1111 1111) ou boleto; cupom fictício `INTENT10`. Só os 4 últimos dígitos do cartão são guardados.
+- **Minhas reservas** (`#/reservas`): comprovante com código, impressão e cancelamento.
+- **Testes:** `tests/reservas.html`.
+
 ## Paleta
 
 | Cor | Hex | Uso |

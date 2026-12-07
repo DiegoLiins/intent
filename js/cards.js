@@ -78,6 +78,7 @@ export function cartaoRestaurante(r, extra = '') {
       <p class="cartao__info">${icone('metro')}<span>${esc(textoMetro(r.metro, { curto: true }))}</span></p>
       <p class="cartao__descricao">${esc(r.descricao)}</p>
       ${extra}
+      <p class="cartao__links"><a href="#/restaurantes/${encodeURIComponent(r.id)}/reservar">Reservar mesa (simulado)</a></p>
       <div class="cartao__acoes">${botaoAcao('favorito', 'restaurantes', r)}${botaoAcao('comparar', 'restaurantes', r)}</div>
     </div>
   </article>`;
@@ -97,6 +98,7 @@ export function cartaoDestino(d, extra = '') {
       <p class="cartao__descricao">${esc(d.descricao)}</p>
       <p class="orcamento"><span class="orcamento__nivel">${esc(rotulo(o.nivel, 'destinos', 'orcamento'))}</span><strong>${textoOrcamento(o)}</strong><span class="texto-suave">estimativa por pessoa</span></p>
       ${extra}
+      <p class="cartao__links"><a href="#/viagens/${encodeURIComponent(d.id)}/reservar" data-reservar-viagem>Passagens e hotéis (simulado)</a></p>
       <div class="cartao__acoes">${botaoAcao('favorito', 'destinos', d)}${botaoAcao('comparar', 'destinos', d)}</div>
     </div>
   </article>`;
