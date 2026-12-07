@@ -25,7 +25,7 @@ Versões publicadas (atualizadas a cada push na `main`):
 - GitHub Pages: https://diegoliins.github.io/intent/
 - Render: https://intent-9yqw.onrender.com
 
-Guia para editar, publicar e integrar serviços: [docs/guia-manutencao.md](docs/guia-manutencao.md).
+Guia para editar, publicar e integrar serviços: [docs/guia-manutencao.md](docs/guia-manutencao.md). Como o site funciona, funcionalidades e limites: [docs/funcionamento.md](docs/funcionamento.md).
 
 ## Estrutura
 
@@ -72,6 +72,7 @@ docs/
   api-contrato.md       contrato provisório, configuração, CORS e segurança
   auditoria.md          relatório da auditoria final
   guia-manutencao.md    como editar pela IDE, publicar (GitHub Pages e Render), conectar n8n ou Make e integrar mapas
+  funcionamento.md      como o site funciona, funcionalidades e limites
 render.yaml             Blueprint do Render (Static Site, sem build)
   intent.js             página inicial e interpretação da intenção
   restaurants.js        área de restaurantes
