@@ -1,0 +1,2 @@
+Leaflet 1.9.4 (https://leafletjs.com), licença BSD-2-Clause. Baixado do registro npm (leaflet-1.9.4.tgz, integridade sha512-nxS1ynzJOmOlHp+iL3FyWqK89GtNL8U8rvlMOsQdTTssxZwCXh8N2NB3GDQOL+YR3XnWyZAxwQixURb+FA74PA==).
+Arquivos sem alteração. O INTENT não usa as imagens de marcador do Leaflet (os marcadores são desenhados em CSS).

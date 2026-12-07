@@ -5,7 +5,7 @@
   .passo__icone { grid-row: span 2; }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .topo__inner .tema-botao { margin-left: auto; }
   .topo__menu {
     display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;

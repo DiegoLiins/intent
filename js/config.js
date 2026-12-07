@@ -34,6 +34,29 @@ export const CONFIG = Object.freeze({
     maxInteracoes: 200,
   }),
 
+  // Mapa (Leaflet + OpenStreetMap) e lugares reais ao redor de um ponto (API Overpass do OpenStreetMap, sem chave).
+  // Os lugares reais são consultados direto do navegador; nenhum dado é salvo. Guia: docs/guia-manutencao.md.
+  mapa: Object.freeze({
+    TILE_URL: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    TILE_ATRIBUICAO: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+    ENABLE_REAL_PLACES: true,  // liga ou desliga a busca de lugares reais
+    OVERPASS_URLS: Object.freeze([ // tentados em ordem; se um falhar, o próximo é usado
+      'https://overpass-api.de/api/interpreter',
+      'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+      'https://overpass.private.coffee/api/interpreter',
+    ]),
+    REQUEST_TIMEOUT: 20000,    // por servidor, em milissegundos
+    maxRespostaBytes: 3000000,
+    maxLugares: 60,
+    raios: Object.freeze([500, 1000, 2000, 5000]),
+    raioPadrao: 1000,
+    tiposPadrao: Object.freeze(['restaurantes', 'atracoes']),
+    centro: Object.freeze({ lat: 15, lng: -20 }),
+    zoomInicial: 2,
+    zoomDestino: 13,
+    leafletJs: 'assets/vendor/leaflet/leaflet.js?v=1.9.4',
+  }),
+
   storage: Object.freeze({
     chave: 'intent.v1',
   }),

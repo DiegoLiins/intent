@@ -12,6 +12,7 @@ import { paginaFavoritos } from './favorites.js';
 import { paginaComparar } from './comparison.js';
 import { paginaIdeias } from './ideas.js';
 import { paginaPreferencias } from './preferences.js';
+import { paginaMapa } from './map.js';
 import { iniciarTema } from './theme.js';
 import { avaliar, registrarInteracao } from './personalization.js';
 
@@ -35,7 +36,7 @@ botaoMenu.addEventListener('click', () => abrirMenu(!nav.classList.contains('abe
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && nav.classList.contains('aberto')) { abrirMenu(false); botaoMenu.focus(); }
 });
-matchMedia('(min-width: 961px)').addEventListener('change', () => abrirMenu(false));
+matchMedia('(min-width: 1041px)').addEventListener('change', () => abrirMenu(false));
 
 function marcarNavegacao({ secao }) {
   abrirMenu(false);
@@ -98,6 +99,7 @@ registrar('restaurantes/:id', paginaRestauranteDetalhe);
 registrar('viagens', paginaViagens);
 registrar('viagens/:id', paginaDestinoDetalhe);
 registrar('ideias', paginaIdeias);
+registrar('mapa', paginaMapa);
 registrar('preferencias', paginaPreferencias);
 registrar('resultados', paginaResultados);
 registrar('favoritos', paginaFavoritos);

@@ -167,50 +167,37 @@ Na tela de Resultados deve aparecer "Interpretado pelo agente de IA do INTENT". 
 
 ## 5. Mapa e locais reais
 
-Hoje os restaurantes são fictícios e o mapa não existe. Integrar locais reais envolve duas partes diferentes: **mostrar o mapa** e **buscar os locais**.
+A página **Mapa** (`#/mapa`) já funciona, sem chave nenhuma:
 
-### 5.1 Opções
+- **Mapa:** Leaflet 1.9.4, em arquivos locais (`assets/vendor/leaflet/`), com o mapa do OpenStreetMap. No modo escuro, as cores do mapa são invertidas por CSS.
+- **Destinos:** os 18 destinos aparecem com marcador dourado, pelas coordenadas do campo `coordenadas` de `data/destinations.json`. Os dados continuam demonstrativos.
+- **Lugares reais ao redor:** restaurantes, cafés e padarias, bares, atrações e hospedagem, buscados no OpenStreetMap pela API Overpass ao redor de um destino, da localização do usuário (com permissão do navegador) ou do centro do mapa. Distâncias de 500 m a 5 km.
+- **Separação:** cada lugar real tem o selo "Lugar real · OpenStreetMap" e links para o OpenStreetMap e para a rota. Nada é misturado com os dados fictícios, e nada é salvo.
+- **Atalhos:** o detalhe de cada destino tem o botão "Lugares reais por perto" (`#/mapa?destino=kyoto`) e a página de Restaurantes tem o link "Ver restaurantes reais perto de você" (`#/mapa?ponto=minha`).
 
-| Necessidade | Opção | Chave | Observações |
-| --- | --- | --- | --- |
-| Mostrar o mapa | **Leaflet + OpenStreetMap** | Não | Gratuito. Exige o crédito "© OpenStreetMap" e segue a política de uso dos servidores do OSM. Para muito tráfego, use um provedor como MapTiler ou Stadia. |
-| Mostrar o mapa | **Google Maps JavaScript API** | Sim | Exige faturamento ativo. A chave pode ficar no site se for restrita ao seu domínio (HTTP referrers). |
-| Buscar locais reais | **Google Places API** | Sim | Traz nota, horários e fotos. Os termos do Google restringem exibir esses dados em mapas que não sejam do Google: confira antes de combinar com Leaflet. |
-| Buscar locais reais | **Foursquare Places API** | Sim | Locais por categoria e proximidade. |
-| Buscar locais reais | **OpenStreetMap (Overpass API)** | Não | Gratuito, sem avaliações. Ex.: restaurantes com `cuisine=italian` numa área. |
+### 5.1 Onde configurar
 
-### 5.2 Arquitetura recomendada
+Em `js/config.js`, bloco `mapa`:
 
-```
-Site (js/places.js) → POST /webhook/locais (n8n ou Make) → API de locais
-                                                          (chave guardada no fluxo)
-       ↑                                                                    │
-       └───────────── lista normalizada de locais reais (JSON) ←────────────┘
-```
+| Campo | Para que serve |
+| --- | --- |
+| `ENABLE_REAL_PLACES` | Liga ou desliga a busca de lugares reais |
+| `OVERPASS_URLS` | Servidores Overpass, tentados em ordem; se um falhar, o próximo é usado |
+| `REQUEST_TIMEOUT` | Tempo máximo por servidor, em milissegundos |
+| `raios`, `raioPadrao`, `tiposPadrao`, `maxLugares` | Opções da busca |
+| `TILE_URL`, `TILE_ATRIBUICAO` | Imagens do mapa e o crédito exigido pelo OpenStreetMap |
 
-- **A chave da API de locais fica no n8n ou no Make**, nunca no site.
-- O fluxo devolve só os campos que o site usa, por exemplo:
-  `{ "success": true, "fonte": "Google Places", "locais": [ { "id": "...", "nome": "...", "categoria": "italiano", "endereco": "...", "lat": -23.56, "lng": -46.65, "avaliacao": 4.6, "totalAvaliacoes": 812 } ] }`
-- No site, os locais reais devem aparecer separados dos fictícios, com o selo "Dados reais de (nome da fonte)". Isso evita misturar avaliações reais com as demonstrativas.
+Os tipos de lugar e as etiquetas do OpenStreetMap usadas em cada um ficam em `TIPOS_LUGAR`, no início de `js/places.js`.
 
-### 5.3 Exemplo mínimo com Leaflet
+### 5.2 Limites dos serviços gratuitos
 
-1. Baixe o Leaflet (https://leafletjs.com/download.html) e coloque `leaflet.js` e `leaflet.css` em `assets/vendor/leaflet/`. Usar arquivos locais mantém a política de segurança (CSP) atual.
-2. Em `index.html`, inclua `<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">` e `<script src="assets/vendor/leaflet/leaflet.js"></script>` antes do `js/app.js`.
-3. Na CSP do `index.html`, libere as imagens do mapa: acrescente `https://*.tile.openstreetmap.org` em `img-src`.
-4. Onde quiser o mapa, crie `<div id="mapa" style="height:360px"></div>` e use:
+- **Overpass:** os servidores públicos às vezes ficam lentos ou recusam pedidos em horários de pico. O site tenta o próximo servidor e, se todos falharem, mostra o aviso com o botão "Tentar novamente". Buscas repetidas usam um cache na memória da página.
+- **Mapa do OpenStreetMap:** é gratuito para uso moderado, com o crédito visível. Se o site tiver muito tráfego, troque o `TILE_URL` por um provedor como MapTiler ou Stadia e libere o domínio dele em `img-src` na CSP do `index.html`.
+- **Dados:** o OpenStreetMap é colaborativo. Não tem notas nem avaliações, e horários podem estar desatualizados.
 
-```js
-const mapa = L.map('mapa').setView([-23.5505, -46.6333], 13);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '© OpenStreetMap', maxZoom: 19,
-}).addTo(mapa);
-for (const local of locais) {
-  L.marker([local.lat, local.lng]).addTo(mapa).bindPopup(local.nome);
-}
-```
+### 5.3 Trocar ou somar outra fonte (Google Places, Foursquare)
 
-5. Para buscar os `locais`, use o mesmo padrão de `js/api.js`: `POST` com timeout, validação da resposta e aviso quando o serviço estiver fora do ar.
+Essas APIs exigem chave, que **não pode ficar no site**. O caminho é criar no n8n ou no Make um webhook que recebe o ponto e o raio, consulta a API com a chave guardada no fluxo e devolve a mesma estrutura que `normalizarLugares()` produz (`id`, `nome`, `tipo`, `rotulo`, `lat`, `lng`, `endereco`, `horario`, `site`, `fonte`). Depois, em `js/places.js`, troque a chamada ao Overpass por esse webhook. Mostre sempre a fonte no selo. Os termos do Google restringem exibir dados do Places em mapas que não sejam do Google.
 
 ## 6. Lista rápida
 

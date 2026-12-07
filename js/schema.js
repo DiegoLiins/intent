@@ -46,6 +46,7 @@ export function validarDestino(d) {
     caracteristicas: lista(d.caracteristicas, 'destinos', 'caracteristicas'),
     atracoes: Array.isArray(d.atracoes) && d.atracoes.every(texto),
     imagem: imagem(d.imagem), imagemDescricao: texto(d.imagemDescricao),
+    coordenadas: d.coordenadas === undefined || (numeroEntre(d.coordenadas?.lat, -90, 90) && numeroEntre(d.coordenadas?.lng, -180, 180)),
     ficticio: typeof d.ficticio === 'boolean',
   });
 }

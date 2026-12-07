@@ -19,7 +19,7 @@ O app usa módulos JavaScript e carrega arquivos JSON. Por isso, ele **não func
 
 Qualquer servidor estático funciona, como a extensão Live Server do VS Code. Não há build nem dependências.
 
-Testes no navegador, com o servidor rodando: http://localhost:8080/tests/motor.html e http://localhost:8080/tests/api.html.
+Testes no navegador, com o servidor rodando: http://localhost:8080/tests/motor.html, http://localhost:8080/tests/api.html e http://localhost:8080/tests/mapa.html.
 
 Versões publicadas (atualizadas a cada push na `main`):
 - GitHub Pages: https://diegoliins.github.io/intent/
@@ -37,6 +37,7 @@ css/
   home.css              página inicial
   restaurants.css       área de restaurantes
   travel.css            área de viagens
+  map.css               página Mapa
   responsive.css        ajustes por tamanho de tela
 js/
   app.js                ponto de entrada: registra rotas e inicia o app
@@ -46,6 +47,8 @@ js/
   storage.js            leitura e gravação seguras no localStorage
   theme-boot.js         aplica o tema salvo antes da primeira pintura (evita piscar)
   theme.js              botão de modo claro/escuro e preferência salva
+  map.js                página Mapa (Leaflet, destinos e lugares reais)
+  places.js             lugares reais do OpenStreetMap (API Overpass): consulta, validação e servidores reserva
   api.js                configuração da futura API externa de IA
   ui.js                 componentes visuais reutilizáveis (ícones, cabeçalhos, estados, botões)
   labels.js             vocabulário dos dados (valores aceitos e rótulos)
@@ -64,6 +67,7 @@ js/
 tests/
   motor.html            testes do motor, executados no navegador
   api.html              testes do cliente da API (sem conexão externa)
+  mapa.html             testes dos lugares reais (fetch substituído, sem rede)
 docs/
   api-contrato.md       contrato provisório, configuração, CORS e segurança
   auditoria.md          relatório da auditoria final
@@ -99,8 +103,9 @@ Ajustes em relação à estrutura sugerida, para evitar duplicação: `js/data.j
 | `#/resultados?q=...` | Resultados |
 | `#/favoritos` | Favoritos |
 | `#/comparar` | Comparar |
+| `#/mapa` | Mapa: destinos e lugares reais por perto (`?destino=id` ou `?ponto=minha`) |
 
-Sem bibliotecas externas: a fonte é a do sistema (SF Pro no Apple, Segoe UI no Windows) e os ícones são SVG próprios.
+Única biblioteca externa: o Leaflet 1.9.4 do mapa, em arquivos locais em `assets/vendor/leaflet/` (licença BSD-2). A fonte é a do sistema (SF Pro no Apple, Segoe UI no Windows) e os ícones são SVG próprios.
 
 ## Configuração
 
@@ -155,6 +160,10 @@ O agente é desenvolvido pelo proprietário no n8n. O site só se comunica com e
 4. Em qualquer falha (tempo esgotado, rede, CORS, HTTP, JSON ou contrato inválido) ou cancelamento, o site usa a interpretação local e avisa o usuário.
 
 Publicado com `N8N_WEBHOOK_URL: ''` e `ENABLE_AI: false`, ou seja, sem conexão. Para ativar, veja [docs/api-contrato.md](docs/api-contrato.md).
+
+## Mapa e lugares reais
+
+A página Mapa mostra os destinos (dados demonstrativos) e busca lugares reais ao redor de um destino, da sua localização ou do centro do mapa, no OpenStreetMap (API Overpass, sem chave). Os lugares reais têm selo próprio e não são salvos. Configuração no bloco `mapa` de `js/config.js`; detalhes na seção 5 de `docs/guia-manutencao.md`. Testes: `/tests/mapa.html`.
 
 ## Modo claro e escuro
 

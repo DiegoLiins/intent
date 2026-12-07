@@ -14,7 +14,8 @@
         "4": "luxo"
       }
     },
-    "imagens": "Ilustrações vetoriais locais, criadas para o projeto."
+    "imagens": "Ilustrações vetoriais locais, criadas para o projeto.",
+    "coordenadas": "Coordenadas reais e aproximadas de um ponto central de cada destino (cidade ou vila de referência), usadas no mapa."
   },
   "itens": [
     {
@@ -57,6 +58,10 @@
       ],
       "imagem": "assets/images/destinations/fernando-de-noronha.svg",
       "imagemDescricao": "Ilustração de praia",
+      "coordenadas": {
+        "lat": -3.854,
+        "lng": -32.424
+      },
       "ficticio": false
     },
     {
@@ -99,6 +104,10 @@
       ],
       "imagem": "assets/images/destinations/cancun.svg",
       "imagemDescricao": "Ilustração de praia",
+      "coordenadas": {
+        "lat": 21.1619,
+        "lng": -86.8515
+      },
       "ficticio": false
     },
     {
@@ -140,6 +149,10 @@
       ],
       "imagem": "assets/images/destinations/algarve.svg",
       "imagemDescricao": "Ilustração de praia",
+      "coordenadas": {
+        "lat": 37.089,
+        "lng": -8.2479
+      },
       "ficticio": false
     },
     {
@@ -182,6 +195,10 @@
       ],
       "imagem": "assets/images/destinations/patagonia.svg",
       "imagemDescricao": "Ilustração de paisagem natural",
+      "coordenadas": {
+        "lat": -50.3379,
+        "lng": -72.2648
+      },
       "ficticio": false
     },
     {
@@ -222,6 +239,10 @@
       ],
       "imagem": "assets/images/destinations/islandia.svg",
       "imagemDescricao": "Ilustração de paisagem natural",
+      "coordenadas": {
+        "lat": 64.1466,
+        "lng": -21.9426
+      },
       "ficticio": false
     },
     {
@@ -266,6 +287,10 @@
       ],
       "imagem": "assets/images/destinations/chapada-diamantina.svg",
       "imagemDescricao": "Ilustração de paisagem natural",
+      "coordenadas": {
+        "lat": -12.563,
+        "lng": -41.389
+      },
       "ficticio": false
     },
     {
@@ -310,6 +335,10 @@
       ],
       "imagem": "assets/images/destinations/nova-york.svg",
       "imagemDescricao": "Ilustração de grande cidade",
+      "coordenadas": {
+        "lat": 40.7128,
+        "lng": -74.006
+      },
       "ficticio": false
     },
     {
@@ -353,6 +382,10 @@
       ],
       "imagem": "assets/images/destinations/toquio.svg",
       "imagemDescricao": "Ilustração de grande cidade",
+      "coordenadas": {
+        "lat": 35.6762,
+        "lng": 139.6503
+      },
       "ficticio": false
     },
     {
@@ -396,6 +429,10 @@
       ],
       "imagem": "assets/images/destinations/londres.svg",
       "imagemDescricao": "Ilustração de grande cidade",
+      "coordenadas": {
+        "lat": 51.5074,
+        "lng": -0.1278
+      },
       "ficticio": false
     },
     {
@@ -439,6 +476,10 @@
       ],
       "imagem": "assets/images/destinations/roma.svg",
       "imagemDescricao": "Ilustração de monumento histórico",
+      "coordenadas": {
+        "lat": 41.9028,
+        "lng": 12.4964
+      },
       "ficticio": false
     },
     {
@@ -481,6 +522,10 @@
       ],
       "imagem": "assets/images/destinations/cusco.svg",
       "imagemDescricao": "Ilustração de monumento histórico",
+      "coordenadas": {
+        "lat": -13.532,
+        "lng": -71.9675
+      },
       "ficticio": false
     },
     {
@@ -523,6 +568,10 @@
       ],
       "imagem": "assets/images/destinations/kyoto.svg",
       "imagemDescricao": "Ilustração de monumento histórico",
+      "coordenadas": {
+        "lat": 35.0116,
+        "lng": 135.7681
+      },
       "ficticio": false
     },
     {
@@ -566,6 +615,10 @@
       ],
       "imagem": "assets/images/destinations/paris.svg",
       "imagemDescricao": "Ilustração de paisagem romântica ao pôr do sol",
+      "coordenadas": {
+        "lat": 48.8566,
+        "lng": 2.3522
+      },
       "ficticio": false
     },
     {
@@ -607,6 +660,10 @@
       ],
       "imagem": "assets/images/destinations/santorini.svg",
       "imagemDescricao": "Ilustração de paisagem romântica ao pôr do sol",
+      "coordenadas": {
+        "lat": 36.4166,
+        "lng": 25.4321
+      },
       "ficticio": false
     },
     {
@@ -649,6 +706,10 @@
       ],
       "imagem": "assets/images/destinations/gramado.svg",
       "imagemDescricao": "Ilustração de paisagem romântica ao pôr do sol",
+      "coordenadas": {
+        "lat": -29.3788,
+        "lng": -50.876
+      },
       "ficticio": false
     },
     {
@@ -693,6 +754,10 @@
       ],
       "imagem": "assets/images/destinations/queenstown.svg",
       "imagemDescricao": "Ilustração de montanha de aventura",
+      "coordenadas": {
+        "lat": -45.0312,
+        "lng": 168.6626
+      },
       "ficticio": false
     },
     {
@@ -736,6 +801,10 @@
       ],
       "imagem": "assets/images/destinations/cidade-do-cabo.svg",
       "imagemDescricao": "Ilustração de montanha de aventura",
+      "coordenadas": {
+        "lat": -33.9249,
+        "lng": 18.4241
+      },
       "ficticio": false
     },
     {
@@ -778,6 +847,10 @@
       ],
       "imagem": "assets/images/destinations/bonito.svg",
       "imagemDescricao": "Ilustração de montanha de aventura",
+      "coordenadas": {
+        "lat": -21.1261,
+        "lng": -56.4836
+      },
       "ficticio": false
     }
   ]
